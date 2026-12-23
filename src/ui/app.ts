@@ -36,6 +36,7 @@ import { createStore, type SaveStore } from "../save/store";
 import { newSave, type SaveState } from "../save/schema";
 import { TOWER_SLOTS } from "../sim/lane";
 import { ACTS, RUN_END_NIGHT, actBanner, arcProgress, reckoningOffer } from "../meta/arc";
+import { nightAudio } from "../audio";
 
 type Screen = "title" | "ward" | "briefing" | "battle" | "dawn" | "backroom" | "triage" | "runend";
 
@@ -631,6 +632,7 @@ export class App {
             state.acc -= 1 / TUNING.tickHz;
           }
         }
+        nightAudio.sample(sim);
         updateHud();
         this.drawNow();
         if (sim.phase === "won" || sim.phase === "lost") {
@@ -673,6 +675,7 @@ export class App {
     for (let i = 0; i < steps; i++) {
       if (sim.phase === "won" || sim.phase === "lost") break;
       sim.update(1 / TUNING.tickHz);
+      nightAudio.sample(sim);
     }
     this.drawNow();
   }
