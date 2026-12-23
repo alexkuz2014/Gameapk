@@ -1,17 +1,23 @@
 /**
- * Full-arc auto-play: nights 1-30, one continuous ward, using the same policies as
- * `npm run balance`. This is the proof that the run extends past the slice without
- * new content, and it reports where the difficulty spikes sit.
+ * Arc check — the bar the progression seam has to move.
  *
- *   npm run arc            the whole arc
- *   npm run arc -- 10 20   a window
+ * Runs the greedy auto-player across all 30 nights and prints, per night, the DPS
+ * the night demands against the DPS the ward can actually field, with the wall
+ * marked. Nights past a wall are projected: the auto-player keeps building as if
+ * it had advanced, so the curve is complete even where the ward cannot follow.
  *
- * Exit code is 0 even when the ward is routed — a wall is a measurement, not an error.
+ *   npm run arc             full 30-night read
+ *   npm run arc -- --gate   fail (exit 1) if the wall moved EARLIER than the baseline
+ *   npm run arc -- 10 20    a window (no gate)
+ *
+ * Exit code is 0 for a plain read, even with walls: a wall is a measurement.
  */
+import fs from "node:fs";
+import path from "node:path";
 import { NIGHTS, nightData } from "../src/content";
 import { NightSim, type NightResult } from "../src/sim/night";
 import { newSave } from "../src/save/schema";
-import { ACTS, BOSS_NIGHTS, arcProgress } from "../src/meta/arc";
+import { ACTS, arcProgress } from "../src/meta/arc";
 import {
   affordableTowerDps,
   applyNightResult,
@@ -22,72 +28,127 @@ import {
 } from "../src/meta/ward";
 import { dawnPolicy, nightPolicy } from "./autoplay";
 
-const args = process.argv.slice(2).map(Number).filter((n) => Number.isFinite(n));
-const from = args[0] ?? 1;
-const to = args[1] ?? NIGHTS.length;
+const argv = process.argv.slice(2);
+const GATE = argv.includes("--gate");
+const nums = argv.map(Number).filter((n) => Number.isFinite(n));
+const from = nums[0] ?? 1;
+const to = nums[1] ?? NIGHTS.length;
+
+interface Row {
+  night: number;
+  outcome: NightResult["outcome"];
+  altar: string;
+  required: number;
+  planned: number;
+  ratio: number;
+  boss: boolean;
+  peak: boolean;
+  opener: boolean;
+  stuck: boolean;
+  built: string;
+}
 
 const save = newSave(0, 20261223);
-const rows: string[] = [];
-const walls: string[] = [];
-let cleared = 0;
-let routs = 0;
+const rows: Row[] = [];
+let lastClear = 0;
 
 for (let night = from; night <= to; night++) {
   save.night = night;
   const arc = arcProgress(night);
   const built = dawnPolicy(save);
   const forecast = forecastFor(save);
-  const sim = new NightSim(nightSetup(save));
-  nightPolicy(sim);
-  const result: NightResult = sim.result();
-  const applied = applyNightResult(save, result);
-  const plan = squadDps(save) + affordableTowerDps(save);
-  const ratio = plan / Math.max(1, forecast.requiredDps);
-  if (result.outcome === "clear") cleared++;
+
+  const playOnce = (): NightResult => {
+    const sim = new NightSim(nightSetup(save));
+    nightPolicy(sim);
+    return sim.result();
+  };
+
+  let result = playOnce();
   if (result.outcome === "rout") {
-    routs++;
-    walls.push(`${night}:${result.outcome}`);
+    // one honest retry, exactly as the game allows
+    const retry = playOnce();
+    if (retry.outcome !== "rout") result = retry;
   }
-  if (arc.opensAct) rows.push(`- Act ${arc.act.act} — ${arc.act.name} ${"-".repeat(Math.max(0, 38 - arc.act.name.length))}`);
-  rows.push(
-    [
-      `  ${String(night).padStart(2)}`,
-      (result.outcome === "clear" ? "clear" : result.outcome === "held" ? "held" : "ROUT").padEnd(5),
-      `altar ${String(Math.round(result.altarHp)).padStart(5)}/${result.altarMaxHp}`,
-      `kills ${String(result.kills).padStart(3)}`,
-      `t ${String(result.seconds).padStart(3)}s`,
-      `req ${String(forecast.requiredDps).padStart(6)}`,
-      `plan ${String(plan).padStart(6)}`,
-      `x${ratio.toFixed(2)}`.padEnd(6),
-      arc.finale ? `BOSS ${nightData(night).bossId}` : arc.peaksAct ? "peak night" : "",
-      built.length ? `built ${built.join(",")}` : "",
-    ].join("  "),
-  );
-  if (result.outcome === "rout") {
-    // a rout does not advance the day; the auto-player retries the same night once more
-    const retry = new NightSim(nightSetup(save));
-    nightPolicy(retry);
-    const second = retry.result();
-    applyNightResult(save, second);
-    rows.push(`        retry: ${second.outcome}`);
-    if (second.outcome === "rout") {
-      rows.push(`        (stuck: the ward has no more power to buy at this dawn)`);
-      break;
-    }
+
+  const planned = squadDps(save) + affordableTowerDps(save);
+  let stuck = result.outcome === "rout";
+  rows.push({
+    night,
+    outcome: result.outcome,
+    altar: `${Math.round(result.altarHp)}/${result.altarMaxHp}`,
+    required: forecast.requiredDps,
+    planned,
+    ratio: planned / Math.max(1, forecast.requiredDps),
+    boss: arc.finale,
+    peak: arc.peaksAct,
+    opener: arc.opensAct,
+    stuck,
+    built: built.join(","),
+  });
+  applyNightResult(save, result);
+  if (result.outcome === "clear") lastClear = night;
+  if (stuck) {
+    // measurement only: the game would hold the player here. Keep building and
+    // walk the rest of the curve so the table is complete.
+    save.night += 1;
   }
 }
 
-console.log(`ward: nights ${from}-${to} · acts ${ACTS.length} · boss nights ${BOSS_NIGHTS.join(", ")}`);
+const wall = rows.find((r) => r.stuck) ?? null;
+const fmt = (n: number, w = 0) => n.toFixed(w).padStart(6);
+const pad = (s: string, n: number) => s.padEnd(n);
+
 console.log("");
-console.log(rows.join("\n"));
+console.log("Last Ward — arc check (greedy auto-player, seed 20261223)");
 console.log("");
 console.log(
-  `cleared ${cleared}/${to - from + 1} · routs ${routs} · night ${save.night} · day ${save.day} · ` +
+  ` ${pad("night", 5)} ${pad("act", 4)} ${pad("outcome", 8)} ${pad("altar", 10)} ${pad("req", 7)} ${pad("plan", 7)} ${pad("ratio", 7)}  note`,
+);
+console.log(" " + "-".repeat(78));
+for (const r of rows) {
+  const note = [
+    r.opener ? "act opens" : "",
+    r.boss ? `BOSS ${nightData(r.night).bossId}` : r.peak ? "peak night" : "",
+    r.stuck ? "WALL" : "",
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  console.log(
+    ` ${pad(String(r.night), 5)} ${pad(String(arcProgress(r.night).act.act), 4)} ${pad(r.outcome, 8)} ${pad(r.altar, 10)} ${fmt(r.required)} ${fmt(r.planned)} ${r.ratio.toFixed(2).padStart(7)}  ${note}`,
+  );
+}
+
+const peaks = ACTS.map((act) => {
+  const actRows = rows.filter((r) => act.nights.includes(r.night) && !r.boss);
+  const peak = actRows.reduce<Row | null>((best, r) => (!best || r.ratio < best.ratio ? r : best), null);
+  return peak ? `act ${act.act} → night ${peak.night} (x${peak.ratio.toFixed(2)})` : `act ${act.act} → n/a`;
+});
+
+console.log("");
+const cleared = rows.filter((r) => r.outcome === "clear").length;
+const held = rows.filter((r) => r.outcome === "held").length;
+const routed = rows.filter((r) => r.outcome === "rout").length;
+console.log(
+  `clears ${cleared} · held ${held} · routs ${routed} · furthest clear night ${lastClear} · ` +
     `ward hall ${save.buildings.ward_hall} · buildings ${Object.values(save.buildings).reduce((a, b) => a + b, 0)}`,
 );
-console.log(
-  `heroes ${squadFor(save)
-    .map((h) => `${h.name} L${h.level}`)
-    .join(", ")}`,
-);
-if (walls.length) console.log(`walls: ${walls.join(" ")}`);
+console.log(`heroes ${squadFor(save).map((h) => `${h.name} L${h.level}`).join(", ")}`);
+console.log(wall ? `WALL: night ${wall.night} (${nightData(wall.night).actName}) plan ${wall.planned} vs req ${wall.required} = x${wall.ratio.toFixed(2)}` : "WALL: none — the ward cleared every night");
+console.log(`tightest night per act: ${peaks.join(" · ")}`);
+
+if (GATE) {
+  const baselinePath = path.join(process.cwd(), "tools", "arc-baseline.json");
+  const baseline = fs.existsSync(baselinePath)
+    ? (JSON.parse(fs.readFileSync(baselinePath, "utf8")) as { wallNight: number | null; note?: string })
+    : { wallNight: null as number | null };
+  const current = wall ? wall.night : null;
+  const worse =
+    current !== null && (baseline.wallNight === null ? false : current < baseline.wallNight);
+  console.log("");
+  console.log(
+    `gate: baseline wall ${baseline.wallNight ?? "none"} · current ${current ?? "none"} → ` +
+      (worse ? "FAIL (wall moved earlier)" : current !== null && (baseline.wallNight === null || current > baseline.wallNight) ? "IMPROVED (update tools/arc-baseline.json)" : "ok"),
+  );
+  if (worse || (baseline.wallNight === null && current !== null)) process.exit(1);
+}

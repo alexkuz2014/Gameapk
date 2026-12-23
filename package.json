@@ -18,7 +18,8 @@
     "cap:install": "npm i -D @capacitor/cli && npm i @capacitor/core @capacitor/android",
     "cap:add": "npx cap add android",
     "cap:sync": "npm run build && npx cap sync android",
-    "cap:run": "npm run cap:sync && cd android && gradlew.bat assembleDebug"
+    "cap:run": "npm run cap:sync && cd android && gradlew.bat assembleDebug",
+    "arc:gate": "vite-node tools/arc.ts --gate"
   },
   "devDependencies": {
     "puppeteer-core": "^23.11.1",

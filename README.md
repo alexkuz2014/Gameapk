@@ -26,7 +26,8 @@ npm test             # 33 tests: determinism, damage/faction math, wave director
 npm run build        # tsc --noEmit + vite build must be clean
 npm run check        # fails if dist/ has absolute paths or any http(s) reference
 npm run balance      # headless auto-player, nights 1-6: result, altar HP, DPS vs required
-npm run arc          # the same auto-player across nights 1-30, with act framing
+npm run arc          # per-night planned vs required DPS for all 30 nights, wall marked
+npm run arc:gate     # fails if the progression wall moves EARLIER than tools/arc-baseline.json
 npm run mq -- --main # merge gate: gates a branch (or main) in a scratch clone
 npm run shots        # drives the built game in headless Chrome, writes renders/*.png
 npm run data         # regenerate src/content/data from tools/gen-balance.mjs

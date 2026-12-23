@@ -64,7 +64,8 @@ arc screens — those are re-applied manually and re-gated.
 
 ```bash
 npm run mq -- --shots --main        # confirms what is on origin/main right now
-npm run arc                         # the 30-night auto-play read
+npm run arc                         # the 30-night auto-play read: planned vs required, wall marked
+npm run arc:gate                    # fails if the wall moved earlier than tools/arc-baseline.json
 ```
 
 The two screenshots that matter most for "still playable": `04-battle.png` (the night reads) and
