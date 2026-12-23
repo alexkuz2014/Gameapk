@@ -76,21 +76,22 @@ export function newSave(now: number, seed = 20261223): SaveState {
     night: 1,
     day: 0,
     resources: { ...emptyResources(), grain: 300, timber: 200, herbs: 20, silver: 40 },
-    // A ward that already stands: the Hall, a granary and a sawpit. Everything
-    // else is built at dawn, one crew at a time.
+    // A ward that already stands. The levels match the balance package's own
+    // starting assumption (balance.csv night 1: ten building levels, heroes ~L3);
+    // everything above that is bought at dawn, one crew at a time.
     buildings: {
       ward_hall: 1,
-      granary: 1,
-      sawpit: 1,
-      herb_garden: 0,
-      watchtower: 0,
-      infirmary: 0,
+      granary: 2,
+      sawpit: 2,
+      herb_garden: 1,
+      watchtower: 1,
+      infirmary: 1,
       cellar: 0,
       workshop: 0,
       scriptorium: 0,
       barracks: 0,
     },
-    heroes: { agnes: { level: 1, stars: 1 } },
+    heroes: { agnes: { level: 3, stars: 1 } },
     dawnPending: false,
     buildsThisDawn: 0,
     stats: { runs: 0, clears: 0, held: 0, routs: 0, kills: 0, bestNight: 0, playSeconds: 0 },

@@ -166,6 +166,30 @@ await shot("12-boss-result");
 const bossEnd = await page.evaluate(() => window.lastward.battleState);
 console.log("  boss end:", JSON.stringify(bossEnd));
 
+// Act II opener: the framing banner and the act's peak flag.
+await page.evaluate(() => {
+  const app = window.lastward;
+  app.save.night = 6;
+  app.save.stats.bestNight = 5;
+  app.save.heroes.tobias = { level: 6, stars: 1 };
+  app.show("briefing");
+});
+await sleep(300);
+await shot("13-act-opener");
+
+// The run end at night 30, handing off to the Reckoning.
+await page.evaluate(() => {
+  const app = window.lastward;
+  app.save.night = 31;
+  app.save.day = 30;
+  app.save.stats.bestNight = 30;
+  app.save.stats.clears = 30;
+  app.save.stats.runs = 33;
+  app.show("runend");
+});
+await sleep(300);
+await shot("14-run-end");
+
 await browser.close();
 
 if (errors.length) {
