@@ -81,6 +81,7 @@ class TriageSession implements MiniGameInstance {
   private stagesCleared = 0;
   private score = 0;
   private done = false;
+  private won = false;
   private helpers: Record<"remove" | "recall" | "flip", number> = {
     remove: TRIAGE_RULES.helpers.remove.stock,
     recall: TRIAGE_RULES.helpers.recall.stock,
@@ -148,6 +149,7 @@ class TriageSession implements MiniGameInstance {
     }
     if (this.stagesCleared >= SESSION_STAGES) {
       this.status = "Ward cleared. Every card triaged.";
+      this.won = true;
       this.finish();
       return;
     }
@@ -168,6 +170,7 @@ class TriageSession implements MiniGameInstance {
     this.render();
     this.api.finish({
       gameId: "triage",
+      won: this.won,
       stagesCleared: this.stagesCleared,
       score: this.score,
       rewards: [

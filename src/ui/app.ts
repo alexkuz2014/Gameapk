@@ -1,8 +1,7 @@
 import { BOSS_BY_ID, MINIGAME_CONFIG, nightData, RESEARCH, TOWERS, TOWER_LIST, POWERS } from "../content";
 import { TUNING } from "../content/tuning";
 import type { CurrencyId } from "../content/types";
-import { getMiniGame, listMiniGames, registerMiniGame } from "../minigames/registry";
-import { TRIAGE } from "../minigames/triage";
+import { endSound, getMiniGame, listMiniGames, registerMiniGames } from "../minigames";
 import type { MiniGame } from "../minigames/types";
 import {
   affordableTowerDps,
@@ -164,8 +163,8 @@ export class App {
   lastResult: { result: NightResult; loot: ReturnType<typeof applyNightResult> } | null = null;
   motion: MotionPref = loadMotionPref();
   private raf = 0;
+  private minigame: { destroy(): void } | null = null;
   private pendingGame: MiniGame | null = null;
-  private session: { destroy(): void } | null = null;
   private feel: BattleFeel | null = null;
   private dawnFromWin = false;
   private insets: BoardInsets = { top: 96, bottom: 130 };
@@ -174,8 +173,7 @@ export class App {
     this.root = root;
     this.store = store;
     this.save = store.load() ?? newSave(Date.now());
-    // One door to register today; the minigames seam lands a roster boot.
-    if (!getMiniGame("triage")) registerMiniGame(TRIAGE);
+    registerMiniGames();
     this.applyMotionClass();
   }
 
@@ -199,9 +197,9 @@ export class App {
     this.screen = screen;
     cancelAnimationFrame(this.raf);
     this.raf = 0;
-    if (this.session) {
-      this.session.destroy();
-      this.session = null;
+    if (this.minigame) {
+      this.minigame.destroy();
+      this.minigame = null;
     }
     const view = this.render();
     this.root.replaceChildren(view);
@@ -1851,10 +1849,9 @@ export class App {
       rng: () => rng.next(),
       stage: 1,
       finish: (result) => {
-        // The one place a session ends: abandoning it never reaches here, so
-        // leaving early stays silent and unpaid.
-        const won = (result as { won?: boolean }).won ?? result.stagesCleared > 0;
-        audio.play((won ? "minigame_win" : "minigame_fail") as never);
+        // The one place a Back Room session ends: a session that is abandoned never
+        // reaches here, so leaving early is silent.
+        audio.play(endSound(result.won));
         const rewards = result.rewards.filter((r) => r.amount > 0);
         for (const r of rewards) {
           this.save.resources[r.currency] = (this.save.resources[r.currency] ?? 0) + r.amount;
@@ -1863,8 +1860,7 @@ export class App {
         this.persist();
         const summary = el("div", "panel session-summary");
         summary.innerHTML = `<div class="row between"><strong>${result.stagesCleared} stage${result.stagesCleared === 1 ? "" : "s"} cleared</strong><span class="chip lamp">${result.score} pts</span></div>`;
-        const summaryLine = (result as { summary?: string }).summary;
-        if (summaryLine) summary.appendChild(el("div", "tiny", summaryLine));
+        if (result.summary) summary.appendChild(el("div", "tiny muted", result.summary));
         for (const r of rewards) {
           const row = el("div", "loot-row");
           row.appendChild(el("span", "lbl", CURRENCY_LABEL[r.currency] ?? r.currency));
@@ -1878,7 +1874,7 @@ export class App {
         wrap.appendChild(back);
       },
     });
-    this.session = instance;
+    this.minigame = instance;
     return wrap;
   }
 }
