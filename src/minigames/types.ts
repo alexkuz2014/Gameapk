@@ -14,6 +14,8 @@ export interface MiniGameResult {
   gameId: string;
   stagesCleared: number;
   score: number;
+  /** One legible line the Back Room prints on its summary card: how it ended. */
+  summary?: string;
   /** Passed back through the normal economy (never applied directly). */
   rewards: MiniGameReward[];
 }
