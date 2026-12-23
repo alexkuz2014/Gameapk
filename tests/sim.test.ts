@@ -451,3 +451,25 @@ describe("boss kits", () => {
     }
   }, 30000);
 });
+
+describe("hero seams", () => {
+  it("every hero skill type is implemented or declared pending", async () => {
+    const { IMPLEMENTED_SKILLS, PENDING_SKILLS } = await import("../src/sim/heroes");
+    const authored = new Set<string>();
+    for (const hero of HERO_BY_ID_LIST()) for (const skill of hero.skills) authored.add(skill.type);
+    const declared = new Set<string>([...IMPLEMENTED_SKILLS, ...PENDING_SKILLS]);
+    for (const type of authored) {
+      expect(declared.has(type), `skill type "${type}" is neither implemented nor pending`).toBe(true);
+    }
+    for (const type of IMPLEMENTED_SKILLS) {
+      expect(authored.has(type), `implemented skill "${type}" is not authored by any hero`).toBe(true);
+    }
+    // the two lists must not overlap
+    for (const type of IMPLEMENTED_SKILLS) expect(PENDING_SKILLS).not.toContain(type);
+  });
+});
+
+function HERO_BY_ID_LIST() {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  return Object.values(HERO_BY_ID);
+}

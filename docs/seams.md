@@ -10,7 +10,9 @@ Ground rules for every seam:
 - `src/sim` stays DOM-free and deterministic. If your change can make two runs of the same
   night differ, it is wrong. `npm test` runs the determinism digest; keep it green.
 - Nothing resolves by real time. No `Date.now()` in gameplay, no timers that pay out.
-- No network, no remote assets, no analytics. Everything ships in `dist/`.
+- No network, no remote assets, no analytics. Everything ships in `dist/`
+  (`npm run check` fails the build if `dist/` has absolute paths or any `http(s)` reference).
+- Each seam folder carries its own `README.md` restating this contract where the code lives.
 - Numbers belong in `src/content/data/*.json` (via `npm run data`), not in code.
 
 ---
@@ -78,22 +80,27 @@ oil cost. Remaining games to build: Alchemy, Bottle Sort, Rat Hunt, Rune Lock, S
 
 ---
 
-## 3. Heroes and squad AI — owner of `src/sim/heroes.ts` (new file)
+## 3. Heroes and squad AI — owner of `src/sim/heroes.ts`
 
-**Owns** a new `src/sim/heroes.ts` plus the hero half of `src/sim/night.ts` *by agreement with
-the build lead* (the sim's entity loop stays one file for now).
+**Owns** `src/sim/heroes.ts` (already created, with its `README.md`) plus the hero half of
+`src/sim/night.ts` *by agreement with the build lead* (the entity loop stays one file for now).
 
-**Interface** today: hero behaviour is the `runSkills()` switch in `src/sim/night.ts` keyed on
-`HeroSkill.type` from `heroes.json` (`heal`, `shield`, `aoe`, `dot`, `aggro` implemented;
-`damage_reduction`, `crit_buff`, `execute`, `invuln`, `multi`, `line`, `cleave`, `charge`,
-`atk_buff`, `debuff` not yet). The seam is: add a case, don't restructure the loop. Target
-shape when it grows:
+**Interface** `src/sim/heroes.ts` exports the `SkillType` union, the two lists
+`IMPLEMENTED_SKILLS` / `PENDING_SKILLS`, and `HeroController`:
 
 ```ts
 export interface HeroController {
-  tick(hero: SimHero, world: NightWorld, dt: number): void;
+  id: string;
+  tick(ctx: HeroContext, dt: number, rng: () => number): void;
 }
 ```
+
+Behaviour is resolved by the `runSkills()` switch in `src/sim/night.ts`, one `case` per
+implemented type: `heal`, `shield`, `aoe`, `dot`, `aggro`, `cleanse`. Pending (authored in
+`heroes.json`, currently no-ops): `aoe_dot`, `atk_buff`, `barricade_buff`, `charge`, `cleave`,
+`crit_buff`, `damage_reduction`, `debuff`, `execute`, `invuln`, `line`, `multi`. Add a case,
+don't restructure the loop, and move the type between the two lists in the same commit — the
+test `every hero skill type is implemented or declared pending` enforces it.
 
 **Proof it works**
 
@@ -154,16 +161,21 @@ an older version still loads (migration table in `src/save/schema.ts`).
 
 ## 6. Audio — owner of `src/audio/`
 
-**Owns** a new `src/audio/` folder and nothing else.
+**Owns** `src/audio/` (already created: `types.ts`, `index.ts`, `README.md`) and nothing else.
 
-**Interface to build** (does not exist yet; keep it this thin):
+**Interface** already in the tree, wired but silent:
 
 ```ts
 export interface AudioBus {
-  unlock(): void;                            // call on the first user gesture
+  unlock(): void;                            // first user gesture; idempotent
   play(id: SoundId, opts?: { gain?: number }): void;
+  setMuted(muted: boolean): void;
 }
 ```
+
+`src/audio/index.ts` exports the single `audio` bus (a `SilentBus` today) and
+`unlockAudioOnFirstGesture()`, which the app already calls. Swap the implementation there and
+nothing else in the app changes.
 
 Constraints from the tech assessment: WebView audio needs a gesture to unlock, keep every
 sample under 200 ms, pre-decode at boot, no network fetch (bundle the files). The Bell tower
@@ -174,6 +186,7 @@ stun fires.
 
 ```bash
 npm run build && npm run preview   # first tap unlocks audio, no console warnings
+npm run check                      # dist/ stays wrap-safe
 npm run shots                      # must stay free of console errors
 ```
 

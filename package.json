@@ -9,9 +9,14 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
     "test": "vitest run",
+    "check": "node tools/check-dist.mjs",
     "balance": "vite-node tools/balance.ts",
     "shots": "node tools/shots.mjs",
-    "data": "node tools/gen-balance.mjs"
+    "data": "node tools/gen-balance.mjs",
+    "cap:install": "npm i -D @capacitor/cli && npm i @capacitor/core @capacitor/android",
+    "cap:add": "npx cap add android",
+    "cap:sync": "npm run build && npx cap sync android",
+    "cap:run": "npm run cap:sync && cd android && gradlew.bat assembleDebug"
   },
   "devDependencies": {
     "puppeteer-core": "^23.11.1",

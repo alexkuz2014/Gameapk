@@ -734,6 +734,18 @@ export class NightSim {
           h.skillCds[i] = cd;
           break;
         }
+        case "cleanse": {
+          // Nothing on the hero side carries rot yet, so cleanse lands as a purge
+          // and a small heal — the effect a player sees is the same one they expect.
+          for (const o of this.heroes) {
+            if (o.dead) continue;
+            const heal = Math.round(o.maxHp * (skill.mult ?? 0.1));
+            o.hp = Math.min(o.maxHp, o.hp + heal);
+          }
+          this.pushFloat(h.x, h.y - 0.8, "CLEANSED", "heal");
+          h.skillCds[i] = cd;
+          break;
+        }
         case "aggro": {
           if (this.enemies.some((e) => e.state !== "die" && Math.hypot(e.x - h.x, e.y - h.y) < 5.5)) {
             h.shieldUntil = this.time + (skill.durationMs ?? 3000) / 1000;
