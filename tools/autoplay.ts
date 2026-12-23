@@ -18,6 +18,7 @@ import {
   heroLevelUpCost,
   levelHero,
   squadFor,
+  systemDawn,
 } from "../src/meta/ward";
 
 export const DT = 1 / TUNING.tickHz;
@@ -54,6 +55,12 @@ export function dawnPolicy(save: SaveState): string[] {
     }
     if (!spent) break;
   }
+  // Then the dawn's other verbs (research, stars, gear, staff, herbs), so the
+  // instrument measures the same systems a player has. Exported from the
+  // progression seam; see reports/seam-progression.md.
+  const plan = systemDawn(save);
+  for (const id of plan.studied) built.push(`study:${id}`);
+  for (const id of plan.crafted) built.push(`gear:${id}`);
   return built;
 }
 
