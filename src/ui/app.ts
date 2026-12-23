@@ -1,8 +1,7 @@
-import { nightData, TOWERS, TOWER_LIST, POWERS } from "../content";
+import { MINIGAME_CONFIG, nightData, TOWERS, TOWER_LIST, POWERS } from "../content";
 import { TUNING } from "../content/tuning";
 import type { CurrencyId } from "../content/types";
-import { getMiniGame, listMiniGames, registerMiniGame } from "../minigames/registry";
-import { TRIAGE } from "../minigames/triage";
+import { getMiniGame, listMiniGames, registerMiniGames } from "../minigames";
 import type { MiniGame } from "../minigames/types";
 import {
   affordableTowerDps,
@@ -36,7 +35,7 @@ import { createStore, type SaveStore } from "../save/store";
 import { newSave, type SaveState } from "../save/schema";
 import { TOWER_SLOTS } from "../sim/lane";
 
-type Screen = "title" | "ward" | "briefing" | "battle" | "dawn" | "backroom" | "triage";
+type Screen = "title" | "ward" | "briefing" | "battle" | "dawn" | "backroom" | "minigame";
 
 const CURRENCY_LABEL: Record<string, string> = {
   grain: "Grain",
@@ -75,13 +74,14 @@ export class App {
   sim: NightSim | null = null;
   lastResult: { result: NightResult; loot: ReturnType<typeof applyNightResult> } | null = null;
   private raf = 0;
-  private triage: { destroy(): void } | null = null;
+  private minigame: { destroy(): void } | null = null;
+  private pendingGame: MiniGame | null = null;
 
   constructor(root: HTMLElement, store = createStore()) {
     this.root = root;
     this.store = store;
     this.save = store.load() ?? newSave(Date.now());
-    if (!getMiniGame("triage")) registerMiniGame(TRIAGE);
+    registerMiniGames();
   }
 
   persist(): void {
@@ -92,9 +92,9 @@ export class App {
     this.screen = screen;
     cancelAnimationFrame(this.raf);
     this.raf = 0;
-    if (this.triage) {
-      this.triage.destroy();
-      this.triage = null;
+    if (this.minigame) {
+      this.minigame.destroy();
+      this.minigame = null;
     }
     const view = this.render();
     this.root.replaceChildren(view);
@@ -115,8 +115,8 @@ export class App {
         return this.dawnScreen();
       case "backroom":
         return this.backRoomScreen();
-      case "triage":
-        return this.triageScreen();
+      case "minigame":
+        return this.miniGameScreen();
     }
   }
 
@@ -884,11 +884,12 @@ export class App {
       body.appendChild(row);
     }
 
-    for (const name of ["Alchemy Table", "Bottle Sort", "Rat Hunt", "Rune Lock", "Steady Hands", "The Ledger"]) {
+    for (const cfg of MINIGAME_CONFIG) {
+      if (getMiniGame(cfg.id)) continue;
       const row = el("div", "building-row locked");
       const info = el("div");
-      info.appendChild(el("div", "name", name));
-      info.appendChild(el("div", "tiny muted", "Door sealed — next wave"));
+      info.appendChild(el("div", "name", cfg.name));
+      info.appendChild(el("div", "tiny muted", cfg.status === "launch" ? "Door sealed" : "Not yet carved"));
       row.appendChild(info);
       row.appendChild(el("div", "chip", "soon"));
       body.appendChild(row);
@@ -903,18 +904,18 @@ export class App {
 
   private playMiniGame(game: MiniGame): void {
     this.persist();
-    this.show("triage");
-    void game;
+    this.pendingGame = game;
+    this.show("minigame");
   }
 
-  private triageScreen(): HTMLElement {
-    const game = getMiniGame("triage");
+  private miniGameScreen(): HTMLElement {
+    const game = this.pendingGame;
     const wrap = el("div", "screen");
     const head = el("div", "footer");
     head.style.borderTop = "0";
     head.style.borderBottom = "1px solid var(--hair)";
     head.appendChild(
-      el("div", "row between", `<span class="kicker">Triage</span><span class="chip lamp">${game?.name ?? "Triage"}</span>`),
+      el("div", "row between", `<span class="kicker">Back Room</span><span class="chip lamp">${game?.name ?? "Sealed"}</span>`),
     );
     const host = el("div");
     host.style.flex = "1";
@@ -939,7 +940,14 @@ export class App {
         }
         this.persist();
         const summary = el("div", "panel");
+        summary.style.margin = "14px 12px";
+        summary.style.alignSelf = "stretch";
         summary.innerHTML = `<div class="row between"><strong>${result.stagesCleared} stage${result.stagesCleared === 1 ? "" : "s"} cleared</strong><span class="chip lamp">${result.score} pts</span></div>`;
+        if (result.summary) {
+          const line = el("div", "tiny muted");
+          line.textContent = result.summary;
+          summary.appendChild(line);
+        }
         for (const r of rewards) {
           const row = el("div", "loot-row");
           row.appendChild(el("span", "", CURRENCY_LABEL[r.currency] ?? r.currency));
@@ -953,7 +961,7 @@ export class App {
         wrap.appendChild(back);
       },
     });
-    this.triage = instance;
+    this.minigame = instance;
     return wrap;
   }
 }
