@@ -410,6 +410,7 @@ class RatView implements MiniGameInstance {
     const silver = ratReward(s.score);
     const result: MiniGameResult = {
       gameId: "rathunt",
+      won,
       stagesCleared: won ? 1 : 0,
       score: s.score,
       rewards: rewards([pay("rathunt", "silver", silver)]),

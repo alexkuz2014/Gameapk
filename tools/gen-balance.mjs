@@ -63,6 +63,19 @@ const ENEMIES = [
 ];
 
 // ---------------------------------------------------------------- bosses
+//
+// A boss is a kit (mechanics, phases, telegraphs) *and* a body: without a body
+// block nothing spawns, because bosses are not in enemies[] (their HP comes from
+// the night's wave table, not from a template). game-design.md §4.8.
+const BODIES = {
+  rat_king: { def: 60, speed: 1.5, radius: 1.05, faction: "beast", armour: 0.00 },
+  warden: { def: 90, speed: 1.4, radius: 1.15, faction: "blight", armour: 0.40 },
+  bride: { def: 70, speed: 1.6, radius: 1.00, faction: "blight", armour: 0.00 },
+  butcher: { def: 80, speed: 1.3, radius: 1.20, faction: "blight", armour: 0.15 },
+  choir: { def: 70, speed: 1.5, radius: 1.10, faction: "blight", armour: 0.00 },
+  shadow: { def: 90, speed: 1.7, radius: 1.00, faction: "blight", armour: 0.00 },
+};
+
 const BOSSES = [
   { id: "rat_king", night: 5, act: 1, name: "The Rat King", phases: [{ at: 1.00, attacks: ["swarm_bite", "call_rats"] }],
     mechanic: { id: "split", trigger: "hp_below_0.5", effect: "spawn_3_rats", healOnAltar: 0.10 },
@@ -558,7 +571,7 @@ const meta = {
 
 const out = [];
 out.push(writeJson("nights.json", { meta, nights }));
-out.push(writeJson("enemies.json", { meta, enemies: ENEMIES, bosses: BOSSES,
+out.push(writeJson("enemies.json", { meta, enemies: ENEMIES, bosses: BOSSES.map((b) => ({ ...b, body: BODIES[b.id] })),
   actMixes: Object.fromEntries(Object.entries(ACT_MIX).map(([k, v]) => [k, v.map(([id, share]) => ({ enemyId: id, share }))])),
   actNames: ACT_NAMES }));
 out.push(writeJson("buildings.json", buildingsOut));

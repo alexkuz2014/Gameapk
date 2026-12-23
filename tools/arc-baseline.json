@@ -1,0 +1,4 @@
+{
+  "wallNight": 6,
+  "note": "Measured 2026-12-23 at c967667 with the greedy auto-player and slice-only systems: Act II opens and the ward cannot yet field 99 DPS (plan 75). The progression seam (research, gear, hero stars, the Barracks' 4th slot) is what moves this number later. `npm run arc -- --gate` fails only if the wall moves EARLIER than this."
+}

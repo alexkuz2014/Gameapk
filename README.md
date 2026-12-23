@@ -26,7 +26,11 @@ npm test             # 33 tests: determinism, damage/faction math, wave director
 npm run build        # tsc --noEmit + vite build must be clean
 npm run check        # fails if dist/ has absolute paths or any http(s) reference
 npm run balance      # headless auto-player, nights 1-6: result, altar HP, DPS vs required
+npm run arc          # per-night planned vs required DPS for all 30 nights, wall marked
+npm run arc:gate     # fails if the progression wall moves EARLIER than tools/arc-baseline.json
+npm run mq -- --main # merge gate: gates a branch (or main) in a scratch clone
 npm run shots        # drives the built game in headless Chrome, writes renders/*.png
+npm run shots:360    # the same pass at 360 px, the narrowest target phone
 npm run data         # regenerate src/content/data from tools/gen-balance.mjs
 ```
 
@@ -111,4 +115,5 @@ Notes for whoever takes it:
 - `docs/seams.md` — the six specialist seams: folder, interface, proof command, done-criteria.
 - `docs/content-schema.md` — the content contract (generated data + authored economy content).
 - `docs/save-schema.md` — save versions, migration rules, and what never accrues offline.
+- `docs/merge-queue.md` — how a seam branch becomes `main`, and what the gate checks.
 - `src/*/README.md` — one page per seam folder, the same contract stated where the code lives.

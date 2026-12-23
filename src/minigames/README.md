@@ -46,7 +46,7 @@ A fresh session ends in a win or a legible fail inside the data's target window.
 ```bash
 npm test                  # tests/minigames.test.ts: board sizing, reward formulas,
                           # win and fail paths, generated-board solvability, pacing
-npm run shots             # 13..20: every door played with real taps
+npm run shots             # 21..28: every door played with real taps
 npm run dev               # Ward -> Back Room -> Play
 ```
 

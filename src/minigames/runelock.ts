@@ -231,6 +231,7 @@ class RuneView implements MiniGameInstance {
     const antitoxin = s.payout;
     const result: MiniGameResult = {
       gameId: "runelock",
+      won,
       stagesCleared: s.solved.length,
       score: antitoxin,
       rewards: rewards([pay("runelock", "antitoxin", antitoxin)]),

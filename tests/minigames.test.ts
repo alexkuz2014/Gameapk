@@ -21,7 +21,7 @@ import {
   replaySolution,
   scrambleBoard,
 } from "../src/minigames/bottlesort";
-import { LAUNCH_GAMES, registerMiniGames, registeredIds } from "../src/minigames/index";
+import { LAUNCH_GAMES, endSound, registerMiniGames, registeredIds } from "../src/minigames/index";
 import { RATHUNT, RatSession, ratDamage, ratQuota, ratReward } from "../src/minigames/rathunt";
 import { runeRewardForLock, RuneSession, scoreGuess, lockShape } from "../src/minigames/runelock";
 import {
@@ -34,6 +34,8 @@ import {
 } from "../src/minigames/steadyhands";
 import { TRIAGE } from "../src/minigames/triage";
 import { toCurrency } from "../src/minigames/rewards";
+import { PATCHES } from "../src/audio/patches";
+import { SilentBus } from "../src/audio/types";
 import { Rng } from "../src/sim/rng";
 
 const rngOf = (seed: number): (() => number) => {
@@ -57,6 +59,20 @@ describe("back room roster", () => {
       expect(game.oilCost).toBe(MINIGAME_CONFIG_BY_ID[game.id].oilCost);
     }
     expect(STEADYHANDS.oilCost).toBe(MINIGAME_CONFIG_BY_ID.steadyhands.oilCost);
+  });
+
+  it("sounds the end of a session, and only through the audio bus", () => {
+    const bus = new SilentBus();
+    bus.play(endSound(true));
+    expect(bus.history, "a bus that was never unlocked stays silent").toEqual([]);
+    bus.unlock();
+    bus.play(endSound(true));
+    bus.play(endSound(false));
+    expect(bus.history).toEqual(["minigame_win", "minigame_fail"]);
+    for (const id of ["minigame_win", "minigame_fail"]) expect(PATCHES[id], id).toBeTruthy();
+    bus.setMuted(true);
+    bus.play(endSound(true));
+    expect(bus.history, "a muted bus swallows the outcome").toEqual(["minigame_win", "minigame_fail"]);
   });
 
   it("maps every reward bucket in the data onto a currency the save knows", () => {

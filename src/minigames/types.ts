@@ -12,6 +12,8 @@ export interface MiniGameReward {
 
 export interface MiniGameResult {
   gameId: string;
+  /** True only when the session ended in its win state, never when it ran out of moves. */
+  won: boolean;
   stagesCleared: number;
   score: number;
   /** One legible line the Back Room prints on its summary card: how it ended. */

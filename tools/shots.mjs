@@ -160,7 +160,7 @@ const oilLeft = () => page.evaluate(() => window.lastward.save.resources.oil);
 // --- Alchemy: tap a set, tap hexes, watch stacks merge and pop.
 const alchemyDoor = await openDoor("Alchemy");
 console.log("  alchemy door:", alchemyDoor);
-await shot("13-alchemy");
+await shot("21-alchemy");
 // A thumb-sized policy: for every open hex, put down a set of the colour it already
 // holds (or any set on an empty hex). Matching sets merge and pop.
 const alchemyPlay = async (rounds) => {
@@ -195,7 +195,7 @@ const alchemyPlay = async (rounds) => {
 };
 await alchemyPlay(3);
 await sleep(200);
-await shot("14-alchemy-play");
+await shot("22-alchemy-play");
 const alchemy = await page.evaluate(() => ({
   points: document.querySelector(".mg-meters")?.textContent ?? "",
   stacks: [...document.querySelectorAll(".alch-hex .n")].map((n) => n.textContent),
@@ -235,7 +235,7 @@ for (let i = 0; i < pourPlan.length && landed < 3; i++) {
     }
   }
 }
-await shot("15-bottlesort-play");
+await shot("23-bottlesort-play");
 const bottle = await page.evaluate(() => ({
   meta: document.querySelector(".bs-meta")?.textContent ?? "",
   lifted: document.querySelectorAll(".bs-tube.lifted").length,
@@ -260,7 +260,7 @@ for (let i = 0; i < 6; i++) {
   await sleep(150);
 }
 await sleep(900);
-await shot("16-rathunt-play");
+await shot("24-rathunt-play");
 const rat = await page.evaluate(() => ({
   meters: document.querySelector(".mg-meters")?.textContent ?? "",
   status: document.querySelector(".mg-status")?.textContent ?? "",
@@ -294,7 +294,7 @@ for (let turn = 0; turn < 3; turn++) {
   }
 }
 await sleep(250);
-await shot("17-runelock-play");
+await shot("25-runelock-play");
 const rune = await page.evaluate(() => ({
   turns: document.querySelectorAll(".rune-turn").length,
   pips: document.querySelectorAll(".pip").length,
@@ -338,7 +338,7 @@ for (const stop of wound.stops) {
         await sleep(24);
       }
       await sleep(120);
-      await shot("18-steadyhands-play");
+      await shot("26-steadyhands-play");
       const mid = await page.evaluate(() => document.querySelector(".mg-meters")?.textContent ?? "");
       console.log("  steady hands (mid):", JSON.stringify(mid));
       if (!(Number((mid.match(/wound\s*(\d+)%/i) || [])[1] ?? 0) > 40))
@@ -348,7 +348,7 @@ for (const stop of wound.stops) {
 }
 await page.mouse.up();
 await sleep(400);
-await shot("19-steadyhands-result");
+await shot("27-steadyhands-result");
 const steady = await page.evaluate(() => ({
   card: document.querySelector(".screen .panel")?.textContent ?? "",
 }));
@@ -366,7 +366,7 @@ for (let i = 0; i < 12; i++) {
   await sleep(120);
 }
 await sleep(4500);
-await shot("20-rathunt-result");
+await shot("28-rathunt-result");
 const ratEnd = await page.evaluate(() => ({
   card: document.querySelector(".screen .panel")?.textContent ?? "",
   silver: window.lastward.save.resources.silver,
@@ -412,6 +412,73 @@ await sleep(900);
 await shot("12-boss-result");
 const bossEnd = await page.evaluate(() => window.lastward.battleState);
 console.log("  boss end:", JSON.stringify(bossEnd));
+
+// Act II opener: the framing banner and the act's peak flag.
+await page.evaluate(() => {
+  const app = window.lastward;
+  app.save.night = 6;
+  app.save.stats.bestNight = 5;
+  app.save.heroes.tobias = { level: 6, stars: 1 };
+  app.show("briefing");
+});
+await sleep(300);
+await shot("13-act-opener");
+
+// The run end at night 30, handing off to the Reckoning.
+await page.evaluate(() => {
+  const app = window.lastward;
+  app.save.night = 31;
+  app.save.day = 30;
+  app.save.stats.bestNight = 30;
+  app.save.stats.clears = 30;
+  app.save.stats.runs = 33;
+  app.show("runend");
+});
+await sleep(300);
+await shot("14-run-end");
+
+// The Ward Book: research tree, relics, gear, staff, plague, stores.
+await page.evaluate(() => {
+  const app = window.lastward;
+  app.save.night = 6;
+  app.save.day = 5;
+  app.save.buildings.scriptorium = 2;
+  app.save.buildings.workshop = 6;
+  app.save.resources.study = 400;
+  app.save.resources.silver = 900;
+  app.save.resources.timber = 900;
+  app.save.resources.herbs = 60;
+  app.save.resources.shards = 40;
+  app.save.research = ["medicine_1", "medicine_2"];
+  app.save.relics = { tarnished_scalpel: 2, mothers_thimble: 1, gut_suture: 1, bell_clapper: 1 };
+  app.save.infection = 34;
+  app.save.gear = { equipped: { agnes: { weapon: "bone_lancet" } }, bag: ["silvered_lancet", "linen_mask"] };
+  app.show("book");
+});
+await sleep(300);
+await shot("15-ward-book");
+
+// A relic tooltip: tapping the relic row opens the detail inline.
+const relicRow = await page.$(".relic-row");
+if (!relicRow) throw new Error("no relic row in the Ward Book");
+await relicRow.click();
+await sleep(250);
+await shot("16-relic-tooltip");
+const tooltip = await page.evaluate(() => {
+  const tip = document.querySelector(".relic-tip");
+  return { visible: !!tip && tip.style.display !== "none", text: (tip?.textContent ?? "").slice(0, 80) };
+});
+console.log("  relic tooltip:", JSON.stringify(tooltip));
+
+// The Reckoning confirm screen (the run is over at night 30).
+await page.evaluate(() => {
+  const app = window.lastward;
+  app.save.night = 31;
+  app.save.day = 30;
+  app.show("reckoning");
+});
+await sleep(300);
+await shot("17-reckoning-confirm");
 
 await browser.close();
 

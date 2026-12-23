@@ -428,6 +428,7 @@ class SteadyView implements MiniGameInstance {
     const money = steadyReward(won, s.sRank);
     const result: MiniGameResult = {
       gameId: "steadyhands",
+      won,
       stagesCleared: won ? 1 : 0,
       score: Math.round((won ? 100 : 0) + s.steadiness),
       rewards: rewards([pay("steadyhands", "relicFragments", money.fragments + money.bonus)]),

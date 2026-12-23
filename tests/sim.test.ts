@@ -3,6 +3,7 @@ import {
   BUILDING_BY_ID,
   ENEMY_BY_ID,
   HERO_BY_ID,
+  HERO_DATA,
   NIGHTS,
   TOWERS,
   MINIGAME_CONFIG_BY_ID,
@@ -204,12 +205,11 @@ describe("dawn meta", () => {
     const save = newSave(0, 11);
     save.resources.grain = 5000;
     save.resources.timber = 5000;
-    expect(income(save).grain).toBe(40);
-    // At ward level 1 the only legal build is the Ward Hall itself.
-    expect(build(save, "granary").reason).toMatch(/Ward Hall/i);
+    expect(income(save).grain).toBe(62); // Granary 2: 40 × 2^(4/3)
     const first = build(save, "ward_hall");
     expect(first.ok).toBe(true);
-    const second = build(save, "sawpit");
+    // one crew at Ward Hall 1, so the second build waits for tomorrow
+    const second = build(save, "ward_hall");
     expect(second.ok).toBe(false);
     expect(second.reason).toMatch(/crews/i);
   });
@@ -218,12 +218,13 @@ describe("dawn meta", () => {
     const save = newSave(0, 11);
     save.resources.grain = 100000;
     save.resources.timber = 100000;
+    save.night = 1;
     expect(build(save, "herb_garden").reason).toMatch(/night 2/i);
     save.night = 2;
-    // buildings.json gates level 2 behind Ward Hall 3; with the documented
-    // one-level slack that reads as Ward Hall 2.
-    expect(build(save, "granary").reason).toMatch(/Ward Hall 2/i);
-    save.buildings.ward_hall = 2;
+    // Granary is already at 2 with the Hall at 1; buildings.json gates level 3
+    // behind Ward Hall 4, which the one-level slack reads as Ward Hall 3.
+    expect(build(save, "granary").reason).toMatch(/Ward Hall 3/i);
+    save.buildings.ward_hall = 3;
     const res = build(save, "granary");
     expect(res.ok).toBe(true);
   });
@@ -301,9 +302,10 @@ describe("dawn meta", () => {
 
   it("costs the next building level from the data table", () => {
     const save = newSave(0, 3);
+    // granary starts at 2, so the next level is levels[2]
     const cost = buildingCostFor(save, "granary");
-    expect(cost.grain).toBe(BUILDING_BY_ID.granary.levels[1].costGrain);
-    expect(cost.timber).toBe(BUILDING_BY_ID.granary.levels[1].costTimber);
+    expect(cost.grain).toBe(BUILDING_BY_ID.granary.levels[2].costGrain);
+    expect(cost.timber).toBe(BUILDING_BY_ID.granary.levels[2].costTimber);
   });
 
   it("builds the squad from unlocked heroes with faction bonus applied", () => {
@@ -315,7 +317,8 @@ describe("dawn meta", () => {
     save.heroes.ilse = { level: 1, stars: 1 };
     squad = squadFor(save);
     expect(squad).toHaveLength(3);
-    expect(towerDamageBonus(save)).toBe(0);
+    // a fresh ward has a Watchtower L1, so towers already get its +6%
+    expect(towerDamageBonus(save)).toBe(BUILDING_BY_ID.watchtower.levels[0].effect.effects!.towerDamagePct);
   });
 });
 
@@ -473,3 +476,76 @@ function HERO_BY_ID_LIST() {
   // eslint-disable-next-line @typescript-eslint/no-var-requires
   return Object.values(HERO_BY_ID);
 }
+
+describe("the arc (nights 1-30, from the data package)", () => {
+  it("has six acts of five nights, each closing on a boss", async () => {
+    const { ACTS, BOSS_NIGHTS } = await import("../src/meta/arc");
+    expect(ACTS).toHaveLength(6);
+    for (const act of ACTS) {
+      expect(act.nights).toHaveLength(5);
+      expect(act.bossNight).toBe(act.last);
+      expect(BOSS_NIGHTS).toContain(act.bossNight);
+    }
+    expect(ACTS[0].first).toBe(1);
+    expect(ACTS[5].last).toBe(30);
+    // acts are contiguous and cover every night exactly once
+    const flat = ACTS.flatMap((a) => a.nights);
+    expect(flat).toEqual(Array.from({ length: 30 }, (_, i) => i + 1));
+  });
+
+  it("marks act openers, finales and peaks from the data", async () => {
+    const { arcProgress, ACTS } = await import("../src/meta/arc");
+    expect(arcProgress(1).opensAct).toBe(true);
+    expect(arcProgress(2).opensAct).toBe(false);
+    for (const act of ACTS) {
+      expect(arcProgress(act.first).opensAct).toBe(true);
+      expect(arcProgress(act.last).finale).toBe(true);
+    }
+    // the peak of each act is its hardest non-boss night, per requiredDps
+    for (const act of ACTS) {
+      const peaks = act.nights.filter((n) => arcProgress(n).peaksAct);
+      expect(peaks).toHaveLength(1);
+      expect(arcProgress(peaks[0]).finale).toBe(false);
+    }
+  });
+
+  it("ends the run at night 30 and offers the Reckoning", async () => {
+    const { arcProgress, reckoningOffer, RUN_END_NIGHT } = await import("../src/meta/arc");
+    expect(RUN_END_NIGHT).toBe(30);
+    expect(arcProgress(29, 28).runEnd).toBe(false);
+    expect(arcProgress(30, 30).runEnd).toBe(true);
+    expect(reckoningOffer(29).available).toBe(false);
+    expect(reckoningOffer(30).available).toBe(true);
+    expect(reckoningOffer(30).nightsCleared).toBe(30);
+  });
+
+  it("plays every night 6-30 to an outcome without a hang or a NaN", () => {
+    // A squad the data allows by each night (unlocked heroes, level at the Hall cap)
+    // placed on a plain holding pattern: the point is that the machine runs, not that
+    // a greedy player wins — that is what `npm run arc` measures.
+    const results: string[] = [];
+    for (let night = 6; night <= 30; night++) {
+      const save = newSave(0, 4242);
+      save.night = night;
+      for (const def of HERO_DATA) {
+        if (night >= def.unlockNight) save.heroes[def.id] = { level: Math.min(60, 10 + night), stars: 1 };
+      }
+      save.buildings.ward_hall = 12;
+      save.buildings.watchtower = 6;
+      const sim = new NightSim(nightSetup(save));
+      sim.placeTower("gate", "lamppost");
+      sim.placeTower("altar", "lamppost");
+      let steps = 0;
+      while (sim.phase !== "won" && sim.phase !== "lost" && steps < 60 * 420) {
+        sim.update(1 / 60);
+        steps++;
+      }
+      const res = sim.result();
+      expect(Number.isFinite(res.altarHp)).toBe(true);
+      expect(["clear", "held", "rout"]).toContain(res.outcome);
+      expect(res.seconds).toBeGreaterThan(5);
+      results.push(`${night}:${res.outcome}`);
+    }
+    expect(results).toHaveLength(25);
+  }, 120000);
+});

@@ -383,6 +383,7 @@ class BottleView implements MiniGameInstance {
     const par = Math.round((s.parMs * Math.max(1, s.levelsSolved)) / 1000);
     const result: MiniGameResult = {
       gameId: "bottlesort",
+      won,
       stagesCleared: s.levelsSolved,
       score: s.levelsSolved * 100 + s.poursLeft,
       summary: won

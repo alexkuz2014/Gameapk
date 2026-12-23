@@ -1,4 +1,4 @@
-import { MINIGAME_CONFIG, nightData, TOWERS, TOWER_LIST, POWERS } from "../content";
+import { MINIGAME_CONFIG, nightData, RESEARCH, TOWERS, TOWER_LIST, POWERS } from "../content";
 import { TUNING } from "../content/tuning";
 import type { CurrencyId } from "../content/types";
 import { getMiniGame, listMiniGames, registerMiniGames } from "../minigames";
@@ -26,6 +26,39 @@ import {
   startLanterns,
   todayIncomeLabel,
   applyNightResult,
+  ashNodeAvailable,
+  buyAshNode,
+  buyResearch,
+  clearWorker,
+  craftGear,
+  crateTotal,
+  equipGear,
+  gearCraftCost,
+  gearTierGate,
+  GEAR_ITEMS,
+  GEAR_SLOTS,
+  heroModifiers,
+  infectionGain,
+  infectionSquadMul,
+  ownedRelics,
+  prestigeReady,
+  rarityName,
+  reckoning,
+  reckoningPreview,
+  relicCounts,
+  relicStatLines,
+  RELIC_SETS,
+  researchView,
+  ashesFor,
+  assignWorker,
+  ASH_NODES,
+  stockpileCap,
+  treatInfection,
+  workerPool,
+  workersFree,
+  workerSlotsFor,
+  infectionHealCost,
+  STAT_LABEL,
   type Cost,
 } from "../meta/ward";
 import { NightSim, type NightResult } from "../sim/night";
@@ -34,8 +67,27 @@ import { Rng } from "../sim/rng";
 import { createStore, type SaveStore } from "../save/store";
 import { newSave, type SaveState } from "../save/schema";
 import { TOWER_SLOTS } from "../sim/lane";
+import { ACTS, RUN_END_NIGHT, actBanner, arcProgress, reckoningOffer } from "../meta/arc";
+import { nightAudio } from "../audio";
 
-type Screen = "title" | "ward" | "briefing" | "battle" | "dawn" | "backroom" | "minigame";
+type Screen =
+  | "title"
+  | "ward"
+  | "briefing"
+  | "battle"
+  | "dawn"
+  | "backroom"
+  | "minigame"
+  | "runend"
+  | "book"
+  | "reckoning";
+
+const BUILDING_NAMES: Record<string, string> = {
+  granary: "Granary",
+  sawpit: "Sawpit",
+  herb_garden: "Herb Garden",
+  infirmary: "Infirmary",
+};
 
 const CURRENCY_LABEL: Record<string, string> = {
   grain: "Grain",
@@ -117,6 +169,12 @@ export class App {
         return this.backRoomScreen();
       case "minigame":
         return this.miniGameScreen();
+      case "runend":
+        return this.runEndScreen();
+      case "book":
+        return this.bookScreen();
+      case "reckoning":
+        return this.reckoningScreen();
     }
   }
 
@@ -183,8 +241,20 @@ export class App {
     const body = el("div", "stack");
     const data = nightData(this.save.night);
 
-    body.appendChild(el("div", "kicker", `Night ${this.save.night} · Act ${data.act} · ${data.actName}`));
+    const arc = arcProgress(this.save.night, this.save.stats.bestNight);
+    body.appendChild(
+      el(
+        "div",
+        "kicker",
+        `Night ${this.save.night} of ${RUN_END_NIGHT} · Act ${arc.act.act} of ${ACTS.length} · ${arc.act.name}`,
+      ),
+    );
     body.appendChild(el("h2", "", "The Ward"));
+    const ladder = el("div", "tiny muted");
+    ladder.textContent = ACTS.map(
+      (a) => (a.act === arc.act.act ? `[${a.name}]` : a.act < arc.act.act ? `${a.name} ✓` : a.name),
+    ).join(" · ");
+    body.appendChild(ladder);
     body.appendChild(this.resourceStrip());
 
     if (this.save.dawnPending) {
@@ -238,6 +308,7 @@ export class App {
     const oil = this.save.resources.oil ?? 0;
     const room = button(`Back Room · ${oil} oil`, "ghost", () => this.show("backroom"));
     row.appendChild(room);
+    row.appendChild(button(`Ward Book · ${ownedRelics(this.save).length} relics`, "ghost", () => this.show("book")));
     if (this.save.dawnPending) {
       row.appendChild(button("Dawn", "ghost", () => this.show("dawn")));
     }
@@ -258,8 +329,20 @@ export class App {
     const ratio = you / Math.max(1, forecast.requiredDps);
     const verdict = ratio >= 1 ? "good" : ratio >= 0.7 ? "amber" : "red";
 
+    const arc = arcProgress(data.id, this.save.stats.bestNight);
+    if (arc.opensAct) {
+      const banner = actBanner(data.id);
+      const box = el("div", "panel");
+      box.innerHTML =
+        `<div class="kicker">${banner.title}</div>` +
+        `<div class="body-copy" style="margin-top:6px">${banner.line}</div>`;
+      body.appendChild(box);
+    }
     body.appendChild(el("div", "kicker", `Act ${data.act} · ${data.actName} · Night ${data.id}`));
     body.appendChild(el("h2", "", data.isBossNight ? `${forecast.bossName} comes` : "The lane is quiet"));
+    if (arc.peaksAct) {
+      body.appendChild(el("div", "chip rust", "the hardest night of this act"));
+    }
 
     const compare = el("div", "dps-compare");
     const youCell = el("div", "dps-cell you");
@@ -604,6 +687,7 @@ export class App {
             state.acc -= 1 / TUNING.tickHz;
           }
         }
+        nightAudio.sample(sim);
         updateHud();
         this.drawNow();
         if (sim.phase === "won" || sim.phase === "lost") {
@@ -646,6 +730,7 @@ export class App {
     for (let i = 0; i < steps; i++) {
       if (sim.phase === "won" || sim.phase === "lost") break;
       sim.update(1 / TUNING.tickHz);
+      nightAudio.sample(sim);
     }
     this.drawNow();
   }
@@ -738,6 +823,27 @@ export class App {
       r.appendChild(el("span", "tiny", Object.entries(applied.income).map(([k, v]) => `+${v} ${k}`).join(" · ")));
       lootBox.appendChild(r);
     }
+    if (applied.drops?.gear) {
+      const r = el("div", "loot-row");
+      r.appendChild(el("span", "", "Gear"));
+      r.appendChild(
+        el(
+          "span",
+          "chip lamp",
+          applied.drops.gear.silver ? `${applied.drops.gear.item.name} (spare · +${applied.drops.gear.silver} Silver)` : applied.drops.gear.item.name,
+        ),
+      );
+      lootBox.appendChild(r);
+    }
+    if (applied.drops?.relic) {
+      const r = el("div", "loot-row");
+      r.appendChild(el("span", "", "Relic"));
+      const relic = applied.drops.relic;
+      r.appendChild(
+        el("span", "chip lamp", relic.silver ? `duplicate · +${relic.silver} Silver` : `${relic.id.replace(/_/g, " ")} · L${relic.level}`),
+      );
+      lootBox.appendChild(r);
+    }
     if (applied.joined.length) {
       const r = el("div", "loot-row");
       r.appendChild(el("span", "", "Joined the ward"));
@@ -748,6 +854,8 @@ export class App {
 
     if (result.outcome === "rout") {
       overlay.appendChild(button("Try the night again", "primary", () => this.show("briefing")));
+    } else if (this.save.night > RUN_END_NIGHT) {
+      overlay.appendChild(button("The Reckoning", "primary", () => this.show("runend")));
     } else {
       overlay.appendChild(
         button(`Night ${this.save.night} waits · Dawn`, "primary", () => {
@@ -841,8 +949,416 @@ export class App {
     footer.appendChild(button(`Begin Night ${this.save.night}`, "primary", () => this.show("briefing")));
     const row = el("div", "row");
     row.appendChild(button(`Back Room · ${this.save.resources.oil ?? 0} oil`, "ghost", () => this.show("backroom")));
+    row.appendChild(button("Ward Book", "ghost", () => this.show("book")));
     row.appendChild(button("The ward", "ghost", () => this.show("ward")));
     footer.appendChild(row);
+    wrap.appendChild(body);
+    wrap.appendChild(footer);
+    return wrap;
+  }
+
+  // --------------------------------------------------------------- run end
+
+  /**
+   * Night 30 cleared: the run is over. Prestige is the progression seam's job, so
+   * this screen shows the ward's own totals and hands off to it without inventing
+   * an Ashes number.
+   */
+  private runEndScreen(): HTMLElement {
+    const wrap = el("div", "screen");
+    const body = el("div", "stack");
+    const offer = reckoningOffer(this.save.stats.clears, null);
+    body.appendChild(el("div", "kicker", `Act ${ACTS[ACTS.length - 1].act} — ${offer.actName}`));
+    body.appendChild(el("h2", "", "The ward still stands"));
+    body.appendChild(
+      el(
+        "p",
+        "body-copy muted",
+        `${this.save.stats.clears} nights cleared, ${this.save.stats.runs} attempts, ${fmt(this.save.stats.kills)} dead things in the lane. The lamp is still lit.`,
+      ),
+    );
+
+    const totals = el("div", "panel");
+    const rows: [string, string][] = [
+      ["Nights survived", String(this.save.day)],
+      ["Best night", String(this.save.stats.bestNight)],
+      ["Clears / held / routs", `${this.save.stats.clears} / ${this.save.stats.held} / ${this.save.stats.routs}`],
+      ["Kills", fmt(this.save.stats.kills)],
+      ["Heroes", squadDefs(this.save).map((h) => `${h.name} L${heroLevel(this.save, h.id)}`).join(", ")],
+      ["Building levels", String(Object.values(this.save.buildings).reduce((a, b) => a + b, 0))],
+    ];
+    for (const [label, value] of rows) {
+      const row = el("div", "loot-row");
+      row.appendChild(el("span", "", label));
+      row.appendChild(el("span", "tiny", value));
+      totals.appendChild(row);
+    }
+    body.appendChild(totals);
+
+    const offerPanel = el("div", "panel");
+    offerPanel.innerHTML =
+      `<div class="row between"><strong>The Reckoning</strong><span class="chip ${offer.available ? "lamp" : ""}">${offer.available ? `${fmt(ashesFor(this.save))} Ashes` : "locked"}</span></div>` +
+      `<div class="tiny muted" style="margin-top:6px">Burning the ward turns thirty nights into Ashes for the Ash tree, ` +
+      `keeps your relics, stars and the Medicine line, and turns on the next Echo.</div>`;
+    body.appendChild(offerPanel);
+    if (offer.available) {
+      body.appendChild(button("Reckoning · burn the ward", "small", () => this.show("reckoning")));
+    }
+
+    const footer = el("div", "footer");
+    footer.appendChild(
+      button("Begin a new ward", "primary", () => {
+        if (!window.confirm("Burn this ward and start again at Night 1?")) return;
+        this.save = newSave(Date.now());
+        this.show("title");
+      }),
+    );
+    footer.appendChild(button("Walk the ward once more", "ghost", () => this.show("ward")));
+    wrap.appendChild(body);
+    wrap.appendChild(footer);
+    return wrap;
+  }
+
+  // -------------------------------------------------------------- ward book
+
+  private studyLine(): string {
+    const study = this.save.resources.study ?? 0;
+    const sets = RELIC_SETS.filter((s) => (relicCounts(this.save)[s.id] ?? 0) >= 3)
+      .map((s) => s.name)
+      .join(", ");
+    return `${fmt(study)} Study · ${ownedRelics(this.save).length} relics${sets ? ` · ${sets}` : ""}`;
+  }
+
+  private statLine(block: Record<string, number> | undefined): string {
+    if (!block) return "nothing";
+    return Object.entries(block)
+      .map(([k, v]) => `${v > 0 ? "+" : ""}${Math.round(v * 1000) / 10}% ${STAT_LABEL[k as never] ?? k}`)
+      .join(", ");
+  }
+
+  /**
+   * The Ward Book: the dawn's second verb. Research, relics, gear, the staff
+   * roster and the plague all resolve here, and every number on it is read from
+   * the authored data through the meta layer — the screen computes nothing.
+   */
+  private bookScreen(): HTMLElement {
+    const wrap = el("div", "screen");
+    const body = el("div", "stack");
+    body.appendChild(el("div", "kicker", `The Ward Book · Night ${this.save.night}`));
+    body.appendChild(el("h2", "", "What the ward knows"));
+    body.appendChild(el("div", "tiny muted", this.studyLine()));
+
+    // ---------------------------------------------------------------- research
+    body.appendChild(el("div", "divider"));
+    body.appendChild(el("div", "kicker", "Research · the Scriptorium"));
+    body.appendChild(
+      el(
+        "div",
+        "tiny muted",
+        (this.save.buildings.scriptorium ?? 0) < 1
+          ? "No Scriptorium yet. Each tier of the tree needs the building to stand that high."
+          : "Each tier of the tree needs the Scriptorium to stand that high.",
+      ),
+    );
+    const views = researchView(this.save);
+    for (const branch of ["medicine", "sanitation", "doctrine"]) {
+      const nodes = views.filter((v) => v.node.branch === branch);
+      if (!nodes.length) continue;
+      const known = nodes.filter((v) => v.owned).length;
+      body.appendChild(el("div", "kicker", `${nodes[0].node.branchName} · ${known}/${nodes.length}`));
+      for (const view of nodes) {
+        const row = el("div", "building-row" + (view.owned ? "" : view.gate ? " locked" : ""));
+        const info = el("div");
+        info.appendChild(el("div", "name", `${view.node.label} <span class="muted tiny">T${view.node.tier}</span>`));
+        info.appendChild(el("div", "tiny muted", view.owned ? "Known." : (view.gate ?? `${view.node.costStudy} Study`)));
+        const right = el("div");
+        right.style.textAlign = "right";
+        right.appendChild(el("div", "cost", view.owned ? "known" : `${view.node.costStudy} Study`));
+        const b = button(view.owned ? "Known" : "Study", "small", () => {
+          const res = buyResearch(this.save, view.node.id);
+          if (res.ok) this.toast(`${view.node.label} studied`);
+          else this.toast(res.reason ?? "Cannot study");
+          this.show("book");
+        });
+        b.disabled = view.owned || !!view.gate;
+        right.appendChild(b);
+        row.appendChild(info);
+        row.appendChild(right);
+        body.appendChild(row);
+      }
+    }
+
+    // ------------------------------------------------------------------ relics
+    body.appendChild(el("div", "divider"));
+    body.appendChild(el("div", "kicker", "Relics"));
+    const owned = ownedRelics(this.save);
+    for (const set of RELIC_SETS) {
+      const pieces = owned.filter((r) => r.relic.set === set.id);
+      if (!pieces.length) continue;
+      const head = el("div", "row between");
+      head.appendChild(el("div", "name", set.name));
+      head.appendChild(el("div", "chip" + (pieces.length >= 3 ? " lamp" : ""), `${pieces.length}/6`));
+      body.appendChild(head);
+      body.appendChild(
+        el(
+          "div",
+          "tiny muted",
+          pieces.length >= 6
+            ? `Six pieces: ${this.statLine(set.bonus6)} (three: ${this.statLine(set.bonus3)})`
+            : pieces.length >= 3
+              ? `Three pieces: ${this.statLine(set.bonus3)} · six would give ${this.statLine(set.bonus6)}`
+              : `Three pieces give ${this.statLine(set.bonus3)}.`,
+        ),
+      );
+      for (const { relic, level } of pieces) {
+        const row = el("div", "building-row relic-row");
+        const info = el("div");
+        info.appendChild(el("div", "name", `${relic.name} <span class="muted tiny">L${level}</span>`));
+        info.appendChild(el("div", "tiny muted", relicStatLines(relic, level).join(" · ")));
+        row.appendChild(info);
+        row.appendChild(el("div", "chip", `${rarityName(relic.rarity)} L${level}`));
+        row.addEventListener("click", () => {
+          tip.style.display = tip.style.display === "none" ? "block" : "none";
+        });
+        body.appendChild(row);
+        const tip = el("div", "panel tiny muted relic-tip");
+        tip.style.display = "none";
+        tip.innerHTML = `<strong>${relic.name}</strong> · ${rarityName(relic.rarity)} L${level}<br/><span style="color:var(--lamp)">${relicStatLines(relic, level).join(" · ")}</span><br/>${relic.blurb}`;
+        body.appendChild(tip);
+      }
+    }
+    if (!owned.length) {
+      body.appendChild(el("div", "tiny muted", "None yet. Relics come out of the dark on the every-tenth night."));
+    }
+
+    // -------------------------------------------------------------------- gear
+    body.appendChild(el("div", "divider"));
+    body.appendChild(el("div", "kicker", "Gear · the Workshop"));
+    for (const slot of GEAR_SLOTS) {
+      body.appendChild(el("div", "name", slot.name));
+      body.appendChild(el("div", "tiny muted", slot.blurb));
+      for (const item of GEAR_ITEMS.filter((i) => i.slot === slot.id)) {
+        const gate = gearTierGate(this.save, item.tier);
+        const line = el("div", "building-row" + (gate ? " locked" : ""));
+        const text = el("div");
+        text.appendChild(el("div", "tiny", `${item.name} <span class="muted">T${item.tier}</span>`));
+        text.appendChild(el("div", "tiny muted", gate ?? `${this.costLabel(gearCraftCost(item))} · ${this.statLine(item.stats)}`));
+        const craft = button("Craft", "small", () => {
+          const res = craftGear(this.save, item.id);
+          if (res.ok) this.toast(`${item.name} crafted`);
+          else this.toast(res.reason ?? "Cannot craft");
+          this.show("book");
+        });
+        craft.disabled = !!gate;
+        line.appendChild(text);
+        line.appendChild(craft);
+        body.appendChild(line);
+      }
+    }
+    const bag = this.save.gear.bag;
+    body.appendChild(el("div", "kicker", `Bag · ${bag.length}`));
+    if (!bag.length) {
+      body.appendChild(el("div", "tiny muted", "Empty. Fragments drop from the nights; the Workshop copies them."));
+    }
+    for (const itemId of bag) {
+      const item = GEAR_ITEMS.find((i) => i.id === itemId);
+      if (!item) continue;
+      const line = el("div", "building-row");
+      const text = el("div");
+      text.appendChild(el("div", "tiny", `${item.name} <span class="muted">${item.slot} T${item.tier}</span>`));
+      text.appendChild(el("div", "tiny muted", this.statLine(item.stats)));
+      const pick = document.createElement("select");
+      pick.className = "tiny";
+      for (const hero of squadDefs(this.save)) {
+        const opt = document.createElement("option");
+        opt.value = hero.id;
+        opt.textContent = hero.name;
+        pick.appendChild(opt);
+      }
+      const wear = button("Wear", "small", () => {
+        const res = equipGear(this.save, pick.value, item.id);
+        if (res.ok) this.toast("Worn");
+        else this.toast(res.reason ?? "Cannot wear");
+        this.show("book");
+      });
+      line.appendChild(text);
+      line.appendChild(pick);
+      line.appendChild(wear);
+      body.appendChild(line);
+    }
+
+    // ----------------------------------------------------------- staff + plague
+    body.appendChild(el("div", "divider"));
+    body.appendChild(el("div", "kicker", "Staff"));
+    body.appendChild(
+      el(
+        "div",
+        "tiny muted",
+        `${workersFree(this.save)} of ${workerPool(this.save)} townsfolk free. A worker adds output; one in the Infirmary takes 6 points of plague off the ward every night.`,
+      ),
+    );
+    for (const id of ["granary", "sawpit", "herb_garden", "infirmary"]) {
+      const slots = workerSlotsFor(this.save, id);
+      if (!slots) continue;
+      const posted = this.save.workers[id] ?? 0;
+      const row = el("div", "building-row");
+      const info = el("div");
+      info.appendChild(el("div", "name", `${BUILDING_NAMES[id] ?? id} <span class="muted tiny">${posted}/${slots}</span>`));
+      const right = el("div", "row");
+      const post = button("Post", "small", () => {
+        const res = assignWorker(this.save, id);
+        if (!res.ok) this.toast(res.reason ?? "No one to post");
+        this.show("book");
+      });
+      post.disabled = posted >= slots || workersFree(this.save) <= 0;
+      const recall = button("Recall", "small ghost", () => {
+        clearWorker(this.save, id);
+        this.show("book");
+      });
+      recall.disabled = posted <= 0;
+      right.appendChild(post);
+      right.appendChild(recall);
+      row.appendChild(info);
+      row.appendChild(right);
+      body.appendChild(row);
+    }
+
+    body.appendChild(el("div", "divider"));
+    body.appendChild(el("div", "kicker", "The plague"));
+    const infection = Math.round(this.save.infection * 10) / 10;
+    body.appendChild(
+      el(
+        "div",
+        "panel tiny",
+        `<div class="row between"><strong>Infection ${infection}/100</strong><span class="chip ${infection > 40 ? "rust" : ""}">squad starts at ${Math.round(infectionSquadMul(this.save) * 100)}% HP</span></div>
+         <div class="tiny muted" style="margin-top:6px">+${infectionGain(this.save)} tonight · 1 Herb burns 1 point (up to 40 a dawn).</div>`,
+      ),
+    );
+    const burn = button("Burn Herbs · treat the ward", "small", () => {
+      const want = Math.min(40, Math.ceil(this.save.infection));
+      const res = treatInfection(this.save, want);
+      if (res.ok) this.toast(`Burned ${infectionHealCost(res.healed)} Herbs`);
+      else this.toast(res.reason ?? "Nothing to burn");
+      this.show("book");
+    });
+    burn.disabled = this.save.infection <= 0 || (this.save.resources.herbs ?? 0) <= 0;
+    body.appendChild(burn);
+
+    // ------------------------------------------------------------ stores + ashes
+    body.appendChild(el("div", "divider"));
+    body.appendChild(el("div", "kicker", "Stores"));
+    body.appendChild(
+      el(
+        "div",
+        "tiny muted",
+        (["grain", "timber", "herbs"] as CurrencyId[])
+          .map((c) => `${CURRENCY_LABEL[c]} ${fmt(this.save.resources[c] ?? 0)}/${fmt(stockpileCap(this.save, c))}`)
+          .join(" · "),
+      ),
+    );
+    const crateText = Object.entries(crateTotal(this.save))
+      .map(([k, v]) => `${fmt(v ?? 0)} ${CURRENCY_LABEL[k] ?? k}`)
+      .join(" · ");
+    body.appendChild(
+      el(
+        "div",
+        "tiny muted",
+        crateText
+          ? `A crate waits for the next dawn you earn: ${crateText}. Nothing arrives with time; it waits for one more night.`
+          : "The crate is empty. Production past the cap waits in it until the next dawn you earn.",
+      ),
+    );
+
+    if (this.save.ashes > 0) {
+      body.appendChild(el("div", "kicker", `Ashes · ${fmt(this.save.ashes)}`));
+      for (const node of ASH_NODES) {
+        if (this.save.ashNodes.includes(node.id)) continue;
+        const gate = ashNodeAvailable(this.save, node.id);
+        if (gate && (this.save.ashes ?? 0) < node.cost) continue;
+        const row = el("div", "building-row" + (gate ? " locked" : ""));
+        const info = el("div");
+        info.appendChild(el("div", "name", `${node.name} <span class="muted tiny">${node.cost} Ashes</span>`));
+        info.appendChild(el("div", "tiny muted", gate ?? node.blurb));
+        const burnIn = button("Burn in", "small", () => {
+          const res = buyAshNode(this.save, node.id);
+          if (res.ok) this.toast(`${node.name} burned in`);
+          else this.toast(res.reason ?? "Cannot");
+          this.show("book");
+        });
+        burnIn.disabled = !!gate;
+        row.appendChild(info);
+        row.appendChild(burnIn);
+        body.appendChild(row);
+      }
+    }
+
+    if (prestigeReady(this.save)) {
+      body.appendChild(el("div", "divider"));
+      const rec = el("div", "panel");
+      rec.innerHTML = `<div class="row between"><strong>Thirty nights survived</strong><span class="chip lamp">${fmt(ashesFor(this.save))} Ashes</span></div>`;
+      body.appendChild(rec);
+      body.appendChild(button("Reckoning · burn the ward", "small", () => this.show("reckoning")));
+    }
+
+    const footer = el("div", "footer");
+    footer.appendChild(button(`Begin Night ${this.save.night}`, "primary", () => this.show("briefing")));
+    footer.appendChild(button("The ward", "ghost", () => this.show("ward")));
+    wrap.appendChild(body);
+    wrap.appendChild(footer);
+    return wrap;
+  }
+
+  // --------------------------------------------------------------- reckoning
+
+  /** §8 Reckoning. Two taps: this screen is the confirmation, not a shortcut. */
+  private reckoningScreen(): HTMLElement {
+    const wrap = el("div", "screen");
+    const body = el("div", "stack");
+    const preview = reckoningPreview(this.save);
+    body.appendChild(el("div", "kicker", `Reckoning · Echo ${preview.echo}`));
+    body.appendChild(el("h2", "", "Burn the ward"));
+    body.appendChild(
+      el(
+        "div",
+        "tiny muted",
+        "Thirty nights survived. The ward burns; what was learned and what was worn into the dark come forward.",
+      ),
+    );
+    const gain = el("div", "panel");
+    gain.innerHTML = `<div class="row between"><strong>Ashes</strong><span class="chip lamp">+${fmt(preview.ashes)}</span></div>
+      <div class="tiny muted" style="margin-top:6px">floor(40 × (1 + ${this.save.day}/10) × (1 + ${this.save.echo}))</div>`;
+    body.appendChild(gain);
+
+    if (preview.nextCard) {
+      const card = el("div", "panel");
+      card.innerHTML = `<div class="row between"><strong>Echo ${preview.echo} · ${preview.nextCard.name}</strong><span class="chip rust">the next run</span></div>
+        <div class="tiny muted" style="margin-top:6px">${preview.nextCard.blurb}</div>`;
+      body.appendChild(card);
+    }
+
+    body.appendChild(el("div", "kicker", "Kept"));
+    body.appendChild(el("div", "panel tiny muted", preview.keeps.join("<br/>")));
+    body.appendChild(el("div", "kicker", "Lost"));
+    body.appendChild(el("div", "panel tiny muted", preview.loses.join("<br/>")));
+
+    body.appendChild(el("div", "divider"));
+    let armed = false;
+    const confirm = button(`Burn the ward · +${fmt(preview.ashes)} Ashes`, "primary", () => {
+      if (!armed) {
+        armed = true;
+        confirm.textContent = "Tap again — this cannot be undone";
+        return;
+      }
+      reckoning(this.save, Date.now());
+      this.persist();
+      this.toast("The ward is ash. Night 1.");
+      this.show("ward");
+    });
+    body.appendChild(confirm);
+    body.appendChild(button("Not yet", "ghost", () => this.show("book")));
+
+    const footer = el("div", "footer");
+    footer.appendChild(button("The ward", "ghost", () => this.show("ward")));
     wrap.appendChild(body);
     wrap.appendChild(footer);
     return wrap;

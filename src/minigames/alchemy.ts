@@ -460,6 +460,7 @@ class AlchemyView implements MiniGameInstance {
     const money = alchemyReward(s.score);
     const result: MiniGameResult = {
       gameId: "alchemy",
+      won,
       stagesCleared: won ? 1 : 0,
       score: s.score,
       summary: won

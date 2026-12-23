@@ -32,5 +32,14 @@ export function registeredIds(): string[] {
   return listMiniGames().map((g) => g.id);
 }
 
+/**
+ * The Back Room's session sound. It lives here rather than in the host so the mapping
+ * from an outcome to a sound is one testable function: a session that ran out of moves
+ * is a fail even when it banked stages on the way.
+ */
+export function endSound(won: boolean): "minigame_win" | "minigame_fail" {
+  return won ? "minigame_win" : "minigame_fail";
+}
+
 export * from "./registry";
 export type * from "./types";
