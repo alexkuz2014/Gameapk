@@ -35,8 +35,9 @@ import { Rng } from "../sim/rng";
 import { createStore, type SaveStore } from "../save/store";
 import { newSave, type SaveState } from "../save/schema";
 import { TOWER_SLOTS } from "../sim/lane";
+import { ACTS, RUN_END_NIGHT, actBanner, arcProgress, reckoningOffer } from "../meta/arc";
 
-type Screen = "title" | "ward" | "briefing" | "battle" | "dawn" | "backroom" | "triage";
+type Screen = "title" | "ward" | "briefing" | "battle" | "dawn" | "backroom" | "triage" | "runend";
 
 const CURRENCY_LABEL: Record<string, string> = {
   grain: "Grain",
@@ -117,6 +118,8 @@ export class App {
         return this.backRoomScreen();
       case "triage":
         return this.triageScreen();
+      case "runend":
+        return this.runEndScreen();
     }
   }
 
@@ -183,8 +186,20 @@ export class App {
     const body = el("div", "stack");
     const data = nightData(this.save.night);
 
-    body.appendChild(el("div", "kicker", `Night ${this.save.night} · Act ${data.act} · ${data.actName}`));
+    const arc = arcProgress(this.save.night, this.save.stats.bestNight);
+    body.appendChild(
+      el(
+        "div",
+        "kicker",
+        `Night ${this.save.night} of ${RUN_END_NIGHT} · Act ${arc.act.act} of ${ACTS.length} · ${arc.act.name}`,
+      ),
+    );
     body.appendChild(el("h2", "", "The Ward"));
+    const ladder = el("div", "tiny muted");
+    ladder.textContent = ACTS.map(
+      (a) => (a.act === arc.act.act ? `[${a.name}]` : a.act < arc.act.act ? `${a.name} ✓` : a.name),
+    ).join(" · ");
+    body.appendChild(ladder);
     body.appendChild(this.resourceStrip());
 
     if (this.save.dawnPending) {
@@ -258,8 +273,20 @@ export class App {
     const ratio = you / Math.max(1, forecast.requiredDps);
     const verdict = ratio >= 1 ? "good" : ratio >= 0.7 ? "amber" : "red";
 
+    const arc = arcProgress(data.id, this.save.stats.bestNight);
+    if (arc.opensAct) {
+      const banner = actBanner(data.id);
+      const box = el("div", "panel");
+      box.innerHTML =
+        `<div class="kicker">${banner.title}</div>` +
+        `<div class="body-copy" style="margin-top:6px">${banner.line}</div>`;
+      body.appendChild(box);
+    }
     body.appendChild(el("div", "kicker", `Act ${data.act} · ${data.actName} · Night ${data.id}`));
     body.appendChild(el("h2", "", data.isBossNight ? `${forecast.bossName} comes` : "The lane is quiet"));
+    if (arc.peaksAct) {
+      body.appendChild(el("div", "chip rust", "the hardest night of this act"));
+    }
 
     const compare = el("div", "dps-compare");
     const youCell = el("div", "dps-cell you");
@@ -748,6 +775,8 @@ export class App {
 
     if (result.outcome === "rout") {
       overlay.appendChild(button("Try the night again", "primary", () => this.show("briefing")));
+    } else if (this.save.night > RUN_END_NIGHT) {
+      overlay.appendChild(button("The Reckoning", "primary", () => this.show("runend")));
     } else {
       overlay.appendChild(
         button(`Night ${this.save.night} waits · Dawn`, "primary", () => {
@@ -843,6 +872,65 @@ export class App {
     row.appendChild(button(`Back Room · ${this.save.resources.oil ?? 0} oil`, "ghost", () => this.show("backroom")));
     row.appendChild(button("The ward", "ghost", () => this.show("ward")));
     footer.appendChild(row);
+    wrap.appendChild(body);
+    wrap.appendChild(footer);
+    return wrap;
+  }
+
+  // --------------------------------------------------------------- run end
+
+  /**
+   * Night 30 cleared: the run is over. Prestige is the progression seam's job, so
+   * this screen shows the ward's own totals and hands off to it without inventing
+   * an Ashes number.
+   */
+  private runEndScreen(): HTMLElement {
+    const wrap = el("div", "screen");
+    const body = el("div", "stack");
+    const offer = reckoningOffer(this.save.stats.clears, null);
+    body.appendChild(el("div", "kicker", `Act ${ACTS[ACTS.length - 1].act} — ${offer.actName}`));
+    body.appendChild(el("h2", "", "The ward still stands"));
+    body.appendChild(
+      el(
+        "p",
+        "body-copy muted",
+        `${this.save.stats.clears} nights cleared, ${this.save.stats.runs} attempts, ${fmt(this.save.stats.kills)} dead things in the lane. The lamp is still lit.`,
+      ),
+    );
+
+    const totals = el("div", "panel");
+    const rows: [string, string][] = [
+      ["Nights survived", String(this.save.day)],
+      ["Best night", String(this.save.stats.bestNight)],
+      ["Clears / held / routs", `${this.save.stats.clears} / ${this.save.stats.held} / ${this.save.stats.routs}`],
+      ["Kills", fmt(this.save.stats.kills)],
+      ["Heroes", squadDefs(this.save).map((h) => `${h.name} L${heroLevel(this.save, h.id)}`).join(", ")],
+      ["Building levels", String(Object.values(this.save.buildings).reduce((a, b) => a + b, 0))],
+    ];
+    for (const [label, value] of rows) {
+      const row = el("div", "loot-row");
+      row.appendChild(el("span", "", label));
+      row.appendChild(el("span", "tiny", value));
+      totals.appendChild(row);
+    }
+    body.appendChild(totals);
+
+    const reckoning = el("div", "panel");
+    reckoning.innerHTML =
+      `<div class="row between"><strong>The Reckoning</strong><span class="chip">${offer.available ? "ready" : "locked"}</span></div>` +
+      `<div class="tiny muted" style="margin-top:6px">Burning the ward turns 30 nights into Ashes for the Ash tree. ` +
+      `The prestige system lands with the progression wave; this screen is its door.</div>`;
+    body.appendChild(reckoning);
+
+    const footer = el("div", "footer");
+    footer.appendChild(
+      button("Begin a new ward", "primary", () => {
+        if (!window.confirm("Burn this ward and start again at Night 1?")) return;
+        this.save = newSave(Date.now());
+        this.show("title");
+      }),
+    );
+    footer.appendChild(button("Walk the ward once more", "ghost", () => this.show("ward")));
     wrap.appendChild(body);
     wrap.appendChild(footer);
     return wrap;
