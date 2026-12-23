@@ -1,7 +1,7 @@
 import { MINIGAME_CONFIG, nightData, RESEARCH, TOWERS, TOWER_LIST, POWERS } from "../content";
 import { TUNING } from "../content/tuning";
 import type { CurrencyId } from "../content/types";
-import { getMiniGame, listMiniGames, registerMiniGames } from "../minigames";
+import { endSound, getMiniGame, listMiniGames, registerMiniGames } from "../minigames";
 import type { MiniGame } from "../minigames/types";
 import {
   affordableTowerDps,
@@ -68,7 +68,7 @@ import { createStore, type SaveStore } from "../save/store";
 import { newSave, type SaveState } from "../save/schema";
 import { TOWER_SLOTS } from "../sim/lane";
 import { ACTS, RUN_END_NIGHT, actBanner, arcProgress, reckoningOffer } from "../meta/arc";
-import { nightAudio } from "../audio";
+import { audio, nightAudio } from "../audio";
 
 type Screen =
   | "title"
@@ -1449,6 +1449,9 @@ export class App {
       rng: () => rng.next(),
       stage: 1,
       finish: (result) => {
+        // The one place a Back Room session ends: a session that is abandoned never
+        // reaches here, so leaving early is silent.
+        audio.play(endSound(result.won));
         const rewards = result.rewards.filter((r) => r.amount > 0);
         for (const r of rewards) {
           this.save.resources[r.currency] = (this.save.resources[r.currency] ?? 0) + r.amount;
