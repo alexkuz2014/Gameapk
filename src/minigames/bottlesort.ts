@@ -198,7 +198,7 @@ export function pourSize(tubes: number[][], from: number, to: number): number {
 
 /** minigames.json bottlesort.reward: herbs = 4 + level, antitoxin = 3. */
 export function bottleReward(levelsSolved: number): { herbs: number; antitoxin: number } {
-  const herb = rewardParams("bottlesort", "herb");
+  const herb = rewardParams("bottlesort", "herbs");
   return {
     herbs: levelsSolved > 0 ? (herb.base ?? 4) + Math.floor(herb.perUnit ?? 1) * levelsSolved : 0,
     antitoxin: levelsSolved > 0 ? (rewardParams("bottlesort", "antitoxin").base ?? 3) : 0,
@@ -390,7 +390,7 @@ class BottleView implements MiniGameInstance {
         ? `Every bottle settled: ${s.levelsSolved} of ${s.total} levels in ${seconds}s (par ${par}s).`
         : `The pours ran out on level ${s.level}; ${s.levelsSolved} level${s.levelsSolved === 1 ? "" : "s"} banked.`,
       rewards: rewards([
-        pay("bottlesort", "herb", money.herbs),
+        pay("bottlesort", "herbs", money.herbs),
         pay("bottlesort", "antitoxin", money.antitoxin),
       ]),
     };

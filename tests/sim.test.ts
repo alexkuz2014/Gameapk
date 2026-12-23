@@ -13,7 +13,7 @@ import {
 import { TUNING } from "../src/content/tuning";
 import { heroStats, levelCost, mitigation, resolveDamage, squadFactionBonus, factionCounterMul } from "../src/sim/combat";
 import { planNight, forecastNight, splitMechanic } from "../src/sim/director";
-import { NightSim } from "../src/sim/night";
+import { NightSim, SIEGE_INTERVAL, leakPressure } from "../src/sim/night";
 import { Rng } from "../src/sim/rng";
 import { newSave, migrate, SAVE_VERSION } from "../src/save/schema";
 import { createStore } from "../src/save/store";
@@ -198,6 +198,59 @@ describe("night simulation", () => {
     expect(sim.placeTower("east", "lamppost")).toBe(false);
     expect(sim.upgradeTower(sim.towers[0].id)).toBe(false);
   });
+});
+
+describe("leak pressure", () => {
+  const zeroDpsSetup = (night: number) => {
+    const save = newSave(0, 2026);
+    save.night = night;
+    const setup = nightSetup(save);
+    return { ...setup, squad: setup.squad.map((h) => ({ ...h, atk: 0 })) };
+  };
+
+  it("reads the wave table the night actually runs", () => {
+    const save = newSave(0, 2026);
+    const pressure = leakPressure(nightSetup(save));
+    const waves = nightData(1).waves.map((w) => w.units.reduce((sum, u) => sum + u.atkEach * u.count, 0));
+    const worstAtk = Math.max(...waves);
+    expect(pressure.worstWaveAtk).toBe(Math.round(worstAtk));
+    expect(pressure.worstWave).toBe(waves.indexOf(worstAtk) === -1 ? pressure.worstWave : nightData(1).waves[waves.indexOf(worstAtk)].index);
+    expect(pressure.altarMaxHp).toBe(altarMaxHp(save));
+  });
+
+  it("costs a leak at the sim's own siege cadence and kill speed", () => {
+    const save = newSave(0, 2026);
+    const setup = nightSetup(save);
+    const pressure = leakPressure(setup);
+    const dps = setup.squad.reduce((sum, h) => sum + (h.atk * h.skillMul) / h.interval, 0);
+    const wave = nightData(1).waves.find((w) => w.index === pressure.worstWave)!;
+    const atk = wave.units.reduce((sum, u) => sum + u.atkEach * u.count, 0);
+    const count = wave.units.reduce((sum, u) => sum + u.count, 0);
+    const expectedPerLeak = wave.units.reduce((sum, u) => sum + (u.atkEach / SIEGE_INTERVAL) * (u.hpEach / dps) * u.count, 0) / count;
+    expect(pressure.damagePerLeak).toBe(Math.round(expectedPerLeak));
+    expect(pressure.leaksAbsorbed).toBe(Math.floor(pressure.altarMaxHp / expectedPerLeak));
+  });
+
+  it("grades an altar by how many leaks it survives", () => {
+    const save = newSave(0, 2026);
+    const setup = nightSetup(save);
+    const small = leakPressure({ ...setup, altarMaxHp: 1 });
+    const big = leakPressure({ ...setup, altarMaxHp: 10_000_000 });
+    expect(small.verdict).toBe("fatal");
+    expect(small.leaksAbsorbed).toBe(0);
+    expect(big.verdict).toBe("roomy");
+    expect(big.leaksAbsorbed).toBeGreaterThanOrEqual(big.worstWaveEnemies);
+  });
+
+  it("agrees with the sim when the squad cannot kill a leak", () => {
+    const setup = zeroDpsSetup(1);
+    const pressure = leakPressure(setup);
+    expect(pressure.verdict).toBe("fatal");
+    expect(pressure.leaksAbsorbed).toBe(0);
+    const sim = new NightSim(setup as never);
+    runToEnd(sim);
+    expect(sim.result().outcome).toBe("held");
+  }, 30000);
 });
 
 describe("dawn meta", () => {

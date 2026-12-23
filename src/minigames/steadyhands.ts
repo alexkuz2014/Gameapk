@@ -12,8 +12,8 @@ import { el, injectStyle, makeShell, meter, rafLoop, type Shell } from "./ui";
  * `drainOffPathPerSec`; with the needle lifted it drains at `drainIdlePerSec`. Three
  * suture points must be held still for `holdMs` inside a shrinking ring.
  *
- * Rewards are `relicFragments` in the data, which the save has no currency for — they
- * are banked as Shards (see `rewards.ts`) plus the data's `relicOnSRank` on an S-rank run.
+ * Rewards are Shards off the data's `shards` bucket, plus the data's `relicOnSRank` on
+ * an S-rank run.
  */
 
 const RULES = MINIGAME_CONFIG_BY_ID.steadyhands.rules as unknown as {
@@ -27,7 +27,7 @@ const RULES = MINIGAME_CONFIG_BY_ID.steadyhands.rules as unknown as {
 };
 
 const REWARD = MINIGAME_CONFIG_BY_ID.steadyhands.reward as unknown as {
-  relicFragments: { formula: string; params: { base: number } };
+  shards: { formula: string; params: { base: number } };
   relicOnSRank: number;
 };
 
@@ -251,11 +251,11 @@ export class SteadySession {
   }
 }
 
-/** minigames.json steadyhands.reward: relicFragments = 2, plus relicOnSRank on an S run. */
+/** minigames.json steadyhands.reward: shards = 2, plus relicOnSRank on an S run. */
 export function steadyReward(won: boolean, sRank: boolean): { fragments: number; bonus: number } {
   if (!won) return { fragments: 0, bonus: 0 };
   return {
-    fragments: REWARD.relicFragments.params.base,
+    fragments: REWARD.shards.params.base,
     bonus: sRank ? REWARD.relicOnSRank : 0,
   };
 }
@@ -431,7 +431,7 @@ class SteadyView implements MiniGameInstance {
       won,
       stagesCleared: won ? 1 : 0,
       score: Math.round((won ? 100 : 0) + s.steadiness),
-      rewards: rewards([pay("steadyhands", "relicFragments", money.fragments + money.bonus)]),
+      rewards: rewards([pay("steadyhands", "shards", money.fragments + money.bonus)]),
     };
     result.summary = won
       ? `The wound is closed in ${Math.round(s.elapsed / 1000)}s with ${Math.round(s.steadiness)} steadiness left${s.sRank ? " — an S-rank hand" : ""}.`

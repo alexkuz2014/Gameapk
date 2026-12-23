@@ -104,6 +104,83 @@ export interface NightSetup {
   towerBonus: number;
 }
 
+/** Seconds between altar strikes from one besieging enemy — see `updateEnemies`. */
+export const SIEGE_INTERVAL = 1.2;
+
+/** How much leak damage a night's waves put on an altar of this size. */
+export interface LeakPressure {
+  night: number;
+  altarMaxHp: number;
+  /** Index of the wave that puts the most attack on the altar in one siege tick. */
+  worstWave: number;
+  /** That wave's total attack: the altar damage of one tick if all of it leaked. */
+  worstWaveAtk: number;
+  /** Enemies in that wave. */
+  worstWaveEnemies: number;
+  /** Seconds one average enemy of that wave stands on the altar before it falls, alone. */
+  secondsOneLeak: number;
+  /** Altar damage one leaked enemy does before the squad kills it. */
+  damagePerLeak: number;
+  /** Enemies of that wave the altar survives, each shot dead at the squad's own rate. */
+  leaksAbsorbed: number;
+  /** Altar damage the worst wave does if every enemy in it leaked. */
+  worstWaveDamage: number;
+  /** `altarMaxHp / worstWaveDamage`; below 1 a fully leaked wave ends the night. */
+  margin: number;
+  verdict: "roomy" | "tight" | "fatal";
+}
+
+/**
+ * Read-only leak estimate for the briefing. Same data the night runs: the wave table,
+ * the siege cadence below, the altar and squad this setup fields.
+ *
+ * A routed night means throughput fell short. A held night is the other failure — the
+ * wave reached the altar and out-damaged it — and a squad can clear on rate yet still
+ * lose that way. Leaks are costed at the squad's own kill speed with no towers counted,
+ * so the estimate errs toward too many leaks, never too few.
+ */
+export function leakPressure(setup: NightSetup): LeakPressure {
+  const data = nightData(setup.night);
+  const altarMaxHp = Math.max(0, setup.altarMaxHp);
+  let squadDps = 0;
+  for (const h of setup.squad) squadDps += (h.atk * h.skillMul) / Math.max(0.01, h.interval);
+
+  let worst = { index: -1, atk: 0, count: 0, damage: 0, atkPerEnemy: 0 };
+  for (const wave of data.waves) {
+    let atk = 0;
+    let count = 0;
+    let damage = 0;
+    for (const unit of wave.units) {
+      atk += unit.atkEach * unit.count;
+      count += unit.count;
+      // one leaked enemy: siege ticks per second, for as long as the squad needs to kill it
+      const ttk = squadDps > 0 ? unit.hpEach / squadDps : Infinity;
+      damage += (unit.atkEach / SIEGE_INTERVAL) * ttk * unit.count;
+    }
+    if (atk > worst.atk) worst = { index: wave.index, atk, count, damage, atkPerEnemy: count > 0 ? atk / count : 0 };
+  }
+
+  const perEnemyDps = worst.atkPerEnemy / SIEGE_INTERVAL;
+  const damagePerLeak = worst.count > 0 ? worst.damage / worst.count : 0;
+  const margin = worst.damage > 0 ? altarMaxHp / worst.damage : Number.POSITIVE_INFINITY;
+  const leaksAbsorbed = damagePerLeak > 0 ? Math.floor(altarMaxHp / damagePerLeak) : 0;
+  const verdict =
+    leaksAbsorbed >= worst.count ? "roomy" : leaksAbsorbed >= 1 ? "tight" : "fatal";
+  return {
+    night: setup.night,
+    altarMaxHp,
+    worstWave: worst.index,
+    worstWaveAtk: Math.round(worst.atk),
+    worstWaveEnemies: worst.count,
+    secondsOneLeak: perEnemyDps > 0 ? Math.round(altarMaxHp / perEnemyDps) : Number.POSITIVE_INFINITY,
+    damagePerLeak: Math.round(damagePerLeak),
+    leaksAbsorbed,
+    worstWaveDamage: Math.round(worst.damage),
+    margin: Math.round(margin * 100) / 100,
+    verdict,
+  };
+}
+
 export interface SimHero extends SquadMember {
   x: number;
   y: number;
@@ -656,7 +733,7 @@ export class NightSim {
         e.state = "siege";
         e.attackCd -= dt;
         if (e.attackCd <= 0) {
-          e.attackCd = 1.2;
+          e.attackCd = SIEGE_INTERVAL;
           this.altarHp = Math.max(0, this.altarHp - e.atk);
           this.pushFloat(ALTAR.x + 0.6, ALTAR.y - 0.4, `-${Math.round(e.atk)}`, "hit");
           if (e.titheTo !== null) this.titheAltar(e);
