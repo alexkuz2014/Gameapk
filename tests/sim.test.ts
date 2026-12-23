@@ -211,10 +211,16 @@ describe("leak pressure", () => {
   it("reads the wave table the night actually runs", () => {
     const save = newSave(0, 2026);
     const pressure = leakPressure(nightSetup(save));
-    const waves = nightData(1).waves.map((w) => w.units.reduce((sum, u) => sum + u.atkEach * u.count, 0));
-    const worstAtk = Math.max(...waves);
+    const data = nightData(1);
+    const atks = data.waves.map((w) => w.units.reduce((sum, u) => sum + u.atkEach * u.count, 0));
+    const worstAtk = Math.max(...atks);
+    const worst = data.waves[atks.indexOf(worstAtk)];
     expect(pressure.worstWaveAtk).toBe(Math.round(worstAtk));
-    expect(pressure.worstWave).toBe(waves.indexOf(worstAtk) === -1 ? pressure.worstWave : nightData(1).waves[waves.indexOf(worstAtk)].index);
+    expect(pressure.worstWave).toBe(atks.indexOf(worstAtk));
+    expect(pressure.worstWaveNumber).toBe(pressure.worstWave + 1);
+    // The wave a player is told about is a wave the night has, with the bodies it says.
+    expect(pressure.worstWaveNumber).toBeLessThanOrEqual(data.waves.length);
+    expect(pressure.worstWaveEnemies).toBe(worst.units.reduce((sum, u) => sum + u.count, 0));
     expect(pressure.altarMaxHp).toBe(altarMaxHp(save));
   });
 
@@ -223,7 +229,7 @@ describe("leak pressure", () => {
     const setup = nightSetup(save);
     const pressure = leakPressure(setup);
     const dps = setup.squad.reduce((sum, h) => sum + (h.atk * h.skillMul) / h.interval, 0);
-    const wave = nightData(1).waves.find((w) => w.index === pressure.worstWave)!;
+    const wave = nightData(1).waves[pressure.worstWave];
     const atk = wave.units.reduce((sum, u) => sum + u.atkEach * u.count, 0);
     const count = wave.units.reduce((sum, u) => sum + u.count, 0);
     const expectedPerLeak = wave.units.reduce((sum, u) => sum + (u.atkEach / SIEGE_INTERVAL) * (u.hpEach / dps) * u.count, 0) / count;

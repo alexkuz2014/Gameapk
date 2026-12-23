@@ -111,8 +111,13 @@ export const SIEGE_INTERVAL = 1.2;
 export interface LeakPressure {
   night: number;
   altarMaxHp: number;
-  /** Index of the wave that puts the most attack on the altar in one siege tick. */
+  /**
+   * Position of the wave that puts the most attack on the altar, in `nightData().waves`
+   * — 0-based, so the wave a player reads is `worstWave + 1` (also `worstWaveNumber`).
+   */
   worstWave: number;
+  /** The same wave as the briefing numbers it: 1-based. */
+  worstWaveNumber: number;
   /** That wave's total attack: the altar damage of one tick if all of it leaked. */
   worstWaveAtk: number;
   /** Enemies in that wave. */
@@ -145,8 +150,8 @@ export function leakPressure(setup: NightSetup): LeakPressure {
   let squadDps = 0;
   for (const h of setup.squad) squadDps += (h.atk * h.skillMul) / Math.max(0.01, h.interval);
 
-  let worst = { index: -1, atk: 0, count: 0, damage: 0, atkPerEnemy: 0 };
-  for (const wave of data.waves) {
+  let worst = { position: -1, atk: 0, count: 0, damage: 0, atkPerEnemy: 0 };
+  for (const [position, wave] of data.waves.entries()) {
     let atk = 0;
     let count = 0;
     let damage = 0;
@@ -157,7 +162,9 @@ export function leakPressure(setup: NightSetup): LeakPressure {
       const ttk = squadDps > 0 ? unit.hpEach / squadDps : Infinity;
       damage += (unit.atkEach / SIEGE_INTERVAL) * ttk * unit.count;
     }
-    if (atk > worst.atk) worst = { index: wave.index, atk, count, damage, atkPerEnemy: count > 0 ? atk / count : 0 };
+    if (atk > worst.atk) {
+      worst = { position, atk, count, damage, atkPerEnemy: count > 0 ? atk / count : 0 };
+    }
   }
 
   const perEnemyDps = worst.atkPerEnemy / SIEGE_INTERVAL;
@@ -169,7 +176,8 @@ export function leakPressure(setup: NightSetup): LeakPressure {
   return {
     night: setup.night,
     altarMaxHp,
-    worstWave: worst.index,
+    worstWave: worst.position,
+    worstWaveNumber: worst.position + 1,
     worstWaveAtk: Math.round(worst.atk),
     worstWaveEnemies: worst.count,
     secondsOneLeak: perEnemyDps > 0 ? Math.round(altarMaxHp / perEnemyDps) : Number.POSITIVE_INFINITY,
