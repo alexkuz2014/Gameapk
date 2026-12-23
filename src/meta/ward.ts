@@ -975,6 +975,34 @@ export function levelHero(save: SaveState, id: string): LevelResult {
   return { ok: true, cost };
 }
 
+export const MAX_STARS = 10;
+
+/** upgrades.json meta.shardsPerStar: `10*n`, n = current stars. */
+export function heroStarCost(save: SaveState, id: string): number {
+  const stars = save.heroes[id]?.stars ?? 1;
+  void save;
+  return 10 * stars;
+}
+
+export interface StarResult {
+  ok: boolean;
+  cost: number;
+  stars: number;
+  reason?: string;
+}
+
+/** Shards into stars: the horizontal ladder, kept across every Reckoning. */
+export function starUpHero(save: SaveState, id: string): StarResult {
+  if (!save.heroes[id]) return { ok: false, cost: 0, stars: 1, reason: "Not in the roster yet." };
+  const stars = save.heroes[id].stars;
+  const cost = heroStarCost(save, id);
+  if (stars >= MAX_STARS) return { ok: false, cost, stars, reason: "Ten stars is the ceiling." };
+  if ((save.resources.shards ?? 0) < cost) return { ok: false, cost, stars, reason: `Needs ${cost} Shards.` };
+  pay(save, { shards: cost }, "heroStars");
+  save.heroes[id].stars = stars + 1;
+  return { ok: true, cost, stars: stars + 1 };
+}
+
 /** upgrades.json research, now a real screen; the count is still the tree's size. */
 export function researchCount(): number {
   return RESEARCH.length;
@@ -1029,7 +1057,8 @@ export function nightLoot(night: number, result: NightResult, seed: number, mods
     herbs: Math.round(base * 0.33 * mul),
     silver: Math.round(base * 0.33 * mul) + lanternSilver,
     antitoxin: Math.round(base * 0.5 * mul),
-    shards: result.outcome === "clear" ? 1 + Math.floor((night - 1) / 4) : 0,
+    // §4.5: 1-2 shards a night plus a guaranteed 10-shard "Favour" every 5th.
+    shards: result.outcome === "clear" ? 1 + Math.floor((night - 1) / 4) + (night % 5 === 0 ? 10 : 0) : 0,
     oil: result.outcome === "clear" ? 2 + (mods?.oilFlat ?? 0) : 1 + (mods?.oilFlat ?? 0),
     study: result.outcome === "clear" ? studyIncomeFromNight(night, nightData(night).isBossNight, mods) : 0,
     lanternSilver,
@@ -1330,6 +1359,76 @@ export function buyAshNode(save: SaveState, id: string): ResearchResult {
   save.ashes -= node.cost;
   save.ashNodes.push(id);
   return { ok: true };
+}
+
+// -------------------------------------------------------------- the dawn plan
+
+export interface DawnPlanResult {
+  studied: string[];
+  crafted: string[];
+  stars: string[];
+  posted: string[];
+  treated: number;
+}
+
+/**
+ * What an ordinary dawn looks like when the player is not being clever: staff the
+ * yard, study whatever the Scriptorium allows, star up the front line while shards
+ * last, wear the best gear the Workshop can copy, and burn herbs once the plague is
+ * worth the price. It is exported so the arc instrument and the tests can play the
+ * same policy the game expects a person to play — the numbers it spends are all
+ * authored in the content files.
+ */
+export function systemDawn(save: SaveState): DawnPlanResult {
+  const out: DawnPlanResult = { studied: [], crafted: [], stars: [], posted: [], treated: 0 };
+
+  for (const id of ["granary", "sawpit", "herb_garden", "infirmary"]) {
+    while (workerSlotsFor(save, id) > (save.workers[id] ?? 0) && workersFree(save) > 0) {
+      if (!assignWorker(save, id).ok) break;
+      out.posted.push(id);
+    }
+  }
+
+  for (let pass = 0; pass < RESEARCH.length; pass++) {
+    const pick = RESEARCH.filter((n) => !hasResearch(save, n.id) && !researchGateReason(save, n))
+      .sort((a, b) => a.costStudy - b.costStudy)[0];
+    if (!pick) break;
+    if (!buyResearch(save, pick.id).ok) break;
+    out.studied.push(pick.id);
+  }
+
+  for (const hero of squadDefs(save)) {
+    for (let guard = 0; guard < 10; guard++) {
+      const res = starUpHero(save, hero.id);
+      if (!res.ok) break;
+      out.stars.push(`${hero.id}->${res.stars}`);
+    }
+  }
+
+  for (const slot of GEAR_SLOTS) {
+    const wornBy = squadDefs(save).map((h) => wornItem(save, h.id, slot.id));
+    if (wornBy.every((w) => w)) continue;
+    const options = GEAR_ITEMS.filter((i) => i.slot === slot.id && !gearTierGate(save, i.tier)).sort(
+      (a, b) => b.tier - a.tier,
+    );
+    const item = options[0];
+    if (!item) continue;
+    if (!canAfford(save, gearCraftCost(item))) continue;
+    const target = squadDefs(save).find((h) => !wornItem(save, h.id, slot.id));
+    if (!target) continue;
+    if (!craftGear(save, item.id).ok) continue;
+    if (!equipGear(save, target.id, item.id).ok) continue;
+    out.crafted.push(`${item.id}->${target.id}`);
+  }
+
+  if (save.infection > 25) {
+    const want = Math.min(PROG.meta.infection.maxBurnPerDawn, Math.floor(save.infection));
+    const affordable = Math.floor((save.resources.herbs ?? 0) * PROG.meta.infection.herbsPerPoint);
+    const res = treatInfection(save, Math.min(want, affordable));
+    if (res.ok) out.treated = res.healed;
+  }
+
+  return out;
 }
 
 // ------------------------------------------------------------- relaunch text
