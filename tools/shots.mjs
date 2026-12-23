@@ -92,8 +92,8 @@ await clickText("Antitoxin");
 await check("antitoxin cast", () => window.lastward.antitoxin > 0);
 
 // Squad order toggles.
-await clickText("Hold");
-await check("order toggled to push", () => window.lastward.stance === "push");
+await clickText("Push");
+await check("order set to push", () => window.lastward.stance === "push");
 
 await page.evaluate(() => {
   window.lastward.placeTowerAs("altar", "lamppost");
