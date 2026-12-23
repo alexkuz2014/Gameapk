@@ -4,8 +4,12 @@
  *  - no http(s) references anywhere in the shipped HTML, JS or CSS
  *  - no missing assets referenced by index.html
  *
+ * Size is a soft target, not a gate: dist past SOFT_TARGET_KB prints a warning and
+ * still passes. Nothing here fails on bytes alone.
+ *
  *   node tools/check-dist.mjs        (npm run check)
  */
+const SOFT_TARGET_KB = 400;
 import fs from "node:fs";
 import path from "node:path";
 
@@ -48,7 +52,13 @@ for (const file of files) {
 }
 
 const bytes = files.reduce((sum, f) => sum + fs.statSync(f).size, 0);
-console.log(`dist: ${files.length} files, ${(bytes / 1024).toFixed(0)} KB, ${refs.length} local refs`);
+const kb = bytes / 1024;
+console.log(
+  `dist: ${files.length} files, ${kb.toFixed(0)} KB of ${SOFT_TARGET_KB} KB soft target, ${refs.length} local refs`,
+);
+if (kb > SOFT_TARGET_KB) {
+  console.warn(`soft target exceeded: ${(kb - SOFT_TARGET_KB).toFixed(0)} KB over — offline, so not a failure`);
+}
 if (problems.length) {
   console.error("not wrap-safe:");
   for (const p of problems) console.error("  " + p);
