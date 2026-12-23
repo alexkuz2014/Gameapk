@@ -1,0 +1,22 @@
+{
+  "name": "last-ward",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Last Ward - offline portrait survival grinder (TypeScript + canvas)",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "test": "vitest run",
+    "balance": "vite-node tools/balance.ts",
+    "shots": "node tools/shots.mjs",
+    "data": "node tools/gen-balance.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^23.11.1",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.7",
+    "vitest": "^2.1.8"
+  }
+}

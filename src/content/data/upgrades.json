@@ -1,0 +1,581 @@
+{
+  "meta": {
+    "version": 1,
+    "source": "game-design.md §5.3",
+    "studyPerNight": 1,
+    "studyPerBoss": 1,
+    "heroLevelCost": "round(40 * 1.09^(level-1))",
+    "shardsPerStar": "10*n"
+  },
+  "research": [
+    {
+      "id": "medicine_1",
+      "branch": "medicine",
+      "branchName": "Medicine",
+      "tier": 1,
+      "requiresNodes": [],
+      "effectId": "squad_hp_1",
+      "label": "+8% squad HP",
+      "effect": {
+        "stat": "hp",
+        "pct": 0.08
+      },
+      "costStudy": 60,
+      "prestigeSafe": true
+    },
+    {
+      "id": "medicine_2",
+      "branch": "medicine",
+      "branchName": "Medicine",
+      "tier": 1,
+      "requiresNodes": [
+        "medicine_1"
+      ],
+      "effectId": "poison_resist",
+      "label": "Poison resist 10%",
+      "effect": {
+        "stat": "poisonResist",
+        "pct": 0.1
+      },
+      "costStudy": 81,
+      "prestigeSafe": true
+    },
+    {
+      "id": "medicine_3",
+      "branch": "medicine",
+      "branchName": "Medicine",
+      "tier": 1,
+      "requiresNodes": [
+        "medicine_2"
+      ],
+      "effectId": "antitoxin_heal",
+      "label": "Antitoxin heals +15%",
+      "effect": {
+        "stat": "antitoxinHeal",
+        "pct": 0.15
+      },
+      "costStudy": 109,
+      "prestigeSafe": true
+    },
+    {
+      "id": "medicine_4",
+      "branch": "medicine",
+      "branchName": "Medicine",
+      "tier": 2,
+      "requiresNodes": [
+        "medicine_3"
+      ],
+      "effectId": "squad_hp_1",
+      "label": "+8% squad HP",
+      "effect": {
+        "stat": "hp",
+        "pct": 0.08
+      },
+      "costStudy": 148,
+      "prestigeSafe": true
+    },
+    {
+      "id": "medicine_5",
+      "branch": "medicine",
+      "branchName": "Medicine",
+      "tier": 2,
+      "requiresNodes": [
+        "medicine_4"
+      ],
+      "effectId": "poison_resist",
+      "label": "Poison resist 10%",
+      "effect": {
+        "stat": "poisonResist",
+        "pct": 0.1
+      },
+      "costStudy": 199,
+      "prestigeSafe": true
+    },
+    {
+      "id": "medicine_6",
+      "branch": "medicine",
+      "branchName": "Medicine",
+      "tier": 2,
+      "requiresNodes": [
+        "medicine_5"
+      ],
+      "effectId": "antitoxin_heal",
+      "label": "Antitoxin heals +15%",
+      "effect": {
+        "stat": "antitoxinHeal",
+        "pct": 0.15
+      },
+      "costStudy": 269,
+      "prestigeSafe": true
+    },
+    {
+      "id": "medicine_7",
+      "branch": "medicine",
+      "branchName": "Medicine",
+      "tier": 3,
+      "requiresNodes": [
+        "medicine_6"
+      ],
+      "effectId": "squad_hp_1",
+      "label": "+8% squad HP",
+      "effect": {
+        "stat": "hp",
+        "pct": 0.08
+      },
+      "costStudy": 363,
+      "prestigeSafe": true
+    },
+    {
+      "id": "medicine_8",
+      "branch": "medicine",
+      "branchName": "Medicine",
+      "tier": 3,
+      "requiresNodes": [
+        "medicine_7"
+      ],
+      "effectId": "poison_resist",
+      "label": "Poison resist 10%",
+      "effect": {
+        "stat": "poisonResist",
+        "pct": 0.1
+      },
+      "costStudy": 490,
+      "prestigeSafe": true
+    },
+    {
+      "id": "medicine_9",
+      "branch": "medicine",
+      "branchName": "Medicine",
+      "tier": 3,
+      "requiresNodes": [
+        "medicine_8"
+      ],
+      "effectId": "antitoxin_heal",
+      "label": "Antitoxin heals +15%",
+      "effect": {
+        "stat": "antitoxinHeal",
+        "pct": 0.15
+      },
+      "costStudy": 662,
+      "prestigeSafe": true
+    },
+    {
+      "id": "medicine_10",
+      "branch": "medicine",
+      "branchName": "Medicine",
+      "tier": 4,
+      "requiresNodes": [
+        "medicine_9"
+      ],
+      "effectId": "squad_hp_1",
+      "label": "+8% squad HP",
+      "effect": {
+        "stat": "hp",
+        "pct": 0.08
+      },
+      "costStudy": 894,
+      "prestigeSafe": true
+    },
+    {
+      "id": "medicine_11",
+      "branch": "medicine",
+      "branchName": "Medicine",
+      "tier": 4,
+      "requiresNodes": [
+        "medicine_10"
+      ],
+      "effectId": "poison_resist",
+      "label": "Poison resist 10%",
+      "effect": {
+        "stat": "poisonResist",
+        "pct": 0.1
+      },
+      "costStudy": 1206,
+      "prestigeSafe": true
+    },
+    {
+      "id": "sanitation_1",
+      "branch": "sanitation",
+      "branchName": "Sanitation",
+      "tier": 1,
+      "requiresNodes": [],
+      "effectId": "tower_dmg_1",
+      "label": "+10% tower damage",
+      "effect": {
+        "stat": "towerDamage",
+        "pct": 0.1
+      },
+      "costStudy": 60,
+      "prestigeSafe": false
+    },
+    {
+      "id": "sanitation_2",
+      "branch": "sanitation",
+      "branchName": "Sanitation",
+      "tier": 1,
+      "requiresNodes": [
+        "sanitation_1"
+      ],
+      "effectId": "fire_duration",
+      "label": "Fire lasts +2 s",
+      "effect": {
+        "stat": "fireDuration",
+        "flat": 2
+      },
+      "costStudy": 81,
+      "prestigeSafe": false
+    },
+    {
+      "id": "sanitation_3",
+      "branch": "sanitation",
+      "branchName": "Sanitation",
+      "tier": 1,
+      "requiresNodes": [
+        "sanitation_2"
+      ],
+      "effectId": "crew_1",
+      "label": "+1 crew",
+      "effect": {
+        "stat": "crews",
+        "flat": 1
+      },
+      "costStudy": 109,
+      "prestigeSafe": false
+    },
+    {
+      "id": "sanitation_4",
+      "branch": "sanitation",
+      "branchName": "Sanitation",
+      "tier": 2,
+      "requiresNodes": [
+        "sanitation_3"
+      ],
+      "effectId": "tower_dmg_1",
+      "label": "+10% tower damage",
+      "effect": {
+        "stat": "towerDamage",
+        "pct": 0.1
+      },
+      "costStudy": 148,
+      "prestigeSafe": false
+    },
+    {
+      "id": "sanitation_5",
+      "branch": "sanitation",
+      "branchName": "Sanitation",
+      "tier": 2,
+      "requiresNodes": [
+        "sanitation_4"
+      ],
+      "effectId": "fire_duration",
+      "label": "Fire lasts +2 s",
+      "effect": {
+        "stat": "fireDuration",
+        "flat": 2
+      },
+      "costStudy": 199,
+      "prestigeSafe": false
+    },
+    {
+      "id": "sanitation_6",
+      "branch": "sanitation",
+      "branchName": "Sanitation",
+      "tier": 2,
+      "requiresNodes": [
+        "sanitation_5"
+      ],
+      "effectId": "crew_1",
+      "label": "+1 crew",
+      "effect": {
+        "stat": "crews",
+        "flat": 1
+      },
+      "costStudy": 269,
+      "prestigeSafe": false
+    },
+    {
+      "id": "sanitation_7",
+      "branch": "sanitation",
+      "branchName": "Sanitation",
+      "tier": 3,
+      "requiresNodes": [
+        "sanitation_6"
+      ],
+      "effectId": "tower_dmg_1",
+      "label": "+10% tower damage",
+      "effect": {
+        "stat": "towerDamage",
+        "pct": 0.1
+      },
+      "costStudy": 363,
+      "prestigeSafe": false
+    },
+    {
+      "id": "sanitation_8",
+      "branch": "sanitation",
+      "branchName": "Sanitation",
+      "tier": 3,
+      "requiresNodes": [
+        "sanitation_7"
+      ],
+      "effectId": "fire_duration",
+      "label": "Fire lasts +2 s",
+      "effect": {
+        "stat": "fireDuration",
+        "flat": 2
+      },
+      "costStudy": 490,
+      "prestigeSafe": false
+    },
+    {
+      "id": "sanitation_9",
+      "branch": "sanitation",
+      "branchName": "Sanitation",
+      "tier": 3,
+      "requiresNodes": [
+        "sanitation_8"
+      ],
+      "effectId": "crew_1",
+      "label": "+1 crew",
+      "effect": {
+        "stat": "crews",
+        "flat": 1
+      },
+      "costStudy": 662,
+      "prestigeSafe": false
+    },
+    {
+      "id": "sanitation_10",
+      "branch": "sanitation",
+      "branchName": "Sanitation",
+      "tier": 4,
+      "requiresNodes": [
+        "sanitation_9"
+      ],
+      "effectId": "tower_dmg_1",
+      "label": "+10% tower damage",
+      "effect": {
+        "stat": "towerDamage",
+        "pct": 0.1
+      },
+      "costStudy": 894,
+      "prestigeSafe": false
+    },
+    {
+      "id": "sanitation_11",
+      "branch": "sanitation",
+      "branchName": "Sanitation",
+      "tier": 4,
+      "requiresNodes": [
+        "sanitation_10"
+      ],
+      "effectId": "fire_duration",
+      "label": "Fire lasts +2 s",
+      "effect": {
+        "stat": "fireDuration",
+        "flat": 2
+      },
+      "costStudy": 1206,
+      "prestigeSafe": false
+    },
+    {
+      "id": "doctrine_1",
+      "branch": "doctrine",
+      "branchName": "Doctrine",
+      "tier": 1,
+      "requiresNodes": [],
+      "effectId": "grain_1",
+      "label": "+5% Grain/day",
+      "effect": {
+        "stat": "grainProduction",
+        "pct": 0.05
+      },
+      "costStudy": 60,
+      "prestigeSafe": false
+    },
+    {
+      "id": "doctrine_2",
+      "branch": "doctrine",
+      "branchName": "Doctrine",
+      "tier": 1,
+      "requiresNodes": [
+        "doctrine_1"
+      ],
+      "effectId": "loot_1",
+      "label": "+8% loot",
+      "effect": {
+        "stat": "loot",
+        "pct": 0.08
+      },
+      "costStudy": 81,
+      "prestigeSafe": false
+    },
+    {
+      "id": "doctrine_3",
+      "branch": "doctrine",
+      "branchName": "Doctrine",
+      "tier": 1,
+      "requiresNodes": [
+        "doctrine_2"
+      ],
+      "effectId": "oil_1",
+      "label": "+1 Lamp Oil per night",
+      "effect": {
+        "stat": "oilPerNight",
+        "flat": 1
+      },
+      "costStudy": 109,
+      "prestigeSafe": false
+    },
+    {
+      "id": "doctrine_4",
+      "branch": "doctrine",
+      "branchName": "Doctrine",
+      "tier": 2,
+      "requiresNodes": [
+        "doctrine_3"
+      ],
+      "effectId": "grain_1",
+      "label": "+5% Grain/day",
+      "effect": {
+        "stat": "grainProduction",
+        "pct": 0.05
+      },
+      "costStudy": 148,
+      "prestigeSafe": false
+    },
+    {
+      "id": "doctrine_5",
+      "branch": "doctrine",
+      "branchName": "Doctrine",
+      "tier": 2,
+      "requiresNodes": [
+        "doctrine_4"
+      ],
+      "effectId": "loot_1",
+      "label": "+8% loot",
+      "effect": {
+        "stat": "loot",
+        "pct": 0.08
+      },
+      "costStudy": 199,
+      "prestigeSafe": false
+    },
+    {
+      "id": "doctrine_6",
+      "branch": "doctrine",
+      "branchName": "Doctrine",
+      "tier": 2,
+      "requiresNodes": [
+        "doctrine_5"
+      ],
+      "effectId": "oil_1",
+      "label": "+1 Lamp Oil per night",
+      "effect": {
+        "stat": "oilPerNight",
+        "flat": 1
+      },
+      "costStudy": 269,
+      "prestigeSafe": false
+    },
+    {
+      "id": "doctrine_7",
+      "branch": "doctrine",
+      "branchName": "Doctrine",
+      "tier": 3,
+      "requiresNodes": [
+        "doctrine_6"
+      ],
+      "effectId": "grain_1",
+      "label": "+5% Grain/day",
+      "effect": {
+        "stat": "grainProduction",
+        "pct": 0.05
+      },
+      "costStudy": 363,
+      "prestigeSafe": false
+    },
+    {
+      "id": "doctrine_8",
+      "branch": "doctrine",
+      "branchName": "Doctrine",
+      "tier": 3,
+      "requiresNodes": [
+        "doctrine_7"
+      ],
+      "effectId": "loot_1",
+      "label": "+8% loot",
+      "effect": {
+        "stat": "loot",
+        "pct": 0.08
+      },
+      "costStudy": 490,
+      "prestigeSafe": false
+    },
+    {
+      "id": "doctrine_9",
+      "branch": "doctrine",
+      "branchName": "Doctrine",
+      "tier": 3,
+      "requiresNodes": [
+        "doctrine_8"
+      ],
+      "effectId": "oil_1",
+      "label": "+1 Lamp Oil per night",
+      "effect": {
+        "stat": "oilPerNight",
+        "flat": 1
+      },
+      "costStudy": 662,
+      "prestigeSafe": false
+    },
+    {
+      "id": "doctrine_10",
+      "branch": "doctrine",
+      "branchName": "Doctrine",
+      "tier": 4,
+      "requiresNodes": [
+        "doctrine_9"
+      ],
+      "effectId": "grain_1",
+      "label": "+5% Grain/day",
+      "effect": {
+        "stat": "grainProduction",
+        "pct": 0.05
+      },
+      "costStudy": 894,
+      "prestigeSafe": false
+    },
+    {
+      "id": "doctrine_11",
+      "branch": "doctrine",
+      "branchName": "Doctrine",
+      "tier": 4,
+      "requiresNodes": [
+        "doctrine_10"
+      ],
+      "effectId": "loot_1",
+      "label": "+8% loot",
+      "effect": {
+        "stat": "loot",
+        "pct": 0.08
+      },
+      "costStudy": 1206,
+      "prestigeSafe": false
+    }
+  ],
+  "prestige": {
+    "ashesFormula": "floor(40 * (1 + nightsCleared/10) * (1 + echo))",
+    "echoModifiers": {
+      "enemyHp": 0.35,
+      "enemyAtk": 0.25,
+      "reward": 0.3
+    },
+    "keeps": [
+      "hero roster",
+      "hero stars",
+      "relics",
+      "Medicine research"
+    ]
+  }
+}

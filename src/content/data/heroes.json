@@ -1,0 +1,326 @@
+{
+  "meta": {
+    "version": 1,
+    "source": "game-design.md §4.3, §4.5",
+    "statModel": {
+      "atk": "baseAtk * 1.083^(level-1) * rankMul * starMul",
+      "hp": "baseHp * 1.083^(level-1) * rankMul * starMul",
+      "def": "baseDef * 1.083^(level-1) * rankMul * starMul",
+      "starMul": "1 + 0.06*(stars-1)",
+      "rankMul": {
+        "SR": 1,
+        "SSR": 1.18,
+        "UR": 1.38
+      },
+      "growthPerLevel": 1.083,
+      "provisional": true,
+      "note": "the doc linear (12+3.2L) formula cannot track exponential enemy HP growth; exponential stat growth at 1.083 per level keeps required-vs-planned DPS inside 0.8-1.4 across all 30 nights"
+    }
+  },
+  "heroes": [
+    {
+      "id": "agnes",
+      "name": "Sister Agnes",
+      "rarity": "SR",
+      "faction": "ranger",
+      "role": "support",
+      "unlockNight": 1,
+      "atk": 11,
+      "hp": 78,
+      "def": 9,
+      "skills": [
+        {
+          "id": "hymn",
+          "name": "Hymn",
+          "type": "heal",
+          "target": "lowest_hp",
+          "mult": 0.6,
+          "cooldownMs": 6000,
+          "scaling": "atk"
+        },
+        {
+          "id": "lamp_warmth",
+          "name": "Lamp Warmth",
+          "type": "shield",
+          "target": "squad",
+          "mult": 0.25,
+          "cooldownMs": 12000,
+          "scaling": "atk"
+        }
+      ],
+      "rankMul": 1
+    },
+    {
+      "id": "bram",
+      "name": "Bram",
+      "rarity": "SR",
+      "faction": "warrior",
+      "role": "tank",
+      "unlockNight": 2,
+      "atk": 7,
+      "hp": 132,
+      "def": 16,
+      "skills": [
+        {
+          "id": "brace",
+          "name": "Brace",
+          "type": "damage_reduction",
+          "target": "self",
+          "mult": 0.3,
+          "cooldownMs": 9000
+        },
+        {
+          "id": "taunt",
+          "name": "Taunt",
+          "type": "aggro",
+          "target": "self",
+          "mult": 1,
+          "cooldownMs": 14000
+        }
+      ],
+      "rankMul": 1
+    },
+    {
+      "id": "ilse",
+      "name": "Ilse",
+      "rarity": "SSR",
+      "faction": "warlock",
+      "role": "dps",
+      "unlockNight": 4,
+      "atk": 15,
+      "hp": 74,
+      "def": 9,
+      "skills": [
+        {
+          "id": "hex",
+          "name": "Hex",
+          "type": "dot",
+          "target": "nearest",
+          "mult": 0.9,
+          "cooldownMs": 5000,
+          "durationMs": 4000
+        },
+        {
+          "id": "wither",
+          "name": "Wither",
+          "type": "aoe",
+          "target": "cluster",
+          "mult": 0.75,
+          "cooldownMs": 11000
+        }
+      ],
+      "rankMul": 1.18
+    },
+    {
+      "id": "tobias",
+      "name": "Tobias",
+      "rarity": "SSR",
+      "faction": "ranger",
+      "role": "dps",
+      "unlockNight": 7,
+      "atk": 16,
+      "hp": 70,
+      "def": 8,
+      "skills": [
+        {
+          "id": "volley",
+          "name": "Volley",
+          "type": "aoe",
+          "target": "lane",
+          "mult": 0.7,
+          "cooldownMs": 8000
+        },
+        {
+          "id": "pierce",
+          "name": "Pierce",
+          "type": "line",
+          "target": "lane",
+          "mult": 1.3,
+          "cooldownMs": 10000
+        }
+      ],
+      "rankMul": 1.18
+    },
+    {
+      "id": "gravedigger",
+      "name": "The Gravedigger",
+      "rarity": "SSR",
+      "faction": "warrior",
+      "role": "tank",
+      "unlockNight": 9,
+      "atk": 9,
+      "hp": 158,
+      "def": 20,
+      "skills": [
+        {
+          "id": "bulwark",
+          "name": "Bulwark",
+          "type": "barricade_buff",
+          "target": "barricade",
+          "mult": 0.4,
+          "cooldownMs": 12000
+        },
+        {
+          "id": "shovel",
+          "name": "Shovel",
+          "type": "cleave",
+          "target": "front_row",
+          "mult": 1.1,
+          "cooldownMs": 7000
+        }
+      ],
+      "rankMul": 1.18
+    },
+    {
+      "id": "mother_vey",
+      "name": "Mother Vey",
+      "rarity": "SSR",
+      "faction": "warlock",
+      "role": "support",
+      "unlockNight": 12,
+      "atk": 12,
+      "hp": 96,
+      "def": 12,
+      "skills": [
+        {
+          "id": "cleanse",
+          "name": "Cleanse",
+          "type": "cleanse",
+          "target": "squad",
+          "mult": 1,
+          "cooldownMs": 9000
+        },
+        {
+          "id": "plague_ward",
+          "name": "Plague Ward",
+          "type": "damage_reduction",
+          "target": "squad",
+          "mult": 0.2,
+          "cooldownMs": 13000
+        }
+      ],
+      "rankMul": 1.18
+    },
+    {
+      "id": "hal",
+      "name": "Sergeant Hal",
+      "rarity": "UR",
+      "faction": "warrior",
+      "role": "dps",
+      "unlockNight": 15,
+      "atk": 19,
+      "hp": 118,
+      "def": 14,
+      "skills": [
+        {
+          "id": "charge",
+          "name": "Charge",
+          "type": "charge",
+          "target": "nearest",
+          "mult": 1.6,
+          "cooldownMs": 8000
+        },
+        {
+          "id": "rally",
+          "name": "Rally",
+          "type": "atk_buff",
+          "target": "squad",
+          "mult": 0.15,
+          "cooldownMs": 15000
+        }
+      ],
+      "rankMul": 1.38
+    },
+    {
+      "id": "twins",
+      "name": "The Twins",
+      "rarity": "UR",
+      "faction": "ranger",
+      "role": "dps",
+      "unlockNight": 18,
+      "atk": 17,
+      "hp": 84,
+      "def": 10,
+      "twin": true,
+      "skills": [
+        {
+          "id": "double_shot",
+          "name": "Double Shot",
+          "type": "multi",
+          "target": "two_targets",
+          "mult": 0.85,
+          "cooldownMs": 6000
+        },
+        {
+          "id": "sync",
+          "name": "Sync",
+          "type": "crit_buff",
+          "target": "self",
+          "mult": 0.25,
+          "cooldownMs": 14000
+        }
+      ],
+      "rankMul": 1.38
+    },
+    {
+      "id": "fell",
+      "name": "Doctor Fell",
+      "rarity": "UR",
+      "faction": "warlock",
+      "role": "dps",
+      "unlockNight": 22,
+      "atk": 22,
+      "hp": 96,
+      "def": 11,
+      "skills": [
+        {
+          "id": "outbreak",
+          "name": "Outbreak",
+          "type": "aoe_dot",
+          "target": "all_lane",
+          "mult": 1.2,
+          "cooldownMs": 16000
+        },
+        {
+          "id": "fever",
+          "name": "Fever",
+          "type": "debuff",
+          "target": "cluster",
+          "mult": 0.3,
+          "cooldownMs": 10000
+        }
+      ],
+      "rankMul": 1.38
+    },
+    {
+      "id": "nameless",
+      "name": "The Nameless",
+      "rarity": "UR",
+      "faction": "any",
+      "role": "dps",
+      "unlockNight": 26,
+      "atk": 26,
+      "hp": 140,
+      "def": 16,
+      "skills": [
+        {
+          "id": "erase",
+          "name": "Erase",
+          "type": "execute",
+          "target": "lowest_hp",
+          "mult": 2.5,
+          "cooldownMs": 18000
+        },
+        {
+          "id": "veil",
+          "name": "Veil",
+          "type": "invuln",
+          "target": "self",
+          "mult": 2,
+          "cooldownMs": 20000
+        }
+      ],
+      "rankMul": 1.38
+    }
+  ]
+}

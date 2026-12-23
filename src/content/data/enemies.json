@@ -1,0 +1,456 @@
+{
+  "meta": {
+    "version": 1,
+    "generated": "2026-12-23",
+    "game": "Last Ward",
+    "source": [
+      "game-design.md",
+      "systems-inventory.md"
+    ],
+    "formulas": {
+      "nightLoot": "round(base * 1.30^(night-1))",
+      "threatBudget": "12 * 1.32^(night-1)",
+      "enemyHp": "baseHp * 1.28^(night-1)",
+      "enemyAtk": "baseAtk * 1.24^(night-1)",
+      "requiredDps": "round(peakWaveHp / 30s * 1.35)",
+      "waveShares": [
+        0.15,
+        0.2,
+        0.22,
+        0.25,
+        0.18
+      ],
+      "buildingCost": "round(baseGrain * growth^(level-1)); timber = grain * 0.65",
+      "heroStat": "base * 1.069^(level-1) * rankMul * starMul",
+      "damage": "atk * skillMul * (1 - def/(def+150+25*attackerLevel)) * factionMul * critMul"
+    },
+    "units": {
+      "time": "milliseconds unless suffixed",
+      "threat": "abstract points, 1 = one Ward Rat",
+      "dps": "damage per second"
+    }
+  },
+  "enemies": [
+    {
+      "id": "rat",
+      "name": "Ward Rat",
+      "hp": 55,
+      "atk": 6,
+      "def": 22,
+      "speed": 2.4,
+      "armor": 0,
+      "threat": 1,
+      "faction": "beast",
+      "behaviour": "advance",
+      "targets": [
+        "barricade",
+        "altar"
+      ],
+      "radius": 0.28,
+      "notes": "Baseline walker. Attacks barricades, otherwise streams to the Altar."
+    },
+    {
+      "id": "runner",
+      "name": "Runner",
+      "hp": 38,
+      "atk": 8,
+      "def": 12,
+      "speed": 3.4,
+      "armor": 0,
+      "threat": 1.5,
+      "faction": "beast",
+      "behaviour": "runner",
+      "targets": [
+        "altar"
+      ],
+      "radius": 0.26,
+      "notes": "Ignores barricades. The reason a slow field (Bell) is mandatory by Night 2."
+    },
+    {
+      "id": "spitter",
+      "name": "Spitter",
+      "hp": 90,
+      "atk": 11,
+      "def": 18,
+      "speed": 1.9,
+      "armor": 0,
+      "threat": 3,
+      "faction": "beast",
+      "behaviour": "ranged",
+      "targets": [
+        "tower",
+        "squad"
+      ],
+      "radius": 0.3,
+      "range": 5,
+      "notes": "Stops at 5 m and shoots towers. Forces tower placement away from the lane edge."
+    },
+    {
+      "id": "brute",
+      "name": "Brute",
+      "hp": 260,
+      "atk": 14,
+      "def": 60,
+      "speed": 1.5,
+      "armor": 0.3,
+      "threat": 4,
+      "faction": "blight",
+      "behaviour": "cleave",
+      "targets": [
+        "barricade",
+        "squad"
+      ],
+      "radius": 0.44,
+      "cleaveTargets": 3,
+      "notes": "Armoured, slow, cleaves the front row. Armour is flat-percent, additive with fire."
+    },
+    {
+      "id": "cultist",
+      "name": "Cultist",
+      "hp": 130,
+      "atk": 9,
+      "def": 30,
+      "speed": 2,
+      "armor": 0,
+      "threat": 5,
+      "faction": "blight",
+      "behaviour": "aura",
+      "targets": [
+        "altar"
+      ],
+      "radius": 0.32,
+      "aura": {
+        "radius": 4,
+        "enemyAtkBonus": 0.15
+      },
+      "notes": "Buffs every enemy within 4 m by +15% ATK. Killing it is always worth a detour."
+    },
+    {
+      "id": "wretch",
+      "name": "Wretch",
+      "hp": 70,
+      "atk": 10,
+      "def": 14,
+      "speed": 2.2,
+      "armor": 0,
+      "threat": 2,
+      "faction": "blight",
+      "behaviour": "death_puddle",
+      "targets": [
+        "altar"
+      ],
+      "radius": 0.3,
+      "deathEffect": {
+        "type": "poison_puddle",
+        "radius": 3,
+        "dps": 8,
+        "durationMs": 6000
+      },
+      "notes": "Cheap, and punishes killing it in the middle of your own squad."
+    },
+    {
+      "id": "blight",
+      "name": "Blight",
+      "hp": 600,
+      "atk": 22,
+      "def": 90,
+      "speed": 1.8,
+      "armor": 0.15,
+      "threat": 9,
+      "faction": "blight",
+      "behaviour": "shield_fire",
+      "targets": [
+        "barricade",
+        "squad"
+      ],
+      "radius": 0.46,
+      "shield": {
+        "hp": 0.35,
+        "breaksOn": "fire"
+      },
+      "notes": "Elite. Shield only breaks from Incinerator fire, so fire is a required answer, not a preference."
+    }
+  ],
+  "bosses": [
+    {
+      "id": "rat_king",
+      "night": 5,
+      "act": 1,
+      "name": "The Rat King",
+      "phases": [
+        {
+          "at": 1,
+          "attacks": [
+            "swarm_bite",
+            "call_rats"
+          ]
+        }
+      ],
+      "mechanic": {
+        "id": "split",
+        "trigger": "hp_below_0.5",
+        "effect": "spawn_3_rats",
+        "healOnAltar": 0.1
+      },
+      "telegraphMs": 900,
+      "readable": "It roars and bursts outward: three rats pour out of it. If any reach the Altar, it heals.",
+      "hpShareOfNight": 0.22
+    },
+    {
+      "id": "warden",
+      "night": 10,
+      "act": 2,
+      "name": "The Warden",
+      "phases": [
+        {
+          "at": 1,
+          "attacks": [
+            "shield_bash",
+            "lockdown"
+          ]
+        }
+      ],
+      "mechanic": {
+        "id": "armor_fire",
+        "armor": 0.4,
+        "breakCondition": "fire_stacks",
+        "breakAt": 3,
+        "regenMs": 8000
+      },
+      "telegraphMs": 1000,
+      "readable": "Iron plates glow as fire stacks. Three stacks and the armour shatters for 6 seconds.",
+      "hpShareOfNight": 0.24
+    },
+    {
+      "id": "bride",
+      "night": 15,
+      "act": 3,
+      "name": "The Bride",
+      "phases": [
+        {
+          "at": 1,
+          "attacks": [
+            "veil_lash",
+            "corpse_bloom"
+          ]
+        },
+        {
+          "at": 0.35,
+          "attacks": [
+            "veil_lash",
+            "corpse_bloom",
+            "wail"
+          ]
+        }
+      ],
+      "mechanic": {
+        "id": "phase_shift",
+        "breakpoints": [
+          0.7,
+          0.35
+        ],
+        "telegraphed": {
+          "id": "corpse_bloom",
+          "circles": 3,
+          "warnMs": 1200,
+          "damageShareMaxHp": 0.4
+        }
+      },
+      "telegraphMs": 1200,
+      "readable": "Three green circles appear for 1.2 s. Standing in one costs 40% of your max HP.",
+      "hpShareOfNight": 0.26
+    },
+    {
+      "id": "butcher",
+      "night": 20,
+      "act": 4,
+      "name": "The Butcher",
+      "phases": [
+        {
+          "at": 1,
+          "attacks": [
+            "cleaver_sweep",
+            "hook"
+          ]
+        }
+      ],
+      "mechanic": {
+        "id": "front_row_cleave",
+        "intervalMs": 8000,
+        "target": "front_row",
+        "damageShare": 0.45,
+        "windupMs": 1000,
+        "counter": "rotate_tanks"
+      },
+      "telegraphMs": 1000,
+      "readable": "Raises the cleaver and fills red for 1 s, then hits the whole front row for 45%.",
+      "hpShareOfNight": 0.26
+    },
+    {
+      "id": "choir",
+      "night": 25,
+      "act": 5,
+      "name": "The Choir",
+      "phases": [
+        {
+          "at": 1,
+          "attacks": [
+            "hymn",
+            "dissonance"
+          ]
+        }
+      ],
+      "mechanic": {
+        "id": "shared_hp",
+        "bodies": 3,
+        "sharedHp": 1,
+        "reviveWindowMs": 6000
+      },
+      "telegraphMs": 800,
+      "readable": "Three bodies, one health pool. They must all die within 6 s of each other or they rise.",
+      "hpShareOfNight": 0.3
+    },
+    {
+      "id": "shadow",
+      "night": 30,
+      "act": 6,
+      "name": "The Doctor's Shadow",
+      "phases": [
+        {
+          "at": 1,
+          "attacks": [
+            "mirror_squad",
+            "lantern_smother"
+          ]
+        }
+      ],
+      "mechanic": {
+        "id": "mirror",
+        "mirrorsSquad": true,
+        "statShare": 0.85,
+        "towerDamageReduction": 0.3
+      },
+      "telegraphMs": 1000,
+      "readable": "It wears your own squad's faces at 85% strength, and your towers do 30% less.",
+      "hpShareOfNight": 0.3
+    }
+  ],
+  "actMixes": {
+    "1": [
+      {
+        "enemyId": "rat",
+        "share": 1
+      }
+    ],
+    "2": [
+      {
+        "enemyId": "rat",
+        "share": 0.6
+      },
+      {
+        "enemyId": "runner",
+        "share": 0.2
+      },
+      {
+        "enemyId": "spitter",
+        "share": 0.2
+      }
+    ],
+    "3": [
+      {
+        "enemyId": "rat",
+        "share": 0.45
+      },
+      {
+        "enemyId": "runner",
+        "share": 0.2
+      },
+      {
+        "enemyId": "spitter",
+        "share": 0.2
+      },
+      {
+        "enemyId": "cultist",
+        "share": 0.15
+      }
+    ],
+    "4": [
+      {
+        "enemyId": "rat",
+        "share": 0.35
+      },
+      {
+        "enemyId": "brute",
+        "share": 0.2
+      },
+      {
+        "enemyId": "spitter",
+        "share": 0.2
+      },
+      {
+        "enemyId": "cultist",
+        "share": 0.15
+      },
+      {
+        "enemyId": "wretch",
+        "share": 0.1
+      }
+    ],
+    "5": [
+      {
+        "enemyId": "rat",
+        "share": 0.3
+      },
+      {
+        "enemyId": "brute",
+        "share": 0.25
+      },
+      {
+        "enemyId": "spitter",
+        "share": 0.15
+      },
+      {
+        "enemyId": "cultist",
+        "share": 0.15
+      },
+      {
+        "enemyId": "wretch",
+        "share": 0.15
+      }
+    ],
+    "6": [
+      {
+        "enemyId": "rat",
+        "share": 0.25
+      },
+      {
+        "enemyId": "brute",
+        "share": 0.25
+      },
+      {
+        "enemyId": "runner",
+        "share": 0.15
+      },
+      {
+        "enemyId": "spitter",
+        "share": 0.15
+      },
+      {
+        "enemyId": "cultist",
+        "share": 0.1
+      },
+      {
+        "enemyId": "wretch",
+        "share": 0.1
+      }
+    ]
+  },
+  "actNames": {
+    "1": "The Gate",
+    "2": "The Cellar",
+    "3": "The Chapel",
+    "4": "The Stockyard",
+    "5": "The Ossuary",
+    "6": "The Last Night"
+  }
+}

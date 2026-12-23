@@ -1,0 +1,2837 @@
+{
+  "meta": {
+    "version": 1,
+    "source": "game-design.md §5.1"
+  },
+  "buildings": [
+    {
+      "id": "ward_hall",
+      "name": "Ward Hall",
+      "role": "gate",
+      "description": "Caps every other building and every hero. The spine.",
+      "unlockNight": 1,
+      "maxLevel": 12,
+      "crewCost": 1,
+      "costModel": {
+        "kind": "geometric",
+        "baseGrain": 120,
+        "growth": 2,
+        "timberRatio": 0.65
+      },
+      "levels": [
+        {
+          "level": 1,
+          "costGrain": 120,
+          "costTimber": 78,
+          "crew": 1,
+          "requiresWardLevel": 2,
+          "requiresNight": 1,
+          "effect": {
+            "id": "ward_hall",
+            "name": "Ward Hall",
+            "role": "gate",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "crews": {
+              "type": "step",
+              "base": 1,
+              "everyLevels": 4,
+              "label": "crews"
+            },
+            "description": "Caps every other building and every hero. The spine.",
+            "effects": {
+              "heroLevelCap": 10,
+              "altarHp": 110,
+              "crews": 1
+            }
+          }
+        },
+        {
+          "level": 2,
+          "costGrain": 240,
+          "costTimber": 156,
+          "crew": 1,
+          "requiresWardLevel": 3,
+          "requiresNight": 1,
+          "effect": {
+            "id": "ward_hall",
+            "name": "Ward Hall",
+            "role": "gate",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "crews": {
+              "type": "step",
+              "base": 1,
+              "everyLevels": 4,
+              "label": "crews"
+            },
+            "description": "Caps every other building and every hero. The spine.",
+            "effects": {
+              "heroLevelCap": 15,
+              "altarHp": 120,
+              "crews": 1
+            }
+          }
+        },
+        {
+          "level": 3,
+          "costGrain": 480,
+          "costTimber": 312,
+          "crew": 1,
+          "requiresWardLevel": 4,
+          "requiresNight": 1,
+          "effect": {
+            "id": "ward_hall",
+            "name": "Ward Hall",
+            "role": "gate",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "crews": {
+              "type": "step",
+              "base": 1,
+              "everyLevels": 4,
+              "label": "crews"
+            },
+            "description": "Caps every other building and every hero. The spine.",
+            "effects": {
+              "heroLevelCap": 20,
+              "altarHp": 130,
+              "crews": 1
+            }
+          }
+        },
+        {
+          "level": 4,
+          "costGrain": 960,
+          "costTimber": 624,
+          "crew": 1,
+          "requiresWardLevel": 5,
+          "requiresNight": 1,
+          "effect": {
+            "id": "ward_hall",
+            "name": "Ward Hall",
+            "role": "gate",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "crews": {
+              "type": "step",
+              "base": 1,
+              "everyLevels": 4,
+              "label": "crews"
+            },
+            "description": "Caps every other building and every hero. The spine.",
+            "effects": {
+              "heroLevelCap": 25,
+              "altarHp": 140,
+              "crews": 2
+            }
+          }
+        },
+        {
+          "level": 5,
+          "costGrain": 1920,
+          "costTimber": 1248,
+          "crew": 1,
+          "requiresWardLevel": 6,
+          "requiresNight": 1,
+          "effect": {
+            "id": "ward_hall",
+            "name": "Ward Hall",
+            "role": "gate",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "crews": {
+              "type": "step",
+              "base": 1,
+              "everyLevels": 4,
+              "label": "crews"
+            },
+            "description": "Caps every other building and every hero. The spine.",
+            "effects": {
+              "heroLevelCap": 30,
+              "altarHp": 150,
+              "crews": 2
+            }
+          }
+        },
+        {
+          "level": 6,
+          "costGrain": 3840,
+          "costTimber": 2496,
+          "crew": 1,
+          "requiresWardLevel": 7,
+          "requiresNight": 1,
+          "effect": {
+            "id": "ward_hall",
+            "name": "Ward Hall",
+            "role": "gate",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "crews": {
+              "type": "step",
+              "base": 1,
+              "everyLevels": 4,
+              "label": "crews"
+            },
+            "description": "Caps every other building and every hero. The spine.",
+            "effects": {
+              "heroLevelCap": 35,
+              "altarHp": 160,
+              "crews": 2
+            }
+          }
+        },
+        {
+          "level": 7,
+          "costGrain": 7680,
+          "costTimber": 4992,
+          "crew": 1,
+          "requiresWardLevel": 8,
+          "requiresNight": 1,
+          "effect": {
+            "id": "ward_hall",
+            "name": "Ward Hall",
+            "role": "gate",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "crews": {
+              "type": "step",
+              "base": 1,
+              "everyLevels": 4,
+              "label": "crews"
+            },
+            "description": "Caps every other building and every hero. The spine.",
+            "effects": {
+              "heroLevelCap": 40,
+              "altarHp": 170,
+              "crews": 2
+            }
+          }
+        },
+        {
+          "level": 8,
+          "costGrain": 15360,
+          "costTimber": 9984,
+          "crew": 1,
+          "requiresWardLevel": 9,
+          "requiresNight": 1,
+          "effect": {
+            "id": "ward_hall",
+            "name": "Ward Hall",
+            "role": "gate",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "crews": {
+              "type": "step",
+              "base": 1,
+              "everyLevels": 4,
+              "label": "crews"
+            },
+            "description": "Caps every other building and every hero. The spine.",
+            "effects": {
+              "heroLevelCap": 45,
+              "altarHp": 180,
+              "crews": 3
+            }
+          }
+        },
+        {
+          "level": 9,
+          "costGrain": 30720,
+          "costTimber": 19968,
+          "crew": 1,
+          "requiresWardLevel": 10,
+          "requiresNight": 1,
+          "effect": {
+            "id": "ward_hall",
+            "name": "Ward Hall",
+            "role": "gate",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "crews": {
+              "type": "step",
+              "base": 1,
+              "everyLevels": 4,
+              "label": "crews"
+            },
+            "description": "Caps every other building and every hero. The spine.",
+            "effects": {
+              "heroLevelCap": 50,
+              "altarHp": 190,
+              "crews": 3
+            }
+          }
+        },
+        {
+          "level": 10,
+          "costGrain": 61440,
+          "costTimber": 39936,
+          "crew": 1,
+          "requiresWardLevel": 11,
+          "requiresNight": 1,
+          "effect": {
+            "id": "ward_hall",
+            "name": "Ward Hall",
+            "role": "gate",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "crews": {
+              "type": "step",
+              "base": 1,
+              "everyLevels": 4,
+              "label": "crews"
+            },
+            "description": "Caps every other building and every hero. The spine.",
+            "effects": {
+              "heroLevelCap": 55,
+              "altarHp": 200,
+              "crews": 3
+            }
+          }
+        },
+        {
+          "level": 11,
+          "costGrain": 122880,
+          "costTimber": 79872,
+          "crew": 1,
+          "requiresWardLevel": 12,
+          "requiresNight": 1,
+          "effect": {
+            "id": "ward_hall",
+            "name": "Ward Hall",
+            "role": "gate",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "crews": {
+              "type": "step",
+              "base": 1,
+              "everyLevels": 4,
+              "label": "crews"
+            },
+            "description": "Caps every other building and every hero. The spine.",
+            "effects": {
+              "heroLevelCap": 60,
+              "altarHp": 210,
+              "crews": 3
+            }
+          }
+        },
+        {
+          "level": 12,
+          "costGrain": 245760,
+          "costTimber": 159744,
+          "crew": 1,
+          "requiresWardLevel": 12,
+          "requiresNight": 1,
+          "effect": {
+            "id": "ward_hall",
+            "name": "Ward Hall",
+            "role": "gate",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "crews": {
+              "type": "step",
+              "base": 1,
+              "everyLevels": 4,
+              "label": "crews"
+            },
+            "description": "Caps every other building and every hero. The spine.",
+            "effects": {
+              "heroLevelCap": 65,
+              "altarHp": 220,
+              "crews": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "granary",
+      "name": "Granary",
+      "role": "production",
+      "description": "Grain per day. The main build currency.",
+      "unlockNight": 1,
+      "maxLevel": 12,
+      "crewCost": 1,
+      "costModel": {
+        "kind": "geometric",
+        "baseGrain": 90,
+        "growth": 2,
+        "timberRatio": 0.65
+      },
+      "levels": [
+        {
+          "level": 1,
+          "costGrain": 90,
+          "costTimber": 59,
+          "crew": 1,
+          "requiresWardLevel": 2,
+          "requiresNight": 1,
+          "effect": {
+            "id": "granary",
+            "name": "Granary",
+            "role": "production",
+            "resource": "grain",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 40,
+              "growth": 1.55
+            },
+            "workerSlots": 2,
+            "description": "Grain per day. The main build currency.",
+            "productionPerDay": 40
+          }
+        },
+        {
+          "level": 2,
+          "costGrain": 180,
+          "costTimber": 117,
+          "crew": 1,
+          "requiresWardLevel": 3,
+          "requiresNight": 1,
+          "effect": {
+            "id": "granary",
+            "name": "Granary",
+            "role": "production",
+            "resource": "grain",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 40,
+              "growth": 1.55
+            },
+            "workerSlots": 2,
+            "description": "Grain per day. The main build currency.",
+            "productionPerDay": 62
+          }
+        },
+        {
+          "level": 3,
+          "costGrain": 360,
+          "costTimber": 234,
+          "crew": 1,
+          "requiresWardLevel": 4,
+          "requiresNight": 1,
+          "effect": {
+            "id": "granary",
+            "name": "Granary",
+            "role": "production",
+            "resource": "grain",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 40,
+              "growth": 1.55
+            },
+            "workerSlots": 2,
+            "description": "Grain per day. The main build currency.",
+            "productionPerDay": 96
+          }
+        },
+        {
+          "level": 4,
+          "costGrain": 720,
+          "costTimber": 468,
+          "crew": 1,
+          "requiresWardLevel": 5,
+          "requiresNight": 1,
+          "effect": {
+            "id": "granary",
+            "name": "Granary",
+            "role": "production",
+            "resource": "grain",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 40,
+              "growth": 1.55
+            },
+            "workerSlots": 2,
+            "description": "Grain per day. The main build currency.",
+            "productionPerDay": 149
+          }
+        },
+        {
+          "level": 5,
+          "costGrain": 1440,
+          "costTimber": 936,
+          "crew": 1,
+          "requiresWardLevel": 6,
+          "requiresNight": 1,
+          "effect": {
+            "id": "granary",
+            "name": "Granary",
+            "role": "production",
+            "resource": "grain",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 40,
+              "growth": 1.55
+            },
+            "workerSlots": 2,
+            "description": "Grain per day. The main build currency.",
+            "productionPerDay": 231
+          }
+        },
+        {
+          "level": 6,
+          "costGrain": 2880,
+          "costTimber": 1872,
+          "crew": 1,
+          "requiresWardLevel": 7,
+          "requiresNight": 1,
+          "effect": {
+            "id": "granary",
+            "name": "Granary",
+            "role": "production",
+            "resource": "grain",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 40,
+              "growth": 1.55
+            },
+            "workerSlots": 2,
+            "description": "Grain per day. The main build currency.",
+            "productionPerDay": 358
+          }
+        },
+        {
+          "level": 7,
+          "costGrain": 5760,
+          "costTimber": 3744,
+          "crew": 1,
+          "requiresWardLevel": 8,
+          "requiresNight": 1,
+          "effect": {
+            "id": "granary",
+            "name": "Granary",
+            "role": "production",
+            "resource": "grain",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 40,
+              "growth": 1.55
+            },
+            "workerSlots": 2,
+            "description": "Grain per day. The main build currency.",
+            "productionPerDay": 555
+          }
+        },
+        {
+          "level": 8,
+          "costGrain": 11520,
+          "costTimber": 7488,
+          "crew": 1,
+          "requiresWardLevel": 9,
+          "requiresNight": 1,
+          "effect": {
+            "id": "granary",
+            "name": "Granary",
+            "role": "production",
+            "resource": "grain",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 40,
+              "growth": 1.55
+            },
+            "workerSlots": 2,
+            "description": "Grain per day. The main build currency.",
+            "productionPerDay": 860
+          }
+        },
+        {
+          "level": 9,
+          "costGrain": 23040,
+          "costTimber": 14976,
+          "crew": 1,
+          "requiresWardLevel": 10,
+          "requiresNight": 1,
+          "effect": {
+            "id": "granary",
+            "name": "Granary",
+            "role": "production",
+            "resource": "grain",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 40,
+              "growth": 1.55
+            },
+            "workerSlots": 2,
+            "description": "Grain per day. The main build currency.",
+            "productionPerDay": 1333
+          }
+        },
+        {
+          "level": 10,
+          "costGrain": 46080,
+          "costTimber": 29952,
+          "crew": 1,
+          "requiresWardLevel": 11,
+          "requiresNight": 1,
+          "effect": {
+            "id": "granary",
+            "name": "Granary",
+            "role": "production",
+            "resource": "grain",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 40,
+              "growth": 1.55
+            },
+            "workerSlots": 2,
+            "description": "Grain per day. The main build currency.",
+            "productionPerDay": 2066
+          }
+        },
+        {
+          "level": 11,
+          "costGrain": 92160,
+          "costTimber": 59904,
+          "crew": 1,
+          "requiresWardLevel": 12,
+          "requiresNight": 1,
+          "effect": {
+            "id": "granary",
+            "name": "Granary",
+            "role": "production",
+            "resource": "grain",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 40,
+              "growth": 1.55
+            },
+            "workerSlots": 2,
+            "description": "Grain per day. The main build currency.",
+            "productionPerDay": 3202
+          }
+        },
+        {
+          "level": 12,
+          "costGrain": 184320,
+          "costTimber": 119808,
+          "crew": 1,
+          "requiresWardLevel": 12,
+          "requiresNight": 1,
+          "effect": {
+            "id": "granary",
+            "name": "Granary",
+            "role": "production",
+            "resource": "grain",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 40,
+              "growth": 1.55
+            },
+            "workerSlots": 2,
+            "description": "Grain per day. The main build currency.",
+            "productionPerDay": 4963
+          }
+        }
+      ]
+    },
+    {
+      "id": "sawpit",
+      "name": "Sawpit",
+      "role": "production",
+      "description": "Timber per day. Second build currency.",
+      "unlockNight": 1,
+      "maxLevel": 12,
+      "crewCost": 1,
+      "costModel": {
+        "kind": "geometric",
+        "baseGrain": 90,
+        "growth": 2,
+        "timberRatio": 0.65
+      },
+      "levels": [
+        {
+          "level": 1,
+          "costGrain": 90,
+          "costTimber": 59,
+          "crew": 1,
+          "requiresWardLevel": 2,
+          "requiresNight": 1,
+          "effect": {
+            "id": "sawpit",
+            "name": "Sawpit",
+            "role": "production",
+            "resource": "timber",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 30,
+              "growth": 1.55
+            },
+            "workerSlots": 2,
+            "description": "Timber per day. Second build currency.",
+            "productionPerDay": 30
+          }
+        },
+        {
+          "level": 2,
+          "costGrain": 180,
+          "costTimber": 117,
+          "crew": 1,
+          "requiresWardLevel": 3,
+          "requiresNight": 1,
+          "effect": {
+            "id": "sawpit",
+            "name": "Sawpit",
+            "role": "production",
+            "resource": "timber",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 30,
+              "growth": 1.55
+            },
+            "workerSlots": 2,
+            "description": "Timber per day. Second build currency.",
+            "productionPerDay": 47
+          }
+        },
+        {
+          "level": 3,
+          "costGrain": 360,
+          "costTimber": 234,
+          "crew": 1,
+          "requiresWardLevel": 4,
+          "requiresNight": 1,
+          "effect": {
+            "id": "sawpit",
+            "name": "Sawpit",
+            "role": "production",
+            "resource": "timber",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 30,
+              "growth": 1.55
+            },
+            "workerSlots": 2,
+            "description": "Timber per day. Second build currency.",
+            "productionPerDay": 72
+          }
+        },
+        {
+          "level": 4,
+          "costGrain": 720,
+          "costTimber": 468,
+          "crew": 1,
+          "requiresWardLevel": 5,
+          "requiresNight": 1,
+          "effect": {
+            "id": "sawpit",
+            "name": "Sawpit",
+            "role": "production",
+            "resource": "timber",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 30,
+              "growth": 1.55
+            },
+            "workerSlots": 2,
+            "description": "Timber per day. Second build currency.",
+            "productionPerDay": 112
+          }
+        },
+        {
+          "level": 5,
+          "costGrain": 1440,
+          "costTimber": 936,
+          "crew": 1,
+          "requiresWardLevel": 6,
+          "requiresNight": 1,
+          "effect": {
+            "id": "sawpit",
+            "name": "Sawpit",
+            "role": "production",
+            "resource": "timber",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 30,
+              "growth": 1.55
+            },
+            "workerSlots": 2,
+            "description": "Timber per day. Second build currency.",
+            "productionPerDay": 173
+          }
+        },
+        {
+          "level": 6,
+          "costGrain": 2880,
+          "costTimber": 1872,
+          "crew": 1,
+          "requiresWardLevel": 7,
+          "requiresNight": 1,
+          "effect": {
+            "id": "sawpit",
+            "name": "Sawpit",
+            "role": "production",
+            "resource": "timber",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 30,
+              "growth": 1.55
+            },
+            "workerSlots": 2,
+            "description": "Timber per day. Second build currency.",
+            "productionPerDay": 268
+          }
+        },
+        {
+          "level": 7,
+          "costGrain": 5760,
+          "costTimber": 3744,
+          "crew": 1,
+          "requiresWardLevel": 8,
+          "requiresNight": 1,
+          "effect": {
+            "id": "sawpit",
+            "name": "Sawpit",
+            "role": "production",
+            "resource": "timber",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 30,
+              "growth": 1.55
+            },
+            "workerSlots": 2,
+            "description": "Timber per day. Second build currency.",
+            "productionPerDay": 416
+          }
+        },
+        {
+          "level": 8,
+          "costGrain": 11520,
+          "costTimber": 7488,
+          "crew": 1,
+          "requiresWardLevel": 9,
+          "requiresNight": 1,
+          "effect": {
+            "id": "sawpit",
+            "name": "Sawpit",
+            "role": "production",
+            "resource": "timber",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 30,
+              "growth": 1.55
+            },
+            "workerSlots": 2,
+            "description": "Timber per day. Second build currency.",
+            "productionPerDay": 645
+          }
+        },
+        {
+          "level": 9,
+          "costGrain": 23040,
+          "costTimber": 14976,
+          "crew": 1,
+          "requiresWardLevel": 10,
+          "requiresNight": 1,
+          "effect": {
+            "id": "sawpit",
+            "name": "Sawpit",
+            "role": "production",
+            "resource": "timber",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 30,
+              "growth": 1.55
+            },
+            "workerSlots": 2,
+            "description": "Timber per day. Second build currency.",
+            "productionPerDay": 999
+          }
+        },
+        {
+          "level": 10,
+          "costGrain": 46080,
+          "costTimber": 29952,
+          "crew": 1,
+          "requiresWardLevel": 11,
+          "requiresNight": 1,
+          "effect": {
+            "id": "sawpit",
+            "name": "Sawpit",
+            "role": "production",
+            "resource": "timber",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 30,
+              "growth": 1.55
+            },
+            "workerSlots": 2,
+            "description": "Timber per day. Second build currency.",
+            "productionPerDay": 1549
+          }
+        },
+        {
+          "level": 11,
+          "costGrain": 92160,
+          "costTimber": 59904,
+          "crew": 1,
+          "requiresWardLevel": 12,
+          "requiresNight": 1,
+          "effect": {
+            "id": "sawpit",
+            "name": "Sawpit",
+            "role": "production",
+            "resource": "timber",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 30,
+              "growth": 1.55
+            },
+            "workerSlots": 2,
+            "description": "Timber per day. Second build currency.",
+            "productionPerDay": 2401
+          }
+        },
+        {
+          "level": 12,
+          "costGrain": 184320,
+          "costTimber": 119808,
+          "crew": 1,
+          "requiresWardLevel": 12,
+          "requiresNight": 1,
+          "effect": {
+            "id": "sawpit",
+            "name": "Sawpit",
+            "role": "production",
+            "resource": "timber",
+            "unlockNight": 1,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 30,
+              "growth": 1.55
+            },
+            "workerSlots": 2,
+            "description": "Timber per day. Second build currency.",
+            "productionPerDay": 3722
+          }
+        }
+      ]
+    },
+    {
+      "id": "herb_garden",
+      "name": "Herb Garden",
+      "role": "production",
+      "description": "Herbs per day. Feeds infection control and potions.",
+      "unlockNight": 2,
+      "maxLevel": 12,
+      "crewCost": 1,
+      "costModel": {
+        "kind": "geometric",
+        "baseGrain": 140,
+        "growth": 2,
+        "timberRatio": 0.65
+      },
+      "levels": [
+        {
+          "level": 1,
+          "costGrain": 140,
+          "costTimber": 91,
+          "crew": 1,
+          "requiresWardLevel": 2,
+          "requiresNight": 2,
+          "effect": {
+            "id": "herb_garden",
+            "name": "Herb Garden",
+            "role": "production",
+            "resource": "herb",
+            "unlockNight": 2,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 12,
+              "growth": 1.58
+            },
+            "workerSlots": 2,
+            "description": "Herbs per day. Feeds infection control and potions.",
+            "productionPerDay": 12
+          }
+        },
+        {
+          "level": 2,
+          "costGrain": 280,
+          "costTimber": 182,
+          "crew": 1,
+          "requiresWardLevel": 3,
+          "requiresNight": 2,
+          "effect": {
+            "id": "herb_garden",
+            "name": "Herb Garden",
+            "role": "production",
+            "resource": "herb",
+            "unlockNight": 2,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 12,
+              "growth": 1.58
+            },
+            "workerSlots": 2,
+            "description": "Herbs per day. Feeds infection control and potions.",
+            "productionPerDay": 19
+          }
+        },
+        {
+          "level": 3,
+          "costGrain": 560,
+          "costTimber": 364,
+          "crew": 1,
+          "requiresWardLevel": 4,
+          "requiresNight": 2,
+          "effect": {
+            "id": "herb_garden",
+            "name": "Herb Garden",
+            "role": "production",
+            "resource": "herb",
+            "unlockNight": 2,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 12,
+              "growth": 1.58
+            },
+            "workerSlots": 2,
+            "description": "Herbs per day. Feeds infection control and potions.",
+            "productionPerDay": 30
+          }
+        },
+        {
+          "level": 4,
+          "costGrain": 1120,
+          "costTimber": 728,
+          "crew": 1,
+          "requiresWardLevel": 5,
+          "requiresNight": 2,
+          "effect": {
+            "id": "herb_garden",
+            "name": "Herb Garden",
+            "role": "production",
+            "resource": "herb",
+            "unlockNight": 2,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 12,
+              "growth": 1.58
+            },
+            "workerSlots": 2,
+            "description": "Herbs per day. Feeds infection control and potions.",
+            "productionPerDay": 47
+          }
+        },
+        {
+          "level": 5,
+          "costGrain": 2240,
+          "costTimber": 1456,
+          "crew": 1,
+          "requiresWardLevel": 6,
+          "requiresNight": 2,
+          "effect": {
+            "id": "herb_garden",
+            "name": "Herb Garden",
+            "role": "production",
+            "resource": "herb",
+            "unlockNight": 2,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 12,
+              "growth": 1.58
+            },
+            "workerSlots": 2,
+            "description": "Herbs per day. Feeds infection control and potions.",
+            "productionPerDay": 75
+          }
+        },
+        {
+          "level": 6,
+          "costGrain": 4480,
+          "costTimber": 2912,
+          "crew": 1,
+          "requiresWardLevel": 7,
+          "requiresNight": 2,
+          "effect": {
+            "id": "herb_garden",
+            "name": "Herb Garden",
+            "role": "production",
+            "resource": "herb",
+            "unlockNight": 2,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 12,
+              "growth": 1.58
+            },
+            "workerSlots": 2,
+            "description": "Herbs per day. Feeds infection control and potions.",
+            "productionPerDay": 118
+          }
+        },
+        {
+          "level": 7,
+          "costGrain": 8960,
+          "costTimber": 5824,
+          "crew": 1,
+          "requiresWardLevel": 8,
+          "requiresNight": 2,
+          "effect": {
+            "id": "herb_garden",
+            "name": "Herb Garden",
+            "role": "production",
+            "resource": "herb",
+            "unlockNight": 2,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 12,
+              "growth": 1.58
+            },
+            "workerSlots": 2,
+            "description": "Herbs per day. Feeds infection control and potions.",
+            "productionPerDay": 187
+          }
+        },
+        {
+          "level": 8,
+          "costGrain": 17920,
+          "costTimber": 11648,
+          "crew": 1,
+          "requiresWardLevel": 9,
+          "requiresNight": 2,
+          "effect": {
+            "id": "herb_garden",
+            "name": "Herb Garden",
+            "role": "production",
+            "resource": "herb",
+            "unlockNight": 2,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 12,
+              "growth": 1.58
+            },
+            "workerSlots": 2,
+            "description": "Herbs per day. Feeds infection control and potions.",
+            "productionPerDay": 295
+          }
+        },
+        {
+          "level": 9,
+          "costGrain": 35840,
+          "costTimber": 23296,
+          "crew": 1,
+          "requiresWardLevel": 10,
+          "requiresNight": 2,
+          "effect": {
+            "id": "herb_garden",
+            "name": "Herb Garden",
+            "role": "production",
+            "resource": "herb",
+            "unlockNight": 2,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 12,
+              "growth": 1.58
+            },
+            "workerSlots": 2,
+            "description": "Herbs per day. Feeds infection control and potions.",
+            "productionPerDay": 466
+          }
+        },
+        {
+          "level": 10,
+          "costGrain": 71680,
+          "costTimber": 46592,
+          "crew": 1,
+          "requiresWardLevel": 11,
+          "requiresNight": 2,
+          "effect": {
+            "id": "herb_garden",
+            "name": "Herb Garden",
+            "role": "production",
+            "resource": "herb",
+            "unlockNight": 2,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 12,
+              "growth": 1.58
+            },
+            "workerSlots": 2,
+            "description": "Herbs per day. Feeds infection control and potions.",
+            "productionPerDay": 736
+          }
+        },
+        {
+          "level": 11,
+          "costGrain": 143360,
+          "costTimber": 93184,
+          "crew": 1,
+          "requiresWardLevel": 12,
+          "requiresNight": 2,
+          "effect": {
+            "id": "herb_garden",
+            "name": "Herb Garden",
+            "role": "production",
+            "resource": "herb",
+            "unlockNight": 2,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 12,
+              "growth": 1.58
+            },
+            "workerSlots": 2,
+            "description": "Herbs per day. Feeds infection control and potions.",
+            "productionPerDay": 1163
+          }
+        },
+        {
+          "level": 12,
+          "costGrain": 286720,
+          "costTimber": 186368,
+          "crew": 1,
+          "requiresWardLevel": 12,
+          "requiresNight": 2,
+          "effect": {
+            "id": "herb_garden",
+            "name": "Herb Garden",
+            "role": "production",
+            "resource": "herb",
+            "unlockNight": 2,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "output": {
+              "base": 12,
+              "growth": 1.58
+            },
+            "workerSlots": 2,
+            "description": "Herbs per day. Feeds infection control and potions.",
+            "productionPerDay": 1838
+          }
+        }
+      ]
+    },
+    {
+      "id": "watchtower",
+      "name": "Watchtower",
+      "role": "combat",
+      "description": "+6% tower damage per level.",
+      "unlockNight": 3,
+      "maxLevel": 12,
+      "crewCost": 1,
+      "costModel": {
+        "kind": "geometric",
+        "baseGrain": 200,
+        "growth": 2,
+        "timberRatio": 0.65
+      },
+      "levels": [
+        {
+          "level": 1,
+          "costGrain": 200,
+          "costTimber": 130,
+          "crew": 1,
+          "requiresWardLevel": 2,
+          "requiresNight": 3,
+          "effect": {
+            "id": "watchtower",
+            "name": "Watchtower",
+            "role": "combat",
+            "unlockNight": 3,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "+6% tower damage per level.",
+            "effects": {
+              "towerDamagePct": 0.06
+            }
+          }
+        },
+        {
+          "level": 2,
+          "costGrain": 400,
+          "costTimber": 260,
+          "crew": 1,
+          "requiresWardLevel": 3,
+          "requiresNight": 3,
+          "effect": {
+            "id": "watchtower",
+            "name": "Watchtower",
+            "role": "combat",
+            "unlockNight": 3,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "+6% tower damage per level.",
+            "effects": {
+              "towerDamagePct": 0.12
+            }
+          }
+        },
+        {
+          "level": 3,
+          "costGrain": 800,
+          "costTimber": 520,
+          "crew": 1,
+          "requiresWardLevel": 4,
+          "requiresNight": 3,
+          "effect": {
+            "id": "watchtower",
+            "name": "Watchtower",
+            "role": "combat",
+            "unlockNight": 3,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "+6% tower damage per level.",
+            "effects": {
+              "towerDamagePct": 0.18
+            }
+          }
+        },
+        {
+          "level": 4,
+          "costGrain": 1600,
+          "costTimber": 1040,
+          "crew": 1,
+          "requiresWardLevel": 5,
+          "requiresNight": 3,
+          "effect": {
+            "id": "watchtower",
+            "name": "Watchtower",
+            "role": "combat",
+            "unlockNight": 3,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "+6% tower damage per level.",
+            "effects": {
+              "towerDamagePct": 0.24
+            }
+          }
+        },
+        {
+          "level": 5,
+          "costGrain": 3200,
+          "costTimber": 2080,
+          "crew": 1,
+          "requiresWardLevel": 6,
+          "requiresNight": 3,
+          "effect": {
+            "id": "watchtower",
+            "name": "Watchtower",
+            "role": "combat",
+            "unlockNight": 3,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "+6% tower damage per level.",
+            "effects": {
+              "towerDamagePct": 0.3
+            }
+          }
+        },
+        {
+          "level": 6,
+          "costGrain": 6400,
+          "costTimber": 4160,
+          "crew": 1,
+          "requiresWardLevel": 7,
+          "requiresNight": 3,
+          "effect": {
+            "id": "watchtower",
+            "name": "Watchtower",
+            "role": "combat",
+            "unlockNight": 3,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "+6% tower damage per level.",
+            "effects": {
+              "towerDamagePct": 0.36
+            }
+          }
+        },
+        {
+          "level": 7,
+          "costGrain": 12800,
+          "costTimber": 8320,
+          "crew": 1,
+          "requiresWardLevel": 8,
+          "requiresNight": 3,
+          "effect": {
+            "id": "watchtower",
+            "name": "Watchtower",
+            "role": "combat",
+            "unlockNight": 3,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "+6% tower damage per level.",
+            "effects": {
+              "towerDamagePct": 0.42
+            }
+          }
+        },
+        {
+          "level": 8,
+          "costGrain": 25600,
+          "costTimber": 16640,
+          "crew": 1,
+          "requiresWardLevel": 9,
+          "requiresNight": 3,
+          "effect": {
+            "id": "watchtower",
+            "name": "Watchtower",
+            "role": "combat",
+            "unlockNight": 3,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "+6% tower damage per level.",
+            "effects": {
+              "towerDamagePct": 0.48
+            }
+          }
+        },
+        {
+          "level": 9,
+          "costGrain": 51200,
+          "costTimber": 33280,
+          "crew": 1,
+          "requiresWardLevel": 10,
+          "requiresNight": 3,
+          "effect": {
+            "id": "watchtower",
+            "name": "Watchtower",
+            "role": "combat",
+            "unlockNight": 3,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "+6% tower damage per level.",
+            "effects": {
+              "towerDamagePct": 0.54
+            }
+          }
+        },
+        {
+          "level": 10,
+          "costGrain": 102400,
+          "costTimber": 66560,
+          "crew": 1,
+          "requiresWardLevel": 11,
+          "requiresNight": 3,
+          "effect": {
+            "id": "watchtower",
+            "name": "Watchtower",
+            "role": "combat",
+            "unlockNight": 3,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "+6% tower damage per level.",
+            "effects": {
+              "towerDamagePct": 0.6
+            }
+          }
+        },
+        {
+          "level": 11,
+          "costGrain": 204800,
+          "costTimber": 133120,
+          "crew": 1,
+          "requiresWardLevel": 12,
+          "requiresNight": 3,
+          "effect": {
+            "id": "watchtower",
+            "name": "Watchtower",
+            "role": "combat",
+            "unlockNight": 3,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "+6% tower damage per level.",
+            "effects": {
+              "towerDamagePct": 0.66
+            }
+          }
+        },
+        {
+          "level": 12,
+          "costGrain": 409600,
+          "costTimber": 266240,
+          "crew": 1,
+          "requiresWardLevel": 12,
+          "requiresNight": 3,
+          "effect": {
+            "id": "watchtower",
+            "name": "Watchtower",
+            "role": "combat",
+            "unlockNight": 3,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "+6% tower damage per level.",
+            "effects": {
+              "towerDamagePct": 0.72
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "infirmary",
+      "name": "Infirmary",
+      "role": "combat",
+      "description": "Heroes start each night at +5% HP per level; a worker here reduces infection.",
+      "unlockNight": 4,
+      "maxLevel": 12,
+      "crewCost": 1,
+      "costModel": {
+        "kind": "geometric",
+        "baseGrain": 260,
+        "growth": 2,
+        "timberRatio": 0.65
+      },
+      "levels": [
+        {
+          "level": 1,
+          "costGrain": 260,
+          "costTimber": 169,
+          "crew": 1,
+          "requiresWardLevel": 2,
+          "requiresNight": 4,
+          "effect": {
+            "id": "infirmary",
+            "name": "Infirmary",
+            "role": "combat",
+            "unlockNight": 4,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "workerSlots": 1,
+            "description": "Heroes start each night at +5% HP per level; a worker here reduces infection.",
+            "effects": {
+              "heroStartHpPct": 0.05
+            }
+          }
+        },
+        {
+          "level": 2,
+          "costGrain": 520,
+          "costTimber": 338,
+          "crew": 1,
+          "requiresWardLevel": 3,
+          "requiresNight": 4,
+          "effect": {
+            "id": "infirmary",
+            "name": "Infirmary",
+            "role": "combat",
+            "unlockNight": 4,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "workerSlots": 1,
+            "description": "Heroes start each night at +5% HP per level; a worker here reduces infection.",
+            "effects": {
+              "heroStartHpPct": 0.1
+            }
+          }
+        },
+        {
+          "level": 3,
+          "costGrain": 1040,
+          "costTimber": 676,
+          "crew": 1,
+          "requiresWardLevel": 4,
+          "requiresNight": 4,
+          "effect": {
+            "id": "infirmary",
+            "name": "Infirmary",
+            "role": "combat",
+            "unlockNight": 4,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "workerSlots": 1,
+            "description": "Heroes start each night at +5% HP per level; a worker here reduces infection.",
+            "effects": {
+              "heroStartHpPct": 0.15
+            }
+          }
+        },
+        {
+          "level": 4,
+          "costGrain": 2080,
+          "costTimber": 1352,
+          "crew": 1,
+          "requiresWardLevel": 5,
+          "requiresNight": 4,
+          "effect": {
+            "id": "infirmary",
+            "name": "Infirmary",
+            "role": "combat",
+            "unlockNight": 4,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "workerSlots": 1,
+            "description": "Heroes start each night at +5% HP per level; a worker here reduces infection.",
+            "effects": {
+              "heroStartHpPct": 0.2
+            }
+          }
+        },
+        {
+          "level": 5,
+          "costGrain": 4160,
+          "costTimber": 2704,
+          "crew": 1,
+          "requiresWardLevel": 6,
+          "requiresNight": 4,
+          "effect": {
+            "id": "infirmary",
+            "name": "Infirmary",
+            "role": "combat",
+            "unlockNight": 4,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "workerSlots": 1,
+            "description": "Heroes start each night at +5% HP per level; a worker here reduces infection.",
+            "effects": {
+              "heroStartHpPct": 0.25
+            }
+          }
+        },
+        {
+          "level": 6,
+          "costGrain": 8320,
+          "costTimber": 5408,
+          "crew": 1,
+          "requiresWardLevel": 7,
+          "requiresNight": 4,
+          "effect": {
+            "id": "infirmary",
+            "name": "Infirmary",
+            "role": "combat",
+            "unlockNight": 4,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "workerSlots": 1,
+            "description": "Heroes start each night at +5% HP per level; a worker here reduces infection.",
+            "effects": {
+              "heroStartHpPct": 0.3
+            }
+          }
+        },
+        {
+          "level": 7,
+          "costGrain": 16640,
+          "costTimber": 10816,
+          "crew": 1,
+          "requiresWardLevel": 8,
+          "requiresNight": 4,
+          "effect": {
+            "id": "infirmary",
+            "name": "Infirmary",
+            "role": "combat",
+            "unlockNight": 4,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "workerSlots": 1,
+            "description": "Heroes start each night at +5% HP per level; a worker here reduces infection.",
+            "effects": {
+              "heroStartHpPct": 0.35
+            }
+          }
+        },
+        {
+          "level": 8,
+          "costGrain": 33280,
+          "costTimber": 21632,
+          "crew": 1,
+          "requiresWardLevel": 9,
+          "requiresNight": 4,
+          "effect": {
+            "id": "infirmary",
+            "name": "Infirmary",
+            "role": "combat",
+            "unlockNight": 4,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "workerSlots": 1,
+            "description": "Heroes start each night at +5% HP per level; a worker here reduces infection.",
+            "effects": {
+              "heroStartHpPct": 0.4
+            }
+          }
+        },
+        {
+          "level": 9,
+          "costGrain": 66560,
+          "costTimber": 43264,
+          "crew": 1,
+          "requiresWardLevel": 10,
+          "requiresNight": 4,
+          "effect": {
+            "id": "infirmary",
+            "name": "Infirmary",
+            "role": "combat",
+            "unlockNight": 4,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "workerSlots": 1,
+            "description": "Heroes start each night at +5% HP per level; a worker here reduces infection.",
+            "effects": {
+              "heroStartHpPct": 0.45
+            }
+          }
+        },
+        {
+          "level": 10,
+          "costGrain": 133120,
+          "costTimber": 86528,
+          "crew": 1,
+          "requiresWardLevel": 11,
+          "requiresNight": 4,
+          "effect": {
+            "id": "infirmary",
+            "name": "Infirmary",
+            "role": "combat",
+            "unlockNight": 4,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "workerSlots": 1,
+            "description": "Heroes start each night at +5% HP per level; a worker here reduces infection.",
+            "effects": {
+              "heroStartHpPct": 0.5
+            }
+          }
+        },
+        {
+          "level": 11,
+          "costGrain": 266240,
+          "costTimber": 173056,
+          "crew": 1,
+          "requiresWardLevel": 12,
+          "requiresNight": 4,
+          "effect": {
+            "id": "infirmary",
+            "name": "Infirmary",
+            "role": "combat",
+            "unlockNight": 4,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "workerSlots": 1,
+            "description": "Heroes start each night at +5% HP per level; a worker here reduces infection.",
+            "effects": {
+              "heroStartHpPct": 0.55
+            }
+          }
+        },
+        {
+          "level": 12,
+          "costGrain": 532480,
+          "costTimber": 346112,
+          "crew": 1,
+          "requiresWardLevel": 12,
+          "requiresNight": 4,
+          "effect": {
+            "id": "infirmary",
+            "name": "Infirmary",
+            "role": "combat",
+            "unlockNight": 4,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "workerSlots": 1,
+            "description": "Heroes start each night at +5% HP per level; a worker here reduces infection.",
+            "effects": {
+              "heroStartHpPct": 0.6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cellar",
+      "name": "Cellar",
+      "role": "economy",
+      "description": "Resource caps and -5% build cost per level.",
+      "unlockNight": 5,
+      "maxLevel": 12,
+      "crewCost": 1,
+      "costModel": {
+        "kind": "geometric",
+        "baseGrain": 300,
+        "growth": 2,
+        "timberRatio": 0.65
+      },
+      "levels": [
+        {
+          "level": 1,
+          "costGrain": 300,
+          "costTimber": 195,
+          "crew": 1,
+          "requiresWardLevel": 2,
+          "requiresNight": 5,
+          "effect": {
+            "id": "cellar",
+            "name": "Cellar",
+            "role": "economy",
+            "unlockNight": 5,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Resource caps and -5% build cost per level.",
+            "effects": {
+              "buildCostReductionPct": 0.05
+            }
+          }
+        },
+        {
+          "level": 2,
+          "costGrain": 600,
+          "costTimber": 390,
+          "crew": 1,
+          "requiresWardLevel": 3,
+          "requiresNight": 5,
+          "effect": {
+            "id": "cellar",
+            "name": "Cellar",
+            "role": "economy",
+            "unlockNight": 5,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Resource caps and -5% build cost per level.",
+            "effects": {
+              "buildCostReductionPct": 0.1
+            }
+          }
+        },
+        {
+          "level": 3,
+          "costGrain": 1200,
+          "costTimber": 780,
+          "crew": 1,
+          "requiresWardLevel": 4,
+          "requiresNight": 5,
+          "effect": {
+            "id": "cellar",
+            "name": "Cellar",
+            "role": "economy",
+            "unlockNight": 5,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Resource caps and -5% build cost per level.",
+            "effects": {
+              "buildCostReductionPct": 0.15
+            }
+          }
+        },
+        {
+          "level": 4,
+          "costGrain": 2400,
+          "costTimber": 1560,
+          "crew": 1,
+          "requiresWardLevel": 5,
+          "requiresNight": 5,
+          "effect": {
+            "id": "cellar",
+            "name": "Cellar",
+            "role": "economy",
+            "unlockNight": 5,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Resource caps and -5% build cost per level.",
+            "effects": {
+              "buildCostReductionPct": 0.2
+            }
+          }
+        },
+        {
+          "level": 5,
+          "costGrain": 4800,
+          "costTimber": 3120,
+          "crew": 1,
+          "requiresWardLevel": 6,
+          "requiresNight": 5,
+          "effect": {
+            "id": "cellar",
+            "name": "Cellar",
+            "role": "economy",
+            "unlockNight": 5,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Resource caps and -5% build cost per level.",
+            "effects": {
+              "buildCostReductionPct": 0.25
+            }
+          }
+        },
+        {
+          "level": 6,
+          "costGrain": 9600,
+          "costTimber": 6240,
+          "crew": 1,
+          "requiresWardLevel": 7,
+          "requiresNight": 5,
+          "effect": {
+            "id": "cellar",
+            "name": "Cellar",
+            "role": "economy",
+            "unlockNight": 5,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Resource caps and -5% build cost per level.",
+            "effects": {
+              "buildCostReductionPct": 0.3
+            }
+          }
+        },
+        {
+          "level": 7,
+          "costGrain": 19200,
+          "costTimber": 12480,
+          "crew": 1,
+          "requiresWardLevel": 8,
+          "requiresNight": 5,
+          "effect": {
+            "id": "cellar",
+            "name": "Cellar",
+            "role": "economy",
+            "unlockNight": 5,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Resource caps and -5% build cost per level.",
+            "effects": {
+              "buildCostReductionPct": 0.35
+            }
+          }
+        },
+        {
+          "level": 8,
+          "costGrain": 38400,
+          "costTimber": 24960,
+          "crew": 1,
+          "requiresWardLevel": 9,
+          "requiresNight": 5,
+          "effect": {
+            "id": "cellar",
+            "name": "Cellar",
+            "role": "economy",
+            "unlockNight": 5,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Resource caps and -5% build cost per level.",
+            "effects": {
+              "buildCostReductionPct": 0.4
+            }
+          }
+        },
+        {
+          "level": 9,
+          "costGrain": 76800,
+          "costTimber": 49920,
+          "crew": 1,
+          "requiresWardLevel": 10,
+          "requiresNight": 5,
+          "effect": {
+            "id": "cellar",
+            "name": "Cellar",
+            "role": "economy",
+            "unlockNight": 5,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Resource caps and -5% build cost per level.",
+            "effects": {
+              "buildCostReductionPct": 0.45
+            }
+          }
+        },
+        {
+          "level": 10,
+          "costGrain": 153600,
+          "costTimber": 99840,
+          "crew": 1,
+          "requiresWardLevel": 11,
+          "requiresNight": 5,
+          "effect": {
+            "id": "cellar",
+            "name": "Cellar",
+            "role": "economy",
+            "unlockNight": 5,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Resource caps and -5% build cost per level.",
+            "effects": {
+              "buildCostReductionPct": 0.5
+            }
+          }
+        },
+        {
+          "level": 11,
+          "costGrain": 307200,
+          "costTimber": 199680,
+          "crew": 1,
+          "requiresWardLevel": 12,
+          "requiresNight": 5,
+          "effect": {
+            "id": "cellar",
+            "name": "Cellar",
+            "role": "economy",
+            "unlockNight": 5,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Resource caps and -5% build cost per level.",
+            "effects": {
+              "buildCostReductionPct": 0.55
+            }
+          }
+        },
+        {
+          "level": 12,
+          "costGrain": 614400,
+          "costTimber": 399360,
+          "crew": 1,
+          "requiresWardLevel": 12,
+          "requiresNight": 5,
+          "effect": {
+            "id": "cellar",
+            "name": "Cellar",
+            "role": "economy",
+            "unlockNight": 5,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Resource caps and -5% build cost per level.",
+            "effects": {
+              "buildCostReductionPct": 0.6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "workshop",
+      "name": "Workshop",
+      "role": "craft",
+      "description": "Gear tiers unlock at 3 / 6 / 9.",
+      "unlockNight": 6,
+      "maxLevel": 12,
+      "crewCost": 1,
+      "costModel": {
+        "kind": "geometric",
+        "baseGrain": 400,
+        "growth": 2,
+        "timberRatio": 0.65
+      },
+      "levels": [
+        {
+          "level": 1,
+          "costGrain": 400,
+          "costTimber": 260,
+          "crew": 1,
+          "requiresWardLevel": 2,
+          "requiresNight": 6,
+          "effect": {
+            "id": "workshop",
+            "name": "Workshop",
+            "role": "craft",
+            "unlockNight": 6,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Gear tiers unlock at 3 / 6 / 9.",
+            "unlockedTiers": []
+          }
+        },
+        {
+          "level": 2,
+          "costGrain": 800,
+          "costTimber": 520,
+          "crew": 1,
+          "requiresWardLevel": 3,
+          "requiresNight": 6,
+          "effect": {
+            "id": "workshop",
+            "name": "Workshop",
+            "role": "craft",
+            "unlockNight": 6,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Gear tiers unlock at 3 / 6 / 9.",
+            "unlockedTiers": []
+          }
+        },
+        {
+          "level": 3,
+          "costGrain": 1600,
+          "costTimber": 1040,
+          "crew": 1,
+          "requiresWardLevel": 4,
+          "requiresNight": 6,
+          "effect": {
+            "id": "workshop",
+            "name": "Workshop",
+            "role": "craft",
+            "unlockNight": 6,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Gear tiers unlock at 3 / 6 / 9.",
+            "unlockedTiers": [
+              "T1 gear"
+            ]
+          }
+        },
+        {
+          "level": 4,
+          "costGrain": 3200,
+          "costTimber": 2080,
+          "crew": 1,
+          "requiresWardLevel": 5,
+          "requiresNight": 6,
+          "effect": {
+            "id": "workshop",
+            "name": "Workshop",
+            "role": "craft",
+            "unlockNight": 6,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Gear tiers unlock at 3 / 6 / 9.",
+            "unlockedTiers": [
+              "T1 gear"
+            ]
+          }
+        },
+        {
+          "level": 5,
+          "costGrain": 6400,
+          "costTimber": 4160,
+          "crew": 1,
+          "requiresWardLevel": 6,
+          "requiresNight": 6,
+          "effect": {
+            "id": "workshop",
+            "name": "Workshop",
+            "role": "craft",
+            "unlockNight": 6,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Gear tiers unlock at 3 / 6 / 9.",
+            "unlockedTiers": [
+              "T1 gear"
+            ]
+          }
+        },
+        {
+          "level": 6,
+          "costGrain": 12800,
+          "costTimber": 8320,
+          "crew": 1,
+          "requiresWardLevel": 7,
+          "requiresNight": 6,
+          "effect": {
+            "id": "workshop",
+            "name": "Workshop",
+            "role": "craft",
+            "unlockNight": 6,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Gear tiers unlock at 3 / 6 / 9.",
+            "unlockedTiers": [
+              "T1 gear",
+              "T2 gear"
+            ]
+          }
+        },
+        {
+          "level": 7,
+          "costGrain": 25600,
+          "costTimber": 16640,
+          "crew": 1,
+          "requiresWardLevel": 8,
+          "requiresNight": 6,
+          "effect": {
+            "id": "workshop",
+            "name": "Workshop",
+            "role": "craft",
+            "unlockNight": 6,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Gear tiers unlock at 3 / 6 / 9.",
+            "unlockedTiers": [
+              "T1 gear",
+              "T2 gear"
+            ]
+          }
+        },
+        {
+          "level": 8,
+          "costGrain": 51200,
+          "costTimber": 33280,
+          "crew": 1,
+          "requiresWardLevel": 9,
+          "requiresNight": 6,
+          "effect": {
+            "id": "workshop",
+            "name": "Workshop",
+            "role": "craft",
+            "unlockNight": 6,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Gear tiers unlock at 3 / 6 / 9.",
+            "unlockedTiers": [
+              "T1 gear",
+              "T2 gear"
+            ]
+          }
+        },
+        {
+          "level": 9,
+          "costGrain": 102400,
+          "costTimber": 66560,
+          "crew": 1,
+          "requiresWardLevel": 10,
+          "requiresNight": 6,
+          "effect": {
+            "id": "workshop",
+            "name": "Workshop",
+            "role": "craft",
+            "unlockNight": 6,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Gear tiers unlock at 3 / 6 / 9.",
+            "unlockedTiers": [
+              "T1 gear",
+              "T2 gear",
+              "T3 gear"
+            ]
+          }
+        },
+        {
+          "level": 10,
+          "costGrain": 204800,
+          "costTimber": 133120,
+          "crew": 1,
+          "requiresWardLevel": 11,
+          "requiresNight": 6,
+          "effect": {
+            "id": "workshop",
+            "name": "Workshop",
+            "role": "craft",
+            "unlockNight": 6,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Gear tiers unlock at 3 / 6 / 9.",
+            "unlockedTiers": [
+              "T1 gear",
+              "T2 gear",
+              "T3 gear"
+            ]
+          }
+        },
+        {
+          "level": 11,
+          "costGrain": 409600,
+          "costTimber": 266240,
+          "crew": 1,
+          "requiresWardLevel": 12,
+          "requiresNight": 6,
+          "effect": {
+            "id": "workshop",
+            "name": "Workshop",
+            "role": "craft",
+            "unlockNight": 6,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Gear tiers unlock at 3 / 6 / 9.",
+            "unlockedTiers": [
+              "T1 gear",
+              "T2 gear",
+              "T3 gear"
+            ]
+          }
+        },
+        {
+          "level": 12,
+          "costGrain": 819200,
+          "costTimber": 532480,
+          "crew": 1,
+          "requiresWardLevel": 12,
+          "requiresNight": 6,
+          "effect": {
+            "id": "workshop",
+            "name": "Workshop",
+            "role": "craft",
+            "unlockNight": 6,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Gear tiers unlock at 3 / 6 / 9.",
+            "unlockedTiers": [
+              "T1 gear",
+              "T2 gear",
+              "T3 gear"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "scriptorium",
+      "name": "Scriptorium",
+      "role": "research",
+      "description": "+8% global (all damage and production) per level.",
+      "unlockNight": 7,
+      "maxLevel": 12,
+      "crewCost": 1,
+      "costModel": {
+        "kind": "geometric",
+        "baseGrain": 500,
+        "growth": 2,
+        "timberRatio": 0.65
+      },
+      "levels": [
+        {
+          "level": 1,
+          "costGrain": 500,
+          "costTimber": 325,
+          "crew": 1,
+          "requiresWardLevel": 2,
+          "requiresNight": 7,
+          "effect": {
+            "id": "scriptorium",
+            "name": "Scriptorium",
+            "role": "research",
+            "unlockNight": 7,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "+8% global (all damage and production) per level.",
+            "effects": {
+              "globalPct": 0.08
+            }
+          }
+        },
+        {
+          "level": 2,
+          "costGrain": 1000,
+          "costTimber": 650,
+          "crew": 1,
+          "requiresWardLevel": 3,
+          "requiresNight": 7,
+          "effect": {
+            "id": "scriptorium",
+            "name": "Scriptorium",
+            "role": "research",
+            "unlockNight": 7,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "+8% global (all damage and production) per level.",
+            "effects": {
+              "globalPct": 0.16
+            }
+          }
+        },
+        {
+          "level": 3,
+          "costGrain": 2000,
+          "costTimber": 1300,
+          "crew": 1,
+          "requiresWardLevel": 4,
+          "requiresNight": 7,
+          "effect": {
+            "id": "scriptorium",
+            "name": "Scriptorium",
+            "role": "research",
+            "unlockNight": 7,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "+8% global (all damage and production) per level.",
+            "effects": {
+              "globalPct": 0.24
+            }
+          }
+        },
+        {
+          "level": 4,
+          "costGrain": 4000,
+          "costTimber": 2600,
+          "crew": 1,
+          "requiresWardLevel": 5,
+          "requiresNight": 7,
+          "effect": {
+            "id": "scriptorium",
+            "name": "Scriptorium",
+            "role": "research",
+            "unlockNight": 7,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "+8% global (all damage and production) per level.",
+            "effects": {
+              "globalPct": 0.32
+            }
+          }
+        },
+        {
+          "level": 5,
+          "costGrain": 8000,
+          "costTimber": 5200,
+          "crew": 1,
+          "requiresWardLevel": 6,
+          "requiresNight": 7,
+          "effect": {
+            "id": "scriptorium",
+            "name": "Scriptorium",
+            "role": "research",
+            "unlockNight": 7,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "+8% global (all damage and production) per level.",
+            "effects": {
+              "globalPct": 0.4
+            }
+          }
+        },
+        {
+          "level": 6,
+          "costGrain": 16000,
+          "costTimber": 10400,
+          "crew": 1,
+          "requiresWardLevel": 7,
+          "requiresNight": 7,
+          "effect": {
+            "id": "scriptorium",
+            "name": "Scriptorium",
+            "role": "research",
+            "unlockNight": 7,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "+8% global (all damage and production) per level.",
+            "effects": {
+              "globalPct": 0.48
+            }
+          }
+        },
+        {
+          "level": 7,
+          "costGrain": 32000,
+          "costTimber": 20800,
+          "crew": 1,
+          "requiresWardLevel": 8,
+          "requiresNight": 7,
+          "effect": {
+            "id": "scriptorium",
+            "name": "Scriptorium",
+            "role": "research",
+            "unlockNight": 7,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "+8% global (all damage and production) per level.",
+            "effects": {
+              "globalPct": 0.56
+            }
+          }
+        },
+        {
+          "level": 8,
+          "costGrain": 64000,
+          "costTimber": 41600,
+          "crew": 1,
+          "requiresWardLevel": 9,
+          "requiresNight": 7,
+          "effect": {
+            "id": "scriptorium",
+            "name": "Scriptorium",
+            "role": "research",
+            "unlockNight": 7,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "+8% global (all damage and production) per level.",
+            "effects": {
+              "globalPct": 0.64
+            }
+          }
+        },
+        {
+          "level": 9,
+          "costGrain": 128000,
+          "costTimber": 83200,
+          "crew": 1,
+          "requiresWardLevel": 10,
+          "requiresNight": 7,
+          "effect": {
+            "id": "scriptorium",
+            "name": "Scriptorium",
+            "role": "research",
+            "unlockNight": 7,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "+8% global (all damage and production) per level.",
+            "effects": {
+              "globalPct": 0.72
+            }
+          }
+        },
+        {
+          "level": 10,
+          "costGrain": 256000,
+          "costTimber": 166400,
+          "crew": 1,
+          "requiresWardLevel": 11,
+          "requiresNight": 7,
+          "effect": {
+            "id": "scriptorium",
+            "name": "Scriptorium",
+            "role": "research",
+            "unlockNight": 7,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "+8% global (all damage and production) per level.",
+            "effects": {
+              "globalPct": 0.8
+            }
+          }
+        },
+        {
+          "level": 11,
+          "costGrain": 512000,
+          "costTimber": 332800,
+          "crew": 1,
+          "requiresWardLevel": 12,
+          "requiresNight": 7,
+          "effect": {
+            "id": "scriptorium",
+            "name": "Scriptorium",
+            "role": "research",
+            "unlockNight": 7,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "+8% global (all damage and production) per level.",
+            "effects": {
+              "globalPct": 0.88
+            }
+          }
+        },
+        {
+          "level": 12,
+          "costGrain": 1024000,
+          "costTimber": 665600,
+          "crew": 1,
+          "requiresWardLevel": 12,
+          "requiresNight": 7,
+          "effect": {
+            "id": "scriptorium",
+            "name": "Scriptorium",
+            "role": "research",
+            "unlockNight": 7,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "+8% global (all damage and production) per level.",
+            "effects": {
+              "globalPct": 0.96
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "barracks",
+      "name": "Barracks",
+      "role": "combat",
+      "description": "Squad size 4, then 5 at level 5. Also raises Leadership.",
+      "unlockNight": 8,
+      "maxLevel": 12,
+      "crewCost": 1,
+      "costModel": {
+        "kind": "geometric",
+        "baseGrain": 600,
+        "growth": 2,
+        "timberRatio": 0.65
+      },
+      "levels": [
+        {
+          "level": 1,
+          "costGrain": 600,
+          "costTimber": 390,
+          "crew": 1,
+          "requiresWardLevel": 2,
+          "requiresNight": 8,
+          "effect": {
+            "id": "barracks",
+            "name": "Barracks",
+            "role": "combat",
+            "unlockNight": 8,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Squad size 4, then 5 at level 5. Also raises Leadership.",
+            "effects": {
+              "squadSize": 4
+            }
+          }
+        },
+        {
+          "level": 2,
+          "costGrain": 1200,
+          "costTimber": 780,
+          "crew": 1,
+          "requiresWardLevel": 3,
+          "requiresNight": 8,
+          "effect": {
+            "id": "barracks",
+            "name": "Barracks",
+            "role": "combat",
+            "unlockNight": 8,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Squad size 4, then 5 at level 5. Also raises Leadership.",
+            "effects": {
+              "squadSize": 4
+            }
+          }
+        },
+        {
+          "level": 3,
+          "costGrain": 2400,
+          "costTimber": 1560,
+          "crew": 1,
+          "requiresWardLevel": 4,
+          "requiresNight": 8,
+          "effect": {
+            "id": "barracks",
+            "name": "Barracks",
+            "role": "combat",
+            "unlockNight": 8,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Squad size 4, then 5 at level 5. Also raises Leadership.",
+            "effects": {
+              "squadSize": 4
+            }
+          }
+        },
+        {
+          "level": 4,
+          "costGrain": 4800,
+          "costTimber": 3120,
+          "crew": 1,
+          "requiresWardLevel": 5,
+          "requiresNight": 8,
+          "effect": {
+            "id": "barracks",
+            "name": "Barracks",
+            "role": "combat",
+            "unlockNight": 8,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Squad size 4, then 5 at level 5. Also raises Leadership.",
+            "effects": {
+              "squadSize": 4
+            }
+          }
+        },
+        {
+          "level": 5,
+          "costGrain": 9600,
+          "costTimber": 6240,
+          "crew": 1,
+          "requiresWardLevel": 6,
+          "requiresNight": 8,
+          "effect": {
+            "id": "barracks",
+            "name": "Barracks",
+            "role": "combat",
+            "unlockNight": 8,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Squad size 4, then 5 at level 5. Also raises Leadership.",
+            "effects": {
+              "squadSize": 5
+            }
+          }
+        },
+        {
+          "level": 6,
+          "costGrain": 19200,
+          "costTimber": 12480,
+          "crew": 1,
+          "requiresWardLevel": 7,
+          "requiresNight": 8,
+          "effect": {
+            "id": "barracks",
+            "name": "Barracks",
+            "role": "combat",
+            "unlockNight": 8,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Squad size 4, then 5 at level 5. Also raises Leadership.",
+            "effects": {
+              "squadSize": 5
+            }
+          }
+        },
+        {
+          "level": 7,
+          "costGrain": 38400,
+          "costTimber": 24960,
+          "crew": 1,
+          "requiresWardLevel": 8,
+          "requiresNight": 8,
+          "effect": {
+            "id": "barracks",
+            "name": "Barracks",
+            "role": "combat",
+            "unlockNight": 8,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Squad size 4, then 5 at level 5. Also raises Leadership.",
+            "effects": {
+              "squadSize": 5
+            }
+          }
+        },
+        {
+          "level": 8,
+          "costGrain": 76800,
+          "costTimber": 49920,
+          "crew": 1,
+          "requiresWardLevel": 9,
+          "requiresNight": 8,
+          "effect": {
+            "id": "barracks",
+            "name": "Barracks",
+            "role": "combat",
+            "unlockNight": 8,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Squad size 4, then 5 at level 5. Also raises Leadership.",
+            "effects": {
+              "squadSize": 5
+            }
+          }
+        },
+        {
+          "level": 9,
+          "costGrain": 153600,
+          "costTimber": 99840,
+          "crew": 1,
+          "requiresWardLevel": 10,
+          "requiresNight": 8,
+          "effect": {
+            "id": "barracks",
+            "name": "Barracks",
+            "role": "combat",
+            "unlockNight": 8,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Squad size 4, then 5 at level 5. Also raises Leadership.",
+            "effects": {
+              "squadSize": 5
+            }
+          }
+        },
+        {
+          "level": 10,
+          "costGrain": 307200,
+          "costTimber": 199680,
+          "crew": 1,
+          "requiresWardLevel": 11,
+          "requiresNight": 8,
+          "effect": {
+            "id": "barracks",
+            "name": "Barracks",
+            "role": "combat",
+            "unlockNight": 8,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Squad size 4, then 5 at level 5. Also raises Leadership.",
+            "effects": {
+              "squadSize": 5
+            }
+          }
+        },
+        {
+          "level": 11,
+          "costGrain": 614400,
+          "costTimber": 399360,
+          "crew": 1,
+          "requiresWardLevel": 12,
+          "requiresNight": 8,
+          "effect": {
+            "id": "barracks",
+            "name": "Barracks",
+            "role": "combat",
+            "unlockNight": 8,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Squad size 4, then 5 at level 5. Also raises Leadership.",
+            "effects": {
+              "squadSize": 5
+            }
+          }
+        },
+        {
+          "level": 12,
+          "costGrain": 1228800,
+          "costTimber": 798720,
+          "crew": 1,
+          "requiresWardLevel": 12,
+          "requiresNight": 8,
+          "effect": {
+            "id": "barracks",
+            "name": "Barracks",
+            "role": "combat",
+            "unlockNight": 8,
+            "grainShare": 0.6,
+            "crewCost": 1,
+            "description": "Squad size 4, then 5 at level 5. Also raises Leadership.",
+            "effects": {
+              "squadSize": 5
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "meta": {
+    "version": 1,
+    "source": "systems-inventory.md §8",
+    "currency": "lamp_oil",
+    "currencyNote": "earned 2-4 per night plus bosses 10; never purchasable, no timers"
+  },
+  "minigames": [
+    {
+      "id": "triage",
+      "name": "Triage",
+      "status": "launch",
+      "oilCost": 1,
+      "sessionTargetMs": [
+        60000,
+        110000
+      ],
+      "rules": {
+        "type": "card_capacity",
+        "slots": 7,
+        "failOnSlotsFull": true,
+        "matchSize": 3,
+        "stages": {
+          "count": 10,
+          "cardsByStage": {
+            "from": 24,
+            "to": 60,
+            "curve": "linear"
+          },
+          "typesByStage": {
+            "from": 4,
+            "to": 8
+          },
+          "layersByStage": {
+            "from": 1,
+            "to": 4
+          }
+        },
+        "helpers": {
+          "remove": {
+            "stock": 1,
+            "refillPerStageCleared": 0
+          },
+          "recall": {
+            "stock": 1,
+            "refillPerStageCleared": 0
+          },
+          "flip": {
+            "stock": 1,
+            "refillPerStageCleared": 1
+          }
+        }
+      },
+      "reward": {
+        "shards": {
+          "formula": "2 + floor(stage/3)",
+          "params": {
+            "base": 2,
+            "perUnit": 3
+          }
+        },
+        "antitoxin": {
+          "formula": "6",
+          "params": {
+            "base": 6
+          }
+        },
+        "relicOnStage": 5
+      },
+      "designNote": "capacity puzzle; the field is trivial, the 7 slots are the game"
+    },
+    {
+      "id": "alchemy",
+      "name": "Alchemy Table",
+      "status": "launch",
+      "oilCost": 1,
+      "sessionTargetMs": [
+        90000,
+        150000
+      ],
+      "rules": {
+        "type": "hex_merge",
+        "boardSizes": [
+          19,
+          25,
+          31,
+          37
+        ],
+        "colours": 5,
+        "setSizes": [
+          2,
+          3,
+          4
+        ],
+        "offeredSets": 3,
+        "popThreshold": 10,
+        "adjacentOnly": true,
+        "unlockCostStart": 200,
+        "unlockCostGrowth": 1.28,
+        "boosters": [
+          "swap",
+          "clear",
+          "move"
+        ],
+        "failOnNoLegalMove": true
+      },
+      "reward": {
+        "grain": {
+          "formula": "score * 0.5",
+          "params": {
+            "perPoint": 0.5
+          }
+        },
+        "timber": {
+          "formula": "score * 0.3",
+          "params": {
+            "perPoint": 0.3
+          }
+        }
+      },
+      "designNote": "drop -> cascade -> pop; the reward is board space, not a number"
+    },
+    {
+      "id": "bottlesort",
+      "name": "Bottle Sort",
+      "status": "launch",
+      "oilCost": 1,
+      "sessionTargetMs": [
+        60000,
+        120000
+      ],
+      "rules": {
+        "type": "liquid_sort",
+        "tubesByLevel": {
+          "from": 8,
+          "to": 16
+        },
+        "coloursByLevel": {
+          "from": 4,
+          "to": 8
+        },
+        "emptyTubes": 2,
+        "handAuthoredLevels": 12,
+        "procedural": "reverse_shuffle_from_solved",
+        "undoFree": true,
+        "softTimerMs": 180000
+      },
+      "reward": {
+        "herb": {
+          "formula": "4 + level",
+          "params": {
+            "base": 4,
+            "perUnit": 1
+          }
+        },
+        "antitoxin": {
+          "formula": "3",
+          "params": {
+            "base": 3
+          }
+        }
+      },
+      "designNote": "zero reading, infinite hand-feel, cheapest to build"
+    },
+    {
+      "id": "rathunt",
+      "name": "Rat Hunt",
+      "status": "launch",
+      "oilCost": 1,
+      "sessionTargetMs": [
+        60000,
+        75000
+      ],
+      "rules": {
+        "type": "skill_shot",
+        "lanes": 3,
+        "flasks": 12,
+        "roundMs": 60000,
+        "fireRadius": 3,
+        "fireDurationMs": 3000,
+        "chainRule": {
+          "trigger": "kill_inside_other_fire",
+          "comboMultiplier": 1.5
+        },
+        "damage": {
+          "formula": "30 + 5*combo",
+          "params": {
+            "base": 30,
+            "perCombo": 5
+          }
+        }
+      },
+      "reward": {
+        "silver": {
+          "formula": "floor(score/50)",
+          "params": {
+            "divisor": 50
+          }
+        }
+      },
+      "designNote": "the ad fantasy, honestly gamified: a physical skill test with a thumb"
+    },
+    {
+      "id": "runelock",
+      "name": "Rune Lock",
+      "status": "launch",
+      "oilCost": 1,
+      "sessionTargetMs": [
+        20000,
+        60000
+      ],
+      "rules": {
+        "type": "deduction",
+        "symbols": 6,
+        "codeLength": 4,
+        "guesses": 10,
+        "repeatsAllowed": true,
+        "feedback": {
+          "exact": "filled_pip",
+          "misplaced": "hollow_pip"
+        },
+        "hardVariant": {
+          "symbols": 8,
+          "codeLength": 5
+        },
+        "dailySeed": true
+      },
+      "reward": {
+        "antitoxin": {
+          "formula": "12 + 3*(guessesLeft)",
+          "params": {
+            "base": 12,
+            "perGuess": 3
+          }
+        }
+      },
+      "designNote": "pure mind, no twitch, 20-second sessions"
+    },
+    {
+      "id": "steadyhands",
+      "name": "Steady Hands",
+      "status": "launch",
+      "oilCost": 1,
+      "sessionTargetMs": [
+        45000,
+        90000
+      ],
+      "rules": {
+        "type": "path_timing",
+        "pathWidthDp": {
+          "from": 24,
+          "to": 14
+        },
+        "sutures": 3,
+        "holdMs": 800,
+        "steadiness": 100,
+        "drainOffPathPerSec": 4,
+        "drainIdlePerSec": 1,
+        "retryOilCost": 1
+      },
+      "reward": {
+        "relicFragments": {
+          "formula": "2",
+          "params": {
+            "base": 2
+          }
+        },
+        "relicOnSRank": 1
+      },
+      "designNote": "consequence anxiety makes the win feel earned"
+    },
+    {
+      "id": "ledger",
+      "name": "The Ledger",
+      "status": "stretch",
+      "oilCost": 1,
+      "sessionTargetMs": [
+        90000,
+        120000
+      ],
+      "rules": {
+        "type": "quiz",
+        "questions": 15,
+        "secondsEach": 20,
+        "options": 3,
+        "bankSize": 120
+      },
+      "reward": {
+        "study": {
+          "formula": "5 + correct",
+          "params": {
+            "base": 5,
+            "perCorrect": 1
+          }
+        }
+      },
+      "designNote": "cheap ritual that teaches the game's own systems"
+    },
+    {
+      "id": "candlerun",
+      "name": "Candle Run",
+      "status": "stretch",
+      "oilCost": 1,
+      "sessionTargetMs": [
+        60000,
+        120000
+      ],
+      "rules": {
+        "type": "dice_board",
+        "cells": 30,
+        "rollMax": 3,
+        "cellTypes": [
+          "resource",
+          "fight",
+          "setback",
+          "relic"
+        ]
+      },
+      "reward": {
+        "mixed": {
+          "formula": "cellValue",
+          "params": {}
+        }
+      },
+      "designNote": "gives the Back Room a board instead of another puzzle"
+    }
+  ]
+}

@@ -1,0 +1,6293 @@
+{
+  "meta": {
+    "version": 1,
+    "generated": "2026-12-23",
+    "game": "Last Ward",
+    "source": [
+      "game-design.md",
+      "systems-inventory.md"
+    ],
+    "formulas": {
+      "nightLoot": "round(base * 1.30^(night-1))",
+      "threatBudget": "12 * 1.32^(night-1)",
+      "enemyHp": "baseHp * 1.28^(night-1)",
+      "enemyAtk": "baseAtk * 1.24^(night-1)",
+      "requiredDps": "round(peakWaveHp / 30s * 1.35)",
+      "waveShares": [
+        0.15,
+        0.2,
+        0.22,
+        0.25,
+        0.18
+      ],
+      "buildingCost": "round(baseGrain * growth^(level-1)); timber = grain * 0.65",
+      "heroStat": "base * 1.069^(level-1) * rankMul * starMul",
+      "damage": "atk * skillMul * (1 - def/(def+150+25*attackerLevel)) * factionMul * critMul"
+    },
+    "units": {
+      "time": "milliseconds unless suffixed",
+      "threat": "abstract points, 1 = one Ward Rat",
+      "dps": "damage per second"
+    }
+  },
+  "nights": [
+    {
+      "id": 1,
+      "act": 1,
+      "actName": "The Gate",
+      "isBossNight": false,
+      "bossId": null,
+      "difficultyIndex": 12,
+      "relativeThreat": 45,
+      "waves": [
+        {
+          "index": 1,
+          "agentCount": 5,
+          "relativeThreat": 5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 5,
+              "hpEach": 55,
+              "atkEach": 6,
+              "weightEach": 1
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 2,
+          "agentCount": 7,
+          "relativeThreat": 7,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 7,
+              "hpEach": 55,
+              "atkEach": 6,
+              "weightEach": 1
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 3,
+          "agentCount": 9,
+          "relativeThreat": 9,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 9,
+              "hpEach": 55,
+              "atkEach": 6,
+              "weightEach": 1
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 4,
+          "agentCount": 11,
+          "relativeThreat": 11,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 11,
+              "hpEach": 55,
+              "atkEach": 6,
+              "weightEach": 1
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 5,
+          "agentCount": 13,
+          "relativeThreat": 13,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 13,
+              "hpEach": 55,
+              "atkEach": 6,
+              "weightEach": 1
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2308
+        }
+      ],
+      "bossHp": null,
+      "totalEnemyHp": 2475,
+      "peakWaveHp": 715,
+      "requiredDps": 30,
+      "docAnchorDps": 45,
+      "provisional": true
+    },
+    {
+      "id": 2,
+      "act": 1,
+      "actName": "The Gate",
+      "isBossNight": false,
+      "bossId": null,
+      "difficultyIndex": 15.8,
+      "relativeThreat": 45,
+      "waves": [
+        {
+          "index": 1,
+          "agentCount": 5,
+          "relativeThreat": 5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 5,
+              "hpEach": 67,
+              "atkEach": 7,
+              "weightEach": 1
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 2,
+          "agentCount": 7,
+          "relativeThreat": 7,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 7,
+              "hpEach": 67,
+              "atkEach": 7,
+              "weightEach": 1
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 3,
+          "agentCount": 9,
+          "relativeThreat": 9,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 9,
+              "hpEach": 67,
+              "atkEach": 7,
+              "weightEach": 1
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 4,
+          "agentCount": 11,
+          "relativeThreat": 11,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 11,
+              "hpEach": 67,
+              "atkEach": 7,
+              "weightEach": 1
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 5,
+          "agentCount": 13,
+          "relativeThreat": 13,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 13,
+              "hpEach": 67,
+              "atkEach": 7,
+              "weightEach": 1
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2308
+        }
+      ],
+      "bossHp": null,
+      "totalEnemyHp": 3015,
+      "peakWaveHp": 871,
+      "requiredDps": 36,
+      "docAnchorDps": null,
+      "provisional": true
+    },
+    {
+      "id": 3,
+      "act": 1,
+      "actName": "The Gate",
+      "isBossNight": false,
+      "bossId": null,
+      "difficultyIndex": 20.9,
+      "relativeThreat": 50,
+      "waves": [
+        {
+          "index": 1,
+          "agentCount": 6,
+          "relativeThreat": 6,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 82,
+              "atkEach": 9,
+              "weightEach": 1
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 2,
+          "agentCount": 8,
+          "relativeThreat": 8,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 8,
+              "hpEach": 82,
+              "atkEach": 9,
+              "weightEach": 1
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 3,
+          "agentCount": 10,
+          "relativeThreat": 10,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 10,
+              "hpEach": 82,
+              "atkEach": 9,
+              "weightEach": 1
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 4,
+          "agentCount": 12,
+          "relativeThreat": 12,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 12,
+              "hpEach": 82,
+              "atkEach": 9,
+              "weightEach": 1
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 5,
+          "agentCount": 14,
+          "relativeThreat": 14,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 14,
+              "hpEach": 82,
+              "atkEach": 9,
+              "weightEach": 1
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2143
+        }
+      ],
+      "bossHp": null,
+      "totalEnemyHp": 4100,
+      "peakWaveHp": 1148,
+      "requiredDps": 48,
+      "docAnchorDps": null,
+      "provisional": true
+    },
+    {
+      "id": 4,
+      "act": 1,
+      "actName": "The Gate",
+      "isBossNight": false,
+      "bossId": null,
+      "difficultyIndex": 27.6,
+      "relativeThreat": 50,
+      "waves": [
+        {
+          "index": 1,
+          "agentCount": 6,
+          "relativeThreat": 6,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 100,
+              "atkEach": 10,
+              "weightEach": 1
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 2,
+          "agentCount": 8,
+          "relativeThreat": 8,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 8,
+              "hpEach": 100,
+              "atkEach": 10,
+              "weightEach": 1
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 3,
+          "agentCount": 10,
+          "relativeThreat": 10,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 10,
+              "hpEach": 100,
+              "atkEach": 10,
+              "weightEach": 1
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 4,
+          "agentCount": 12,
+          "relativeThreat": 12,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 12,
+              "hpEach": 100,
+              "atkEach": 10,
+              "weightEach": 1
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 5,
+          "agentCount": 14,
+          "relativeThreat": 14,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 14,
+              "hpEach": 100,
+              "atkEach": 10,
+              "weightEach": 1
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2143
+        }
+      ],
+      "bossHp": null,
+      "totalEnemyHp": 5000,
+      "peakWaveHp": 1400,
+      "requiredDps": 58,
+      "docAnchorDps": null,
+      "provisional": true
+    },
+    {
+      "id": 5,
+      "act": 1,
+      "actName": "The Gate",
+      "isBossNight": true,
+      "bossId": "rat_king",
+      "difficultyIndex": 36.4,
+      "relativeThreat": 46,
+      "waves": [
+        {
+          "index": 1,
+          "agentCount": 7,
+          "relativeThreat": 7,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 7,
+              "hpEach": 122,
+              "atkEach": 12,
+              "weightEach": 1
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 2,
+          "agentCount": 9,
+          "relativeThreat": 9,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 9,
+              "hpEach": 122,
+              "atkEach": 12,
+              "weightEach": 1
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 3,
+          "agentCount": 11,
+          "relativeThreat": 11,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 11,
+              "hpEach": 122,
+              "atkEach": 12,
+              "weightEach": 1
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 4,
+          "agentCount": 13,
+          "relativeThreat": 13,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 13,
+              "hpEach": 122,
+              "atkEach": 12,
+              "weightEach": 1
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2308
+        },
+        {
+          "index": 5,
+          "agentCount": 7,
+          "relativeThreat": 6,
+          "units": [
+            {
+              "enemyId": "rat_king",
+              "count": 1,
+              "hpEach": 1235,
+              "atkEach": 93,
+              "weightEach": 0,
+              "isBoss": true
+            },
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 122,
+              "atkEach": 12,
+              "weightEach": 1
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        }
+      ],
+      "bossHp": 1235,
+      "totalEnemyHp": 6847,
+      "peakWaveHp": 1586,
+      "requiredDps": 66,
+      "docAnchorDps": 130,
+      "provisional": true
+    },
+    {
+      "id": 6,
+      "act": 2,
+      "actName": "The Cellar",
+      "isBossNight": false,
+      "bossId": null,
+      "difficultyIndex": 48.1,
+      "relativeThreat": 81,
+      "waves": [
+        {
+          "index": 1,
+          "agentCount": 7,
+          "relativeThreat": 10,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 4,
+              "hpEach": 149,
+              "atkEach": 15,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 2,
+              "hpEach": 103,
+              "atkEach": 20,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 1,
+              "hpEach": 243,
+              "atkEach": 27,
+              "weightEach": 3
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 2,
+          "agentCount": 9,
+          "relativeThreat": 14,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 5,
+              "hpEach": 149,
+              "atkEach": 15,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 2,
+              "hpEach": 103,
+              "atkEach": 20,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 2,
+              "hpEach": 243,
+              "atkEach": 27,
+              "weightEach": 3
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 3,
+          "agentCount": 11,
+          "relativeThreat": 16,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 7,
+              "hpEach": 149,
+              "atkEach": 15,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 2,
+              "hpEach": 103,
+              "atkEach": 20,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 2,
+              "hpEach": 243,
+              "atkEach": 27,
+              "weightEach": 3
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 4,
+          "agentCount": 13,
+          "relativeThreat": 18.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 8,
+              "hpEach": 149,
+              "atkEach": 15,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 103,
+              "atkEach": 20,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 2,
+              "hpEach": 243,
+              "atkEach": 27,
+              "weightEach": 3
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2308
+        },
+        {
+          "index": 5,
+          "agentCount": 15,
+          "relativeThreat": 22.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 9,
+              "hpEach": 149,
+              "atkEach": 15,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 103,
+              "atkEach": 20,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 243,
+              "atkEach": 27,
+              "weightEach": 3
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2000
+        }
+      ],
+      "bossHp": null,
+      "totalEnemyHp": 8583,
+      "peakWaveHp": 2379,
+      "requiredDps": 99,
+      "docAnchorDps": null,
+      "provisional": true
+    },
+    {
+      "id": 7,
+      "act": 2,
+      "actName": "The Cellar",
+      "isBossNight": false,
+      "bossId": null,
+      "difficultyIndex": 63.5,
+      "relativeThreat": 89,
+      "waves": [
+        {
+          "index": 1,
+          "agentCount": 8,
+          "relativeThreat": 11,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 5,
+              "hpEach": 181,
+              "atkEach": 18,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 2,
+              "hpEach": 125,
+              "atkEach": 24,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 1,
+              "hpEach": 297,
+              "atkEach": 33,
+              "weightEach": 3
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 2,
+          "agentCount": 10,
+          "relativeThreat": 15,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 181,
+              "atkEach": 18,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 2,
+              "hpEach": 125,
+              "atkEach": 24,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 2,
+              "hpEach": 297,
+              "atkEach": 33,
+              "weightEach": 3
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 3,
+          "agentCount": 12,
+          "relativeThreat": 17.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 7,
+              "hpEach": 181,
+              "atkEach": 18,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 125,
+              "atkEach": 24,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 2,
+              "hpEach": 297,
+              "atkEach": 33,
+              "weightEach": 3
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 4,
+          "agentCount": 14,
+          "relativeThreat": 21.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 8,
+              "hpEach": 181,
+              "atkEach": 18,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 125,
+              "atkEach": 24,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 297,
+              "atkEach": 33,
+              "weightEach": 3
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2143
+        },
+        {
+          "index": 5,
+          "agentCount": 16,
+          "relativeThreat": 23.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 10,
+              "hpEach": 181,
+              "atkEach": 18,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 125,
+              "atkEach": 24,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 297,
+              "atkEach": 33,
+              "weightEach": 3
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1875
+        }
+      ],
+      "bossHp": null,
+      "totalEnemyHp": 11408,
+      "peakWaveHp": 3076,
+      "requiredDps": 128,
+      "docAnchorDps": null,
+      "provisional": true
+    },
+    {
+      "id": 8,
+      "act": 2,
+      "actName": "The Cellar",
+      "isBossNight": false,
+      "bossId": null,
+      "difficultyIndex": 83.8,
+      "relativeThreat": 89,
+      "waves": [
+        {
+          "index": 1,
+          "agentCount": 8,
+          "relativeThreat": 11,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 5,
+              "hpEach": 221,
+              "atkEach": 21,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 2,
+              "hpEach": 153,
+              "atkEach": 29,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 1,
+              "hpEach": 362,
+              "atkEach": 39,
+              "weightEach": 3
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 2,
+          "agentCount": 10,
+          "relativeThreat": 15,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 221,
+              "atkEach": 21,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 2,
+              "hpEach": 153,
+              "atkEach": 29,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 2,
+              "hpEach": 362,
+              "atkEach": 39,
+              "weightEach": 3
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 3,
+          "agentCount": 12,
+          "relativeThreat": 17.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 7,
+              "hpEach": 221,
+              "atkEach": 21,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 153,
+              "atkEach": 29,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 2,
+              "hpEach": 362,
+              "atkEach": 39,
+              "weightEach": 3
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 4,
+          "agentCount": 14,
+          "relativeThreat": 21.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 8,
+              "hpEach": 221,
+              "atkEach": 21,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 153,
+              "atkEach": 29,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 362,
+              "atkEach": 39,
+              "weightEach": 3
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2143
+        },
+        {
+          "index": 5,
+          "agentCount": 16,
+          "relativeThreat": 23.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 10,
+              "hpEach": 221,
+              "atkEach": 21,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 153,
+              "atkEach": 29,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 362,
+              "atkEach": 39,
+              "weightEach": 3
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1875
+        }
+      ],
+      "bossHp": null,
+      "totalEnemyHp": 13927,
+      "peakWaveHp": 3755,
+      "requiredDps": 156,
+      "docAnchorDps": null,
+      "provisional": true
+    },
+    {
+      "id": 9,
+      "act": 2,
+      "actName": "The Cellar",
+      "isBossNight": false,
+      "bossId": null,
+      "difficultyIndex": 110.6,
+      "relativeThreat": 96,
+      "waves": [
+        {
+          "index": 1,
+          "agentCount": 9,
+          "relativeThreat": 14,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 5,
+              "hpEach": 270,
+              "atkEach": 26,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 2,
+              "hpEach": 186,
+              "atkEach": 34,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 2,
+              "hpEach": 442,
+              "atkEach": 47,
+              "weightEach": 3
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 2,
+          "agentCount": 11,
+          "relativeThreat": 16,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 7,
+              "hpEach": 270,
+              "atkEach": 26,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 2,
+              "hpEach": 186,
+              "atkEach": 34,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 2,
+              "hpEach": 442,
+              "atkEach": 47,
+              "weightEach": 3
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 3,
+          "agentCount": 13,
+          "relativeThreat": 18.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 8,
+              "hpEach": 270,
+              "atkEach": 26,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 186,
+              "atkEach": 34,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 2,
+              "hpEach": 442,
+              "atkEach": 47,
+              "weightEach": 3
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2308
+        },
+        {
+          "index": 4,
+          "agentCount": 15,
+          "relativeThreat": 22.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 9,
+              "hpEach": 270,
+              "atkEach": 26,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 186,
+              "atkEach": 34,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 442,
+              "atkEach": 47,
+              "weightEach": 3
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2000
+        },
+        {
+          "index": 5,
+          "agentCount": 17,
+          "relativeThreat": 25,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 10,
+              "hpEach": 270,
+              "atkEach": 26,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 4,
+              "hpEach": 186,
+              "atkEach": 34,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 442,
+              "atkEach": 47,
+              "weightEach": 3
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1765
+        }
+      ],
+      "bossHp": null,
+      "totalEnemyHp": 18438,
+      "peakWaveHp": 4770,
+      "requiredDps": 199,
+      "docAnchorDps": null,
+      "provisional": true
+    },
+    {
+      "id": 10,
+      "act": 2,
+      "actName": "The Cellar",
+      "isBossNight": true,
+      "bossId": "warden",
+      "difficultyIndex": 146,
+      "relativeThreat": 88,
+      "waves": [
+        {
+          "index": 1,
+          "agentCount": 10,
+          "relativeThreat": 15,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 329,
+              "atkEach": 31,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 2,
+              "hpEach": 228,
+              "atkEach": 41,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 2,
+              "hpEach": 539,
+              "atkEach": 57,
+              "weightEach": 3
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 2,
+          "agentCount": 12,
+          "relativeThreat": 17.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 7,
+              "hpEach": 329,
+              "atkEach": 31,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 228,
+              "atkEach": 41,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 2,
+              "hpEach": 539,
+              "atkEach": 57,
+              "weightEach": 3
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 3,
+          "agentCount": 14,
+          "relativeThreat": 21.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 8,
+              "hpEach": 329,
+              "atkEach": 31,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 228,
+              "atkEach": 41,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 539,
+              "atkEach": 57,
+              "weightEach": 3
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2143
+        },
+        {
+          "index": 4,
+          "agentCount": 16,
+          "relativeThreat": 23.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 10,
+              "hpEach": 329,
+              "atkEach": 31,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 228,
+              "atkEach": 41,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 539,
+              "atkEach": 57,
+              "weightEach": 3
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1875
+        },
+        {
+          "index": 5,
+          "agentCount": 8,
+          "relativeThreat": 10,
+          "units": [
+            {
+              "enemyId": "warden",
+              "count": 1,
+              "hpEach": 4898,
+              "atkEach": 232,
+              "weightEach": 0,
+              "isBoss": true
+            },
+            {
+              "enemyId": "rat",
+              "count": 4,
+              "hpEach": 329,
+              "atkEach": 31,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 2,
+              "hpEach": 228,
+              "atkEach": 41,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 1,
+              "hpEach": 539,
+              "atkEach": 57,
+              "weightEach": 3
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        }
+      ],
+      "bossHp": 4898,
+      "totalEnemyHp": 25306,
+      "peakWaveHp": 5591,
+      "requiredDps": 233,
+      "docAnchorDps": 480,
+      "provisional": true
+    },
+    {
+      "id": 11,
+      "act": 3,
+      "actName": "The Chapel",
+      "isBossNight": false,
+      "bossId": null,
+      "difficultyIndex": 192.7,
+      "relativeThreat": 147,
+      "waves": [
+        {
+          "index": 1,
+          "agentCount": 10,
+          "relativeThreat": 19,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 5,
+              "hpEach": 402,
+              "atkEach": 37,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 2,
+              "hpEach": 278,
+              "atkEach": 50,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 2,
+              "hpEach": 657,
+              "atkEach": 68,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 1,
+              "hpEach": 950,
+              "atkEach": 56,
+              "weightEach": 5
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 2,
+          "agentCount": 12,
+          "relativeThreat": 25,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 402,
+              "atkEach": 37,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 2,
+              "hpEach": 278,
+              "atkEach": 50,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 2,
+              "hpEach": 657,
+              "atkEach": 68,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 950,
+              "atkEach": 56,
+              "weightEach": 5
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 3,
+          "agentCount": 14,
+          "relativeThreat": 29.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 402,
+              "atkEach": 37,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 278,
+              "atkEach": 50,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 657,
+              "atkEach": 68,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 950,
+              "atkEach": 56,
+              "weightEach": 5
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2143
+        },
+        {
+          "index": 4,
+          "agentCount": 16,
+          "relativeThreat": 35.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 7,
+              "hpEach": 402,
+              "atkEach": 37,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 278,
+              "atkEach": 50,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 657,
+              "atkEach": 68,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 950,
+              "atkEach": 56,
+              "weightEach": 5
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1875
+        },
+        {
+          "index": 5,
+          "agentCount": 18,
+          "relativeThreat": 38,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 8,
+              "hpEach": 402,
+              "atkEach": 37,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 4,
+              "hpEach": 278,
+              "atkEach": 50,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 657,
+              "atkEach": 68,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 950,
+              "atkEach": 56,
+              "weightEach": 5
+            }
+          ],
+          "subWaves": 2,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1667
+        }
+      ],
+      "bossHp": null,
+      "totalEnemyHp": 35747,
+      "peakWaveHp": 9149,
+      "requiredDps": 381,
+      "docAnchorDps": null,
+      "provisional": true
+    },
+    {
+      "id": 12,
+      "act": 3,
+      "actName": "The Chapel",
+      "isBossNight": false,
+      "bossId": null,
+      "difficultyIndex": 254.4,
+      "relativeThreat": 159,
+      "waves": [
+        {
+          "index": 1,
+          "agentCount": 11,
+          "relativeThreat": 24,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 5,
+              "hpEach": 490,
+              "atkEach": 45,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 2,
+              "hpEach": 339,
+              "atkEach": 59,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 2,
+              "hpEach": 802,
+              "atkEach": 82,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 1159,
+              "atkEach": 67,
+              "weightEach": 5
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 2,
+          "agentCount": 13,
+          "relativeThreat": 26.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 490,
+              "atkEach": 45,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 339,
+              "atkEach": 59,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 2,
+              "hpEach": 802,
+              "atkEach": 82,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 1159,
+              "atkEach": 67,
+              "weightEach": 5
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2308
+        },
+        {
+          "index": 3,
+          "agentCount": 15,
+          "relativeThreat": 30.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 7,
+              "hpEach": 490,
+              "atkEach": 45,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 339,
+              "atkEach": 59,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 802,
+              "atkEach": 82,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 1159,
+              "atkEach": 67,
+              "weightEach": 5
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2000
+        },
+        {
+          "index": 4,
+          "agentCount": 17,
+          "relativeThreat": 36.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 8,
+              "hpEach": 490,
+              "atkEach": 45,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 339,
+              "atkEach": 59,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 802,
+              "atkEach": 82,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 1159,
+              "atkEach": 67,
+              "weightEach": 5
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1765
+        },
+        {
+          "index": 5,
+          "agentCount": 19,
+          "relativeThreat": 41,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 8,
+              "hpEach": 490,
+              "atkEach": 45,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 4,
+              "hpEach": 339,
+              "atkEach": 59,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 4,
+              "hpEach": 802,
+              "atkEach": 82,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 1159,
+              "atkEach": 67,
+              "weightEach": 5
+            }
+          ],
+          "subWaves": 2,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1579
+        }
+      ],
+      "bossHp": null,
+      "totalEnemyHp": 46881,
+      "peakWaveHp": 11961,
+      "requiredDps": 498,
+      "docAnchorDps": null,
+      "provisional": true
+    },
+    {
+      "id": 13,
+      "act": 3,
+      "actName": "The Chapel",
+      "isBossNight": false,
+      "bossId": null,
+      "difficultyIndex": 335.8,
+      "relativeThreat": 159,
+      "waves": [
+        {
+          "index": 1,
+          "agentCount": 11,
+          "relativeThreat": 24,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 5,
+              "hpEach": 598,
+              "atkEach": 53,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 2,
+              "hpEach": 413,
+              "atkEach": 71,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 2,
+              "hpEach": 978,
+              "atkEach": 98,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 1413,
+              "atkEach": 80,
+              "weightEach": 5
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 2,
+          "agentCount": 13,
+          "relativeThreat": 26.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 598,
+              "atkEach": 53,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 413,
+              "atkEach": 71,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 2,
+              "hpEach": 978,
+              "atkEach": 98,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 1413,
+              "atkEach": 80,
+              "weightEach": 5
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2308
+        },
+        {
+          "index": 3,
+          "agentCount": 15,
+          "relativeThreat": 30.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 7,
+              "hpEach": 598,
+              "atkEach": 53,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 413,
+              "atkEach": 71,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 978,
+              "atkEach": 98,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 1413,
+              "atkEach": 80,
+              "weightEach": 5
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2000
+        },
+        {
+          "index": 4,
+          "agentCount": 17,
+          "relativeThreat": 36.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 8,
+              "hpEach": 598,
+              "atkEach": 53,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 413,
+              "atkEach": 71,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 978,
+              "atkEach": 98,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 1413,
+              "atkEach": 80,
+              "weightEach": 5
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1765
+        },
+        {
+          "index": 5,
+          "agentCount": 19,
+          "relativeThreat": 41,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 8,
+              "hpEach": 598,
+              "atkEach": 53,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 4,
+              "hpEach": 413,
+              "atkEach": 71,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 4,
+              "hpEach": 978,
+              "atkEach": 98,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 1413,
+              "atkEach": 80,
+              "weightEach": 5
+            }
+          ],
+          "subWaves": 2,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1579
+        }
+      ],
+      "bossHp": null,
+      "totalEnemyHp": 57175,
+      "peakWaveHp": 14587,
+      "requiredDps": 608,
+      "docAnchorDps": null,
+      "provisional": true
+    },
+    {
+      "id": 14,
+      "act": 3,
+      "actName": "The Chapel",
+      "isBossNight": false,
+      "bossId": null,
+      "difficultyIndex": 443.2,
+      "relativeThreat": 170,
+      "waves": [
+        {
+          "index": 1,
+          "agentCount": 12,
+          "relativeThreat": 25,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 730,
+              "atkEach": 64,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 2,
+              "hpEach": 504,
+              "atkEach": 86,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 2,
+              "hpEach": 1194,
+              "atkEach": 118,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 1724,
+              "atkEach": 96,
+              "weightEach": 5
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 2,
+          "agentCount": 14,
+          "relativeThreat": 29.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 730,
+              "atkEach": 64,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 504,
+              "atkEach": 86,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 1194,
+              "atkEach": 118,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 1724,
+              "atkEach": 96,
+              "weightEach": 5
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2143
+        },
+        {
+          "index": 3,
+          "agentCount": 16,
+          "relativeThreat": 35.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 7,
+              "hpEach": 730,
+              "atkEach": 64,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 504,
+              "atkEach": 86,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 1194,
+              "atkEach": 118,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 1724,
+              "atkEach": 96,
+              "weightEach": 5
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1875
+        },
+        {
+          "index": 4,
+          "agentCount": 18,
+          "relativeThreat": 38,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 8,
+              "hpEach": 730,
+              "atkEach": 64,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 4,
+              "hpEach": 504,
+              "atkEach": 86,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 1194,
+              "atkEach": 118,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 1724,
+              "atkEach": 96,
+              "weightEach": 5
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1667
+        },
+        {
+          "index": 5,
+          "agentCount": 20,
+          "relativeThreat": 42,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 9,
+              "hpEach": 730,
+              "atkEach": 64,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 4,
+              "hpEach": 504,
+              "atkEach": 86,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 4,
+              "hpEach": 1194,
+              "atkEach": 118,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 1724,
+              "atkEach": 96,
+              "weightEach": 5
+            }
+          ],
+          "subWaves": 2,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1500
+        }
+      ],
+      "bossHp": null,
+      "totalEnemyHp": 74666,
+      "peakWaveHp": 18534,
+      "requiredDps": 772,
+      "docAnchorDps": null,
+      "provisional": true
+    },
+    {
+      "id": 15,
+      "act": 3,
+      "actName": "The Chapel",
+      "isBossNight": true,
+      "bossId": "bride",
+      "difficultyIndex": 585.1,
+      "relativeThreat": 143,
+      "waves": [
+        {
+          "index": 1,
+          "agentCount": 12,
+          "relativeThreat": 25,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 890,
+              "atkEach": 77,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 2,
+              "hpEach": 615,
+              "atkEach": 103,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 2,
+              "hpEach": 1456,
+              "atkEach": 141,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 2104,
+              "atkEach": 116,
+              "weightEach": 5
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        },
+        {
+          "index": 2,
+          "agentCount": 14,
+          "relativeThreat": 29.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 890,
+              "atkEach": 77,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 615,
+              "atkEach": 103,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 1456,
+              "atkEach": 141,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 2104,
+              "atkEach": 116,
+              "weightEach": 5
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2143
+        },
+        {
+          "index": 3,
+          "agentCount": 16,
+          "relativeThreat": 35.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 7,
+              "hpEach": 890,
+              "atkEach": 77,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 615,
+              "atkEach": 103,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 1456,
+              "atkEach": 141,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 2104,
+              "atkEach": 116,
+              "weightEach": 5
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1875
+        },
+        {
+          "index": 4,
+          "agentCount": 18,
+          "relativeThreat": 38,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 8,
+              "hpEach": 890,
+              "atkEach": 77,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 4,
+              "hpEach": 615,
+              "atkEach": 103,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 1456,
+              "atkEach": 141,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 2104,
+              "atkEach": 116,
+              "weightEach": 5
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1667
+        },
+        {
+          "index": 5,
+          "agentCount": 9,
+          "relativeThreat": 15,
+          "units": [
+            {
+              "enemyId": "bride",
+              "count": 1,
+              "hpEach": 19972,
+              "atkEach": 578,
+              "weightEach": 0,
+              "isBoss": true
+            },
+            {
+              "enemyId": "rat",
+              "count": 4,
+              "hpEach": 890,
+              "atkEach": 77,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "runner",
+              "count": 2,
+              "hpEach": 615,
+              "atkEach": 103,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 1,
+              "hpEach": 1456,
+              "atkEach": 141,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 1,
+              "hpEach": 2104,
+              "atkEach": 116,
+              "weightEach": 5
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        }
+      ],
+      "bossHp": 19972,
+      "totalEnemyHp": 96788,
+      "peakWaveHp": 20260,
+      "requiredDps": 844,
+      "docAnchorDps": 1700,
+      "provisional": true
+    },
+    {
+      "id": 16,
+      "act": 4,
+      "actName": "The Stockyard",
+      "isBossNight": false,
+      "bossId": null,
+      "difficultyIndex": 772.3,
+      "relativeThreat": 231,
+      "waves": [
+        {
+          "index": 1,
+          "agentCount": 13,
+          "relativeThreat": 37,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 4,
+              "hpEach": 1086,
+              "atkEach": 92,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 3,
+              "hpEach": 5133,
+              "atkEach": 216,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 1777,
+              "atkEach": 169,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 2566,
+              "atkEach": 139,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 1,
+              "hpEach": 1382,
+              "atkEach": 154,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2308
+        },
+        {
+          "index": 2,
+          "agentCount": 15,
+          "relativeThreat": 40,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 5,
+              "hpEach": 1086,
+              "atkEach": 92,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 3,
+              "hpEach": 5133,
+              "atkEach": 216,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 1777,
+              "atkEach": 169,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 2566,
+              "atkEach": 139,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 1382,
+              "atkEach": 154,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2000
+        },
+        {
+          "index": 3,
+          "agentCount": 17,
+          "relativeThreat": 46,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 1086,
+              "atkEach": 92,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 3,
+              "hpEach": 5133,
+              "atkEach": 216,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 1777,
+              "atkEach": 169,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 2566,
+              "atkEach": 139,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 1382,
+              "atkEach": 154,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1765
+        },
+        {
+          "index": 4,
+          "agentCount": 19,
+          "relativeThreat": 53,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 1086,
+              "atkEach": 92,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 4,
+              "hpEach": 5133,
+              "atkEach": 216,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 4,
+              "hpEach": 1777,
+              "atkEach": 169,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 2566,
+              "atkEach": 139,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 1382,
+              "atkEach": 154,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1579
+        },
+        {
+          "index": 5,
+          "agentCount": 21,
+          "relativeThreat": 55,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 8,
+              "hpEach": 1086,
+              "atkEach": 92,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 4,
+              "hpEach": 5133,
+              "atkEach": 216,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 4,
+              "hpEach": 1777,
+              "atkEach": 169,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 2566,
+              "atkEach": 139,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 1382,
+              "atkEach": 154,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 2,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1429
+        }
+      ],
+      "bossHp": null,
+      "totalEnemyHp": 194760,
+      "peakWaveHp": 46790,
+      "requiredDps": 1950,
+      "docAnchorDps": null,
+      "provisional": true
+    },
+    {
+      "id": 17,
+      "act": 4,
+      "actName": "The Stockyard",
+      "isBossNight": false,
+      "bossId": null,
+      "difficultyIndex": 1019.4,
+      "relativeThreat": 231,
+      "waves": [
+        {
+          "index": 1,
+          "agentCount": 13,
+          "relativeThreat": 37,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 4,
+              "hpEach": 1325,
+              "atkEach": 111,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 3,
+              "hpEach": 6262,
+              "atkEach": 259,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 2168,
+              "atkEach": 203,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 3131,
+              "atkEach": 166,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 1,
+              "hpEach": 1686,
+              "atkEach": 185,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2308
+        },
+        {
+          "index": 2,
+          "agentCount": 15,
+          "relativeThreat": 40,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 5,
+              "hpEach": 1325,
+              "atkEach": 111,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 3,
+              "hpEach": 6262,
+              "atkEach": 259,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 2168,
+              "atkEach": 203,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 3131,
+              "atkEach": 166,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 1686,
+              "atkEach": 185,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2000
+        },
+        {
+          "index": 3,
+          "agentCount": 17,
+          "relativeThreat": 46,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 1325,
+              "atkEach": 111,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 3,
+              "hpEach": 6262,
+              "atkEach": 259,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 2168,
+              "atkEach": 203,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 3131,
+              "atkEach": 166,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 1686,
+              "atkEach": 185,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1765
+        },
+        {
+          "index": 4,
+          "agentCount": 19,
+          "relativeThreat": 53,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 1325,
+              "atkEach": 111,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 4,
+              "hpEach": 6262,
+              "atkEach": 259,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 4,
+              "hpEach": 2168,
+              "atkEach": 203,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 3131,
+              "atkEach": 166,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 1686,
+              "atkEach": 185,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1579
+        },
+        {
+          "index": 5,
+          "agentCount": 21,
+          "relativeThreat": 55,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 8,
+              "hpEach": 1325,
+              "atkEach": 111,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 4,
+              "hpEach": 6262,
+              "atkEach": 259,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 4,
+              "hpEach": 2168,
+              "atkEach": 203,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 3131,
+              "atkEach": 166,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 1686,
+              "atkEach": 185,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 2,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1429
+        }
+      ],
+      "bossHp": null,
+      "totalEnemyHp": 237612,
+      "peakWaveHp": 57085,
+      "requiredDps": 2379,
+      "docAnchorDps": null,
+      "provisional": true
+    },
+    {
+      "id": 18,
+      "act": 4,
+      "actName": "The Stockyard",
+      "isBossNight": false,
+      "bossId": null,
+      "difficultyIndex": 1345.7,
+      "relativeThreat": 242,
+      "waves": [
+        {
+          "index": 1,
+          "agentCount": 14,
+          "relativeThreat": 38,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 5,
+              "hpEach": 1616,
+              "atkEach": 133,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 3,
+              "hpEach": 7640,
+              "atkEach": 311,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 2645,
+              "atkEach": 244,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 3820,
+              "atkEach": 200,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 1,
+              "hpEach": 2057,
+              "atkEach": 222,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2143
+        },
+        {
+          "index": 2,
+          "agentCount": 16,
+          "relativeThreat": 41,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 1616,
+              "atkEach": 133,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 3,
+              "hpEach": 7640,
+              "atkEach": 311,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 2645,
+              "atkEach": 244,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 3820,
+              "atkEach": 200,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 2057,
+              "atkEach": 222,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1875
+        },
+        {
+          "index": 3,
+          "agentCount": 18,
+          "relativeThreat": 50,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 1616,
+              "atkEach": 133,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 4,
+              "hpEach": 7640,
+              "atkEach": 311,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 2645,
+              "atkEach": 244,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 3820,
+              "atkEach": 200,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 2057,
+              "atkEach": 222,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1667
+        },
+        {
+          "index": 4,
+          "agentCount": 20,
+          "relativeThreat": 54,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 7,
+              "hpEach": 1616,
+              "atkEach": 133,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 4,
+              "hpEach": 7640,
+              "atkEach": 311,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 4,
+              "hpEach": 2645,
+              "atkEach": 244,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 3820,
+              "atkEach": 200,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 2057,
+              "atkEach": 222,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1500
+        },
+        {
+          "index": 5,
+          "agentCount": 22,
+          "relativeThreat": 59,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 8,
+              "hpEach": 1616,
+              "atkEach": 133,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 5,
+              "hpEach": 7640,
+              "atkEach": 311,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 4,
+              "hpEach": 2645,
+              "atkEach": 244,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 3820,
+              "atkEach": 200,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 2057,
+              "atkEach": 222,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 2,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1364
+        }
+      ],
+      "bossHp": null,
+      "totalEnemyHp": 310010,
+      "peakWaveHp": 77282,
+      "requiredDps": 3220,
+      "docAnchorDps": null,
+      "provisional": true
+    },
+    {
+      "id": 19,
+      "act": 4,
+      "actName": "The Stockyard",
+      "isBossNight": false,
+      "bossId": null,
+      "difficultyIndex": 1776.3,
+      "relativeThreat": 242,
+      "waves": [
+        {
+          "index": 1,
+          "agentCount": 14,
+          "relativeThreat": 38,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 5,
+              "hpEach": 1972,
+              "atkEach": 160,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 3,
+              "hpEach": 9321,
+              "atkEach": 373,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 3226,
+              "atkEach": 293,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 4660,
+              "atkEach": 240,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 1,
+              "hpEach": 2509,
+              "atkEach": 266,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2143
+        },
+        {
+          "index": 2,
+          "agentCount": 16,
+          "relativeThreat": 41,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 1972,
+              "atkEach": 160,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 3,
+              "hpEach": 9321,
+              "atkEach": 373,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 3226,
+              "atkEach": 293,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 4660,
+              "atkEach": 240,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 2509,
+              "atkEach": 266,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1875
+        },
+        {
+          "index": 3,
+          "agentCount": 18,
+          "relativeThreat": 50,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 1972,
+              "atkEach": 160,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 4,
+              "hpEach": 9321,
+              "atkEach": 373,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 3226,
+              "atkEach": 293,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 4660,
+              "atkEach": 240,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 2509,
+              "atkEach": 266,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1667
+        },
+        {
+          "index": 4,
+          "agentCount": 20,
+          "relativeThreat": 54,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 7,
+              "hpEach": 1972,
+              "atkEach": 160,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 4,
+              "hpEach": 9321,
+              "atkEach": 373,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 4,
+              "hpEach": 3226,
+              "atkEach": 293,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 4660,
+              "atkEach": 240,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 2509,
+              "atkEach": 266,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1500
+        },
+        {
+          "index": 5,
+          "agentCount": 22,
+          "relativeThreat": 59,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 8,
+              "hpEach": 1972,
+              "atkEach": 160,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 5,
+              "hpEach": 9321,
+              "atkEach": 373,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 4,
+              "hpEach": 3226,
+              "atkEach": 293,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 4660,
+              "atkEach": 240,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 2509,
+              "atkEach": 266,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 2,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1364
+        }
+      ],
+      "bossHp": null,
+      "totalEnemyHp": 378206,
+      "peakWaveHp": 94283,
+      "requiredDps": 3928,
+      "docAnchorDps": null,
+      "provisional": true
+    },
+    {
+      "id": 20,
+      "act": 4,
+      "actName": "The Stockyard",
+      "isBossNight": true,
+      "bossId": "butcher",
+      "difficultyIndex": 2344.7,
+      "relativeThreat": 218,
+      "waves": [
+        {
+          "index": 1,
+          "agentCount": 15,
+          "relativeThreat": 40,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 5,
+              "hpEach": 2405,
+              "atkEach": 192,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 3,
+              "hpEach": 11371,
+              "atkEach": 447,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 3936,
+              "atkEach": 351,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 5686,
+              "atkEach": 288,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 3062,
+              "atkEach": 319,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2000
+        },
+        {
+          "index": 2,
+          "agentCount": 17,
+          "relativeThreat": 46,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 2405,
+              "atkEach": 192,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 3,
+              "hpEach": 11371,
+              "atkEach": 447,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 3936,
+              "atkEach": 351,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 5686,
+              "atkEach": 288,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 3062,
+              "atkEach": 319,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1765
+        },
+        {
+          "index": 3,
+          "agentCount": 19,
+          "relativeThreat": 53,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 2405,
+              "atkEach": 192,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 4,
+              "hpEach": 11371,
+              "atkEach": 447,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 4,
+              "hpEach": 3936,
+              "atkEach": 351,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 5686,
+              "atkEach": 288,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 3062,
+              "atkEach": 319,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1579
+        },
+        {
+          "index": 4,
+          "agentCount": 21,
+          "relativeThreat": 55,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 8,
+              "hpEach": 2405,
+              "atkEach": 192,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 4,
+              "hpEach": 11371,
+              "atkEach": 447,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 4,
+              "hpEach": 3936,
+              "atkEach": 351,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 5686,
+              "atkEach": 288,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 3062,
+              "atkEach": 319,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1429
+        },
+        {
+          "index": 5,
+          "agentCount": 10,
+          "relativeThreat": 24,
+          "units": [
+            {
+              "enemyId": "butcher",
+              "count": 1,
+              "hpEach": 106091,
+              "atkEach": 1438,
+              "weightEach": 0,
+              "isBoss": true
+            },
+            {
+              "enemyId": "rat",
+              "count": 3,
+              "hpEach": 2405,
+              "atkEach": 192,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 2,
+              "hpEach": 11371,
+              "atkEach": 447,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 2,
+              "hpEach": 3936,
+              "atkEach": 351,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 1,
+              "hpEach": 5686,
+              "atkEach": 288,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 1,
+              "hpEach": 3062,
+              "atkEach": 319,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        }
+      ],
+      "bossHp": 106091,
+      "totalEnemyHp": 514133,
+      "peakWaveHp": 106091,
+      "requiredDps": 4420,
+      "docAnchorDps": 6000,
+      "provisional": true
+    },
+    {
+      "id": 21,
+      "act": 5,
+      "actName": "The Ossuary",
+      "isBossNight": false,
+      "bossId": null,
+      "difficultyIndex": 3095,
+      "relativeThreat": 281,
+      "waves": [
+        {
+          "index": 1,
+          "agentCount": 16,
+          "relativeThreat": 44,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 5,
+              "hpEach": 2935,
+              "atkEach": 230,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 4,
+              "hpEach": 13873,
+              "atkEach": 537,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 4802,
+              "atkEach": 422,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 6936,
+              "atkEach": 345,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 3735,
+              "atkEach": 383,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1875
+        },
+        {
+          "index": 2,
+          "agentCount": 18,
+          "relativeThreat": 51,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 5,
+              "hpEach": 2935,
+              "atkEach": 230,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 4,
+              "hpEach": 13873,
+              "atkEach": 537,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 4802,
+              "atkEach": 422,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 6936,
+              "atkEach": 345,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 3,
+              "hpEach": 3735,
+              "atkEach": 383,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1667
+        },
+        {
+          "index": 3,
+          "agentCount": 20,
+          "relativeThreat": 56,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 2935,
+              "atkEach": 230,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 5,
+              "hpEach": 13873,
+              "atkEach": 537,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 4802,
+              "atkEach": 422,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 6936,
+              "atkEach": 345,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 3,
+              "hpEach": 3735,
+              "atkEach": 383,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1500
+        },
+        {
+          "index": 4,
+          "agentCount": 22,
+          "relativeThreat": 61,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 7,
+              "hpEach": 2935,
+              "atkEach": 230,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 6,
+              "hpEach": 13873,
+              "atkEach": 537,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 4802,
+              "atkEach": 422,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 6936,
+              "atkEach": 345,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 3,
+              "hpEach": 3735,
+              "atkEach": 383,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1364
+        },
+        {
+          "index": 5,
+          "agentCount": 24,
+          "relativeThreat": 69,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 7,
+              "hpEach": 2935,
+              "atkEach": 230,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 6,
+              "hpEach": 13873,
+              "atkEach": 537,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 4,
+              "hpEach": 4802,
+              "atkEach": 422,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 4,
+              "hpEach": 6936,
+              "atkEach": 345,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 3,
+              "hpEach": 3735,
+              "atkEach": 383,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 2,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1250
+        }
+      ],
+      "bossHp": null,
+      "totalEnemyHp": 668037,
+      "peakWaveHp": 161940,
+      "requiredDps": 6748,
+      "docAnchorDps": null,
+      "provisional": true
+    },
+    {
+      "id": 22,
+      "act": 5,
+      "actName": "The Ossuary",
+      "isBossNight": false,
+      "bossId": null,
+      "difficultyIndex": 4085.4,
+      "relativeThreat": 281,
+      "waves": [
+        {
+          "index": 1,
+          "agentCount": 16,
+          "relativeThreat": 44,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 5,
+              "hpEach": 3580,
+              "atkEach": 276,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 4,
+              "hpEach": 16925,
+              "atkEach": 644,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 5859,
+              "atkEach": 506,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 8463,
+              "atkEach": 414,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 4557,
+              "atkEach": 460,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1875
+        },
+        {
+          "index": 2,
+          "agentCount": 18,
+          "relativeThreat": 51,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 5,
+              "hpEach": 3580,
+              "atkEach": 276,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 4,
+              "hpEach": 16925,
+              "atkEach": 644,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 5859,
+              "atkEach": 506,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 8463,
+              "atkEach": 414,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 3,
+              "hpEach": 4557,
+              "atkEach": 460,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1667
+        },
+        {
+          "index": 3,
+          "agentCount": 20,
+          "relativeThreat": 56,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 3580,
+              "atkEach": 276,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 5,
+              "hpEach": 16925,
+              "atkEach": 644,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 5859,
+              "atkEach": 506,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 8463,
+              "atkEach": 414,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 3,
+              "hpEach": 4557,
+              "atkEach": 460,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1500
+        },
+        {
+          "index": 4,
+          "agentCount": 22,
+          "relativeThreat": 61,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 7,
+              "hpEach": 3580,
+              "atkEach": 276,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 6,
+              "hpEach": 16925,
+              "atkEach": 644,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 5859,
+              "atkEach": 506,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 8463,
+              "atkEach": 414,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 3,
+              "hpEach": 4557,
+              "atkEach": 460,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1364
+        },
+        {
+          "index": 5,
+          "agentCount": 24,
+          "relativeThreat": 69,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 7,
+              "hpEach": 3580,
+              "atkEach": 276,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 6,
+              "hpEach": 16925,
+              "atkEach": 644,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 4,
+              "hpEach": 5859,
+              "atkEach": 506,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 4,
+              "hpEach": 8463,
+              "atkEach": 414,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 3,
+              "hpEach": 4557,
+              "atkEach": 460,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 2,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1250
+        }
+      ],
+      "bossHp": null,
+      "totalEnemyHp": 815012,
+      "peakWaveHp": 197569,
+      "requiredDps": 8232,
+      "docAnchorDps": null,
+      "provisional": true
+    },
+    {
+      "id": 23,
+      "act": 5,
+      "actName": "The Ossuary",
+      "isBossNight": false,
+      "bossId": null,
+      "difficultyIndex": 5392.7,
+      "relativeThreat": 296,
+      "waves": [
+        {
+          "index": 1,
+          "agentCount": 17,
+          "relativeThreat": 49,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 5,
+              "hpEach": 4368,
+              "atkEach": 331,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 4,
+              "hpEach": 20649,
+              "atkEach": 773,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 7148,
+              "atkEach": 607,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 10324,
+              "atkEach": 497,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 5559,
+              "atkEach": 552,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1765
+        },
+        {
+          "index": 2,
+          "agentCount": 19,
+          "relativeThreat": 55,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 5,
+              "hpEach": 4368,
+              "atkEach": 331,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 5,
+              "hpEach": 20649,
+              "atkEach": 773,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 7148,
+              "atkEach": 607,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 10324,
+              "atkEach": 497,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 3,
+              "hpEach": 5559,
+              "atkEach": 552,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1579
+        },
+        {
+          "index": 3,
+          "agentCount": 21,
+          "relativeThreat": 57,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 7,
+              "hpEach": 4368,
+              "atkEach": 331,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 5,
+              "hpEach": 20649,
+              "atkEach": 773,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 7148,
+              "atkEach": 607,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 10324,
+              "atkEach": 497,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 3,
+              "hpEach": 5559,
+              "atkEach": 552,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1429
+        },
+        {
+          "index": 4,
+          "agentCount": 23,
+          "relativeThreat": 64,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 7,
+              "hpEach": 4368,
+              "atkEach": 331,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 6,
+              "hpEach": 20649,
+              "atkEach": 773,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 4,
+              "hpEach": 7148,
+              "atkEach": 607,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 10324,
+              "atkEach": 497,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 3,
+              "hpEach": 5559,
+              "atkEach": 552,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1304
+        },
+        {
+          "index": 5,
+          "agentCount": 25,
+          "relativeThreat": 71,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 7,
+              "hpEach": 4368,
+              "atkEach": 331,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 6,
+              "hpEach": 20649,
+              "atkEach": 773,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 4,
+              "hpEach": 7148,
+              "atkEach": 607,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 4,
+              "hpEach": 10324,
+              "atkEach": 497,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 4,
+              "hpEach": 5559,
+              "atkEach": 552,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 2,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1200
+        }
+      ],
+      "bossHp": null,
+      "totalEnemyHp": 1042367,
+      "peakWaveHp": 246594,
+      "requiredDps": 10275,
+      "docAnchorDps": null,
+      "provisional": true
+    },
+    {
+      "id": 24,
+      "act": 5,
+      "actName": "The Ossuary",
+      "isBossNight": false,
+      "bossId": null,
+      "difficultyIndex": 7118.4,
+      "relativeThreat": 296,
+      "waves": [
+        {
+          "index": 1,
+          "agentCount": 17,
+          "relativeThreat": 49,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 5,
+              "hpEach": 5329,
+              "atkEach": 397,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 4,
+              "hpEach": 25191,
+              "atkEach": 927,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 8720,
+              "atkEach": 729,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 12596,
+              "atkEach": 596,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 6782,
+              "atkEach": 662,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1765
+        },
+        {
+          "index": 2,
+          "agentCount": 19,
+          "relativeThreat": 55,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 5,
+              "hpEach": 5329,
+              "atkEach": 397,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 5,
+              "hpEach": 25191,
+              "atkEach": 927,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 8720,
+              "atkEach": 729,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 12596,
+              "atkEach": 596,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 3,
+              "hpEach": 6782,
+              "atkEach": 662,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1579
+        },
+        {
+          "index": 3,
+          "agentCount": 21,
+          "relativeThreat": 57,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 7,
+              "hpEach": 5329,
+              "atkEach": 397,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 5,
+              "hpEach": 25191,
+              "atkEach": 927,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 8720,
+              "atkEach": 729,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 12596,
+              "atkEach": 596,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 3,
+              "hpEach": 6782,
+              "atkEach": 662,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1429
+        },
+        {
+          "index": 4,
+          "agentCount": 23,
+          "relativeThreat": 64,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 7,
+              "hpEach": 5329,
+              "atkEach": 397,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 6,
+              "hpEach": 25191,
+              "atkEach": 927,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 4,
+              "hpEach": 8720,
+              "atkEach": 729,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 12596,
+              "atkEach": 596,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 3,
+              "hpEach": 6782,
+              "atkEach": 662,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1304
+        },
+        {
+          "index": 5,
+          "agentCount": 25,
+          "relativeThreat": 71,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 7,
+              "hpEach": 5329,
+              "atkEach": 397,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 6,
+              "hpEach": 25191,
+              "atkEach": 927,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 4,
+              "hpEach": 8720,
+              "atkEach": 729,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 4,
+              "hpEach": 12596,
+              "atkEach": 596,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 4,
+              "hpEach": 6782,
+              "atkEach": 662,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 2,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1200
+        }
+      ],
+      "bossHp": null,
+      "totalEnemyHp": 1271671,
+      "peakWaveHp": 300841,
+      "requiredDps": 12535,
+      "docAnchorDps": null,
+      "provisional": true
+    },
+    {
+      "id": 25,
+      "act": 5,
+      "actName": "The Ossuary",
+      "isBossNight": true,
+      "bossId": "choir",
+      "difficultyIndex": 9396.3,
+      "relativeThreat": 265,
+      "waves": [
+        {
+          "index": 1,
+          "agentCount": 18,
+          "relativeThreat": 51,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 5,
+              "hpEach": 6501,
+              "atkEach": 477,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 4,
+              "hpEach": 30733,
+              "atkEach": 1113,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 10638,
+              "atkEach": 874,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 15367,
+              "atkEach": 715,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 3,
+              "hpEach": 8274,
+              "atkEach": 795,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1667
+        },
+        {
+          "index": 2,
+          "agentCount": 20,
+          "relativeThreat": 56,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 6501,
+              "atkEach": 477,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 5,
+              "hpEach": 30733,
+              "atkEach": 1113,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 10638,
+              "atkEach": 874,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 15367,
+              "atkEach": 715,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 3,
+              "hpEach": 8274,
+              "atkEach": 795,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1500
+        },
+        {
+          "index": 3,
+          "agentCount": 22,
+          "relativeThreat": 61,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 7,
+              "hpEach": 6501,
+              "atkEach": 477,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 6,
+              "hpEach": 30733,
+              "atkEach": 1113,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 10638,
+              "atkEach": 874,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 15367,
+              "atkEach": 715,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 3,
+              "hpEach": 8274,
+              "atkEach": 795,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1364
+        },
+        {
+          "index": 4,
+          "agentCount": 24,
+          "relativeThreat": 69,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 7,
+              "hpEach": 6501,
+              "atkEach": 477,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 6,
+              "hpEach": 30733,
+              "atkEach": 1113,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 4,
+              "hpEach": 10638,
+              "atkEach": 874,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 4,
+              "hpEach": 15367,
+              "atkEach": 715,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 3,
+              "hpEach": 8274,
+              "atkEach": 795,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1250
+        },
+        {
+          "index": 5,
+          "agentCount": 11,
+          "relativeThreat": 28,
+          "units": [
+            {
+              "enemyId": "choir",
+              "count": 1,
+              "hpEach": 420567,
+              "atkEach": 3577,
+              "weightEach": 0,
+              "isBoss": true
+            },
+            {
+              "enemyId": "rat",
+              "count": 3,
+              "hpEach": 6501,
+              "atkEach": 477,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 3,
+              "hpEach": 30733,
+              "atkEach": 1113,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "spitter",
+              "count": 2,
+              "hpEach": 10638,
+              "atkEach": 874,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 1,
+              "hpEach": 15367,
+              "atkEach": 715,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 1,
+              "hpEach": 8274,
+              "atkEach": 795,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        }
+      ],
+      "bossHp": 420567,
+      "totalEnemyHp": 1822457,
+      "peakWaveHp": 420567,
+      "requiredDps": 17524,
+      "docAnchorDps": 21000,
+      "provisional": true
+    },
+    {
+      "id": 26,
+      "act": 6,
+      "actName": "The Last Night",
+      "isBossNight": false,
+      "bossId": null,
+      "difficultyIndex": 12403.1,
+      "relativeThreat": 289,
+      "waves": [
+        {
+          "index": 1,
+          "agentCount": 18,
+          "relativeThreat": 47.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 4,
+              "hpEach": 7932,
+              "atkEach": 572,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 4,
+              "hpEach": 37495,
+              "atkEach": 1336,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 5480,
+              "atkEach": 763,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 12979,
+              "atkEach": 1049,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 18747,
+              "atkEach": 859,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 10095,
+              "atkEach": 954,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1667
+        },
+        {
+          "index": 2,
+          "agentCount": 20,
+          "relativeThreat": 52.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 5,
+              "hpEach": 7932,
+              "atkEach": 572,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 5,
+              "hpEach": 37495,
+              "atkEach": 1336,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 5480,
+              "atkEach": 763,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 12979,
+              "atkEach": 1049,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 18747,
+              "atkEach": 859,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 10095,
+              "atkEach": 954,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1500
+        },
+        {
+          "index": 3,
+          "agentCount": 22,
+          "relativeThreat": 57.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 7932,
+              "atkEach": 572,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 6,
+              "hpEach": 37495,
+              "atkEach": 1336,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 5480,
+              "atkEach": 763,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 12979,
+              "atkEach": 1049,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 18747,
+              "atkEach": 859,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 10095,
+              "atkEach": 954,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1364
+        },
+        {
+          "index": 4,
+          "agentCount": 24,
+          "relativeThreat": 62,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 7932,
+              "atkEach": 572,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 6,
+              "hpEach": 37495,
+              "atkEach": 1336,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "runner",
+              "count": 4,
+              "hpEach": 5480,
+              "atkEach": 763,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 4,
+              "hpEach": 12979,
+              "atkEach": 1049,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 18747,
+              "atkEach": 859,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 10095,
+              "atkEach": 954,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1250
+        },
+        {
+          "index": 5,
+          "agentCount": 26,
+          "relativeThreat": 69,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 7932,
+              "atkEach": 572,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 6,
+              "hpEach": 37495,
+              "atkEach": 1336,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "runner",
+              "count": 4,
+              "hpEach": 5480,
+              "atkEach": 763,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 4,
+              "hpEach": 12979,
+              "atkEach": 1049,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 18747,
+              "atkEach": 859,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 3,
+              "hpEach": 10095,
+              "atkEach": 954,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 2,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1154
+        }
+      ],
+      "bossHp": null,
+      "totalEnemyHp": 1857594,
+      "peakWaveHp": 432924,
+      "requiredDps": 18039,
+      "docAnchorDps": null,
+      "provisional": true
+    },
+    {
+      "id": 27,
+      "act": 6,
+      "actName": "The Last Night",
+      "isBossNight": false,
+      "bossId": null,
+      "difficultyIndex": 16372.1,
+      "relativeThreat": 300,
+      "waves": [
+        {
+          "index": 1,
+          "agentCount": 19,
+          "relativeThreat": 48.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 5,
+              "hpEach": 9676,
+              "atkEach": 687,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 4,
+              "hpEach": 45743,
+              "atkEach": 1603,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 6686,
+              "atkEach": 916,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 15834,
+              "atkEach": 1259,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 22872,
+              "atkEach": 1030,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 12316,
+              "atkEach": 1145,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1579
+        },
+        {
+          "index": 2,
+          "agentCount": 21,
+          "relativeThreat": 53.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 9676,
+              "atkEach": 687,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 5,
+              "hpEach": 45743,
+              "atkEach": 1603,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 6686,
+              "atkEach": 916,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 15834,
+              "atkEach": 1259,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 22872,
+              "atkEach": 1030,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 12316,
+              "atkEach": 1145,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1429
+        },
+        {
+          "index": 3,
+          "agentCount": 23,
+          "relativeThreat": 59,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 9676,
+              "atkEach": 687,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 6,
+              "hpEach": 45743,
+              "atkEach": 1603,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "runner",
+              "count": 4,
+              "hpEach": 6686,
+              "atkEach": 916,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 15834,
+              "atkEach": 1259,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 22872,
+              "atkEach": 1030,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 12316,
+              "atkEach": 1145,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1304
+        },
+        {
+          "index": 4,
+          "agentCount": 25,
+          "relativeThreat": 67,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 9676,
+              "atkEach": 687,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 6,
+              "hpEach": 45743,
+              "atkEach": 1603,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "runner",
+              "count": 4,
+              "hpEach": 6686,
+              "atkEach": 916,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 4,
+              "hpEach": 15834,
+              "atkEach": 1259,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 22872,
+              "atkEach": 1030,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 12316,
+              "atkEach": 1145,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1200
+        },
+        {
+          "index": 5,
+          "agentCount": 27,
+          "relativeThreat": 72,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 7,
+              "hpEach": 9676,
+              "atkEach": 687,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 7,
+              "hpEach": 45743,
+              "atkEach": 1603,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "runner",
+              "count": 4,
+              "hpEach": 6686,
+              "atkEach": 916,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 4,
+              "hpEach": 15834,
+              "atkEach": 1259,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 22872,
+              "atkEach": 1030,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 12316,
+              "atkEach": 1145,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 2,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1111
+        }
+      ],
+      "bossHp": null,
+      "totalEnemyHp": 2358234,
+      "peakWaveHp": 571261,
+      "requiredDps": 23803,
+      "docAnchorDps": null,
+      "provisional": true
+    },
+    {
+      "id": 28,
+      "act": 6,
+      "actName": "The Last Night",
+      "isBossNight": false,
+      "bossId": null,
+      "difficultyIndex": 21611.1,
+      "relativeThreat": 300,
+      "waves": [
+        {
+          "index": 1,
+          "agentCount": 19,
+          "relativeThreat": 48.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 5,
+              "hpEach": 11805,
+              "atkEach": 824,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 4,
+              "hpEach": 55807,
+              "atkEach": 1923,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 8156,
+              "atkEach": 1099,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 19318,
+              "atkEach": 1511,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 27904,
+              "atkEach": 1236,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 15025,
+              "atkEach": 1374,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1579
+        },
+        {
+          "index": 2,
+          "agentCount": 21,
+          "relativeThreat": 53.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 11805,
+              "atkEach": 824,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 5,
+              "hpEach": 55807,
+              "atkEach": 1923,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 8156,
+              "atkEach": 1099,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 19318,
+              "atkEach": 1511,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 27904,
+              "atkEach": 1236,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 15025,
+              "atkEach": 1374,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1429
+        },
+        {
+          "index": 3,
+          "agentCount": 23,
+          "relativeThreat": 59,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 11805,
+              "atkEach": 824,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 6,
+              "hpEach": 55807,
+              "atkEach": 1923,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "runner",
+              "count": 4,
+              "hpEach": 8156,
+              "atkEach": 1099,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 19318,
+              "atkEach": 1511,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 27904,
+              "atkEach": 1236,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 15025,
+              "atkEach": 1374,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1304
+        },
+        {
+          "index": 4,
+          "agentCount": 25,
+          "relativeThreat": 67,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 11805,
+              "atkEach": 824,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 6,
+              "hpEach": 55807,
+              "atkEach": 1923,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "runner",
+              "count": 4,
+              "hpEach": 8156,
+              "atkEach": 1099,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 4,
+              "hpEach": 19318,
+              "atkEach": 1511,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 27904,
+              "atkEach": 1236,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 15025,
+              "atkEach": 1374,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1200
+        },
+        {
+          "index": 5,
+          "agentCount": 27,
+          "relativeThreat": 72,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 7,
+              "hpEach": 11805,
+              "atkEach": 824,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 7,
+              "hpEach": 55807,
+              "atkEach": 1923,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "runner",
+              "count": 4,
+              "hpEach": 8156,
+              "atkEach": 1099,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 4,
+              "hpEach": 19318,
+              "atkEach": 1511,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 27904,
+              "atkEach": 1236,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 15025,
+              "atkEach": 1374,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 2,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1111
+        }
+      ],
+      "bossHp": null,
+      "totalEnemyHp": 2877058,
+      "peakWaveHp": 696942,
+      "requiredDps": 29039,
+      "docAnchorDps": null,
+      "provisional": true
+    },
+    {
+      "id": 29,
+      "act": 6,
+      "actName": "The Last Night",
+      "isBossNight": false,
+      "bossId": null,
+      "difficultyIndex": 28526.7,
+      "relativeThreat": 315,
+      "waves": [
+        {
+          "index": 1,
+          "agentCount": 20,
+          "relativeThreat": 52.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 5,
+              "hpEach": 14403,
+              "atkEach": 989,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 5,
+              "hpEach": 68085,
+              "atkEach": 2308,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 9951,
+              "atkEach": 1319,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 23568,
+              "atkEach": 1813,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 34042,
+              "atkEach": 1484,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 18330,
+              "atkEach": 1648,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1500
+        },
+        {
+          "index": 2,
+          "agentCount": 22,
+          "relativeThreat": 57.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 14403,
+              "atkEach": 989,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 6,
+              "hpEach": 68085,
+              "atkEach": 2308,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 9951,
+              "atkEach": 1319,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 23568,
+              "atkEach": 1813,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 34042,
+              "atkEach": 1484,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 18330,
+              "atkEach": 1648,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1364
+        },
+        {
+          "index": 3,
+          "agentCount": 24,
+          "relativeThreat": 62,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 14403,
+              "atkEach": 989,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 6,
+              "hpEach": 68085,
+              "atkEach": 2308,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "runner",
+              "count": 4,
+              "hpEach": 9951,
+              "atkEach": 1319,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 4,
+              "hpEach": 23568,
+              "atkEach": 1813,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 34042,
+              "atkEach": 1484,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 18330,
+              "atkEach": 1648,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1250
+        },
+        {
+          "index": 4,
+          "agentCount": 26,
+          "relativeThreat": 69,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 14403,
+              "atkEach": 989,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 6,
+              "hpEach": 68085,
+              "atkEach": 2308,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "runner",
+              "count": 4,
+              "hpEach": 9951,
+              "atkEach": 1319,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 4,
+              "hpEach": 23568,
+              "atkEach": 1813,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 34042,
+              "atkEach": 1484,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 3,
+              "hpEach": 18330,
+              "atkEach": 1648,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1154
+        },
+        {
+          "index": 5,
+          "agentCount": 28,
+          "relativeThreat": 74,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 7,
+              "hpEach": 14403,
+              "atkEach": 989,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 7,
+              "hpEach": 68085,
+              "atkEach": 2308,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "runner",
+              "count": 4,
+              "hpEach": 9951,
+              "atkEach": 1319,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 4,
+              "hpEach": 23568,
+              "atkEach": 1813,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 34042,
+              "atkEach": 1484,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 3,
+              "hpEach": 18330,
+              "atkEach": 1648,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 2,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1071
+        }
+      ],
+      "bossHp": null,
+      "totalEnemyHp": 3706446,
+      "peakWaveHp": 868608,
+      "requiredDps": 36192,
+      "docAnchorDps": null,
+      "provisional": true
+    },
+    {
+      "id": 30,
+      "act": 6,
+      "actName": "The Last Night",
+      "isBossNight": true,
+      "bossId": "shadow",
+      "difficultyIndex": 37655.2,
+      "relativeThreat": 280,
+      "waves": [
+        {
+          "index": 1,
+          "agentCount": 21,
+          "relativeThreat": 53.5,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 17571,
+              "atkEach": 1187,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 5,
+              "hpEach": 83063,
+              "atkEach": 2769,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "hpEach": 12140,
+              "atkEach": 1583,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 28753,
+              "atkEach": 2176,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 41532,
+              "atkEach": 1780,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 22363,
+              "atkEach": 1978,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1429
+        },
+        {
+          "index": 2,
+          "agentCount": 23,
+          "relativeThreat": 59,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 17571,
+              "atkEach": 1187,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 6,
+              "hpEach": 83063,
+              "atkEach": 2769,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "runner",
+              "count": 4,
+              "hpEach": 12140,
+              "atkEach": 1583,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 3,
+              "hpEach": 28753,
+              "atkEach": 2176,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 2,
+              "hpEach": 41532,
+              "atkEach": 1780,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 22363,
+              "atkEach": 1978,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1304
+        },
+        {
+          "index": 3,
+          "agentCount": 25,
+          "relativeThreat": 67,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 6,
+              "hpEach": 17571,
+              "atkEach": 1187,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 6,
+              "hpEach": 83063,
+              "atkEach": 2769,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "runner",
+              "count": 4,
+              "hpEach": 12140,
+              "atkEach": 1583,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 4,
+              "hpEach": 28753,
+              "atkEach": 2176,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 41532,
+              "atkEach": 1780,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 22363,
+              "atkEach": 1978,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1200
+        },
+        {
+          "index": 4,
+          "agentCount": 27,
+          "relativeThreat": 72,
+          "units": [
+            {
+              "enemyId": "rat",
+              "count": 7,
+              "hpEach": 17571,
+              "atkEach": 1187,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 7,
+              "hpEach": 83063,
+              "atkEach": 2769,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "runner",
+              "count": 4,
+              "hpEach": 12140,
+              "atkEach": 1583,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 4,
+              "hpEach": 28753,
+              "atkEach": 2176,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 3,
+              "hpEach": 41532,
+              "atkEach": 1780,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 2,
+              "hpEach": 22363,
+              "atkEach": 1978,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 1111
+        },
+        {
+          "index": 5,
+          "agentCount": 12,
+          "relativeThreat": 28,
+          "units": [
+            {
+              "enemyId": "shadow",
+              "count": 1,
+              "hpEach": 1209145,
+              "atkEach": 8902,
+              "weightEach": 0,
+              "isBoss": true
+            },
+            {
+              "enemyId": "rat",
+              "count": 3,
+              "hpEach": 17571,
+              "atkEach": 1187,
+              "weightEach": 1
+            },
+            {
+              "enemyId": "brute",
+              "count": 3,
+              "hpEach": 83063,
+              "atkEach": 2769,
+              "weightEach": 4
+            },
+            {
+              "enemyId": "runner",
+              "count": 2,
+              "hpEach": 12140,
+              "atkEach": 1583,
+              "weightEach": 1.5
+            },
+            {
+              "enemyId": "spitter",
+              "count": 1,
+              "hpEach": 28753,
+              "atkEach": 2176,
+              "weightEach": 3
+            },
+            {
+              "enemyId": "cultist",
+              "count": 1,
+              "hpEach": 41532,
+              "atkEach": 1780,
+              "weightEach": 5
+            },
+            {
+              "enemyId": "wretch",
+              "count": 1,
+              "hpEach": 22363,
+              "atkEach": 1978,
+              "weightEach": 2
+            }
+          ],
+          "subWaves": 1,
+          "waveDurationMs": 30000,
+          "spawnIntervalMs": 2500
+        }
+      ],
+      "bossHp": 1209145,
+      "totalEnemyHp": 5239628,
+      "peakWaveHp": 1209145,
+      "requiredDps": 50381,
+      "docAnchorDps": 75000,
+      "provisional": true
+    }
+  ]
+}
