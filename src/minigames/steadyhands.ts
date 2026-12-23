@@ -62,7 +62,7 @@ export function woundPath(rng: () => number, samples = AUTHORED.pathSamples): Pa
   const points: PathPoint[] = [];
   for (let i = 0; i < samples; i++) {
     const t = i / (samples - 1);
-    const x = 0.5 + Math.sin(t * Math.PI * 3.2 + phase) * 0.26 + Math.sin(t * Math.PI * 7.9 + phase2) * 0.06;
+    const x = 0.5 + Math.sin(t * Math.PI * 4.6 + phase) * 0.3 + Math.sin(t * Math.PI * 9.7 + phase2) * 0.05;
     points.push({ x, y: 0.94 - t * 0.88 });
   }
   return points;
