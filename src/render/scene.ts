@@ -1576,6 +1576,9 @@ function drawFloats(ctx: CanvasRenderingContext2D, v: View, sim: NightSim, width
 
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
+  // labels are placed, not just sprayed: a number that would land on top of a
+  // number already drawn steps up until it has a clear box of its own
+  const boxes: { x0: number; y0: number; x1: number; y1: number }[] = [];
   for (const f of list) {
     const life = 1.1;
     const k = Math.min(1, f.t / life);
@@ -1586,12 +1589,22 @@ function drawFloats(ctx: CanvasRenderingContext2D, v: View, sim: NightSim, width
     const side = f.kind === "heal" ? -1 : 1;
     const slot = f.id % 3;
     const px = v.toX(f.x) + side * (11 + slot * 6);
-    const py = v.toY(f.y) - 6 - slot * 5 - rise;
+    let py = v.toY(f.y) - 6 - slot * 5 - rise;
 
     const base = Math.max(13, Math.min(18, width * 0.038));
     const size = f.kind === "crit" ? Math.min(22, base + 4) : f.value >= 60 ? Math.min(20, base + 2) : base;
     const colour = f.kind === "heal" ? "#b7cc97" : BONE;
     const label = f.count > 1 ? `${Math.round(f.value)}×${f.count}` : String(Math.round(f.value));
+    const halfW = (label.length * size * 0.56) / 2 + 2;
+    const halfH = size * 0.62 + 2;
+    for (let tries = 0; tries < 5; tries++) {
+      const clash = boxes.some(
+        (b) => px + halfW > b.x0 && px - halfW < b.x1 && py + halfH > b.y0 && py - halfH < b.y1,
+      );
+      if (!clash) break;
+      py -= halfH * 1.9;
+    }
+    boxes.push({ x0: px - halfW, y0: py - halfH, x1: px + halfW, y1: py + halfH });
 
     if (f.kind !== "heal" && f.t < 0.14) {
       // impact ticks, sized to the hit, so a big number announces itself

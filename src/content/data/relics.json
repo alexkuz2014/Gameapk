@@ -1,0 +1,386 @@
+{
+  "meta": {
+    "version": 1,
+    "source": "game-design.md §6.5 (40 relics, 6 sets, 3-set and 6-set bonuses, duplicates upgrade)",
+    "note": "Authored by the progression seam; data/README.md §6 lists relic definitions as deliberately absent. Every relic stat resolves through an engine channel the meta layer already writes: squad stats, tower damage, altar HP, starting lanterns, production, loot, Study or crew.",
+    "maxLevel": 3,
+    "levelStep": 0.5,
+    "drops": {
+      "relicChance": 0.08,
+      "pityNights": 10,
+      "upgradeSilver": 120
+    },
+    "rarities": [
+      { "id": "common", "name": "Common", "weight": 45, "fromAct": 1 },
+      { "id": "uncommon", "name": "Uncommon", "weight": 28, "fromAct": 3 },
+      { "id": "rare", "name": "Rare", "weight": 18, "fromAct": 5 },
+      { "id": "legendary", "name": "Legendary", "weight": 9, "fromAct": 6 }
+    ]
+  },
+  "sets": [
+    {
+      "id": "surgeon",
+      "name": "The Surgeon's Kit",
+      "blurb": "The tools that keep a body standing one more night.",
+      "bonus3": { "hpPct": 0.06 },
+      "bonus6": { "atkPct": 0.1 }
+    },
+    {
+      "id": "sexton",
+      "name": "The Sexton's Round",
+      "blurb": "Bells, candles and the long walk between them.",
+      "bonus3": { "towerDmgPct": 0.08 },
+      "bonus6": { "altarHpPct": 0.15 }
+    },
+    {
+      "id": "warden",
+      "name": "The Warden's Ring",
+      "blurb": "Whoever holds the keys decides what is spent.",
+      "bonus3": { "lootPct": 0.06 },
+      "bonus6": { "crewFlat": 1 }
+    },
+    {
+      "id": "ember",
+      "name": "The Ember Set",
+      "blurb": "Everything here has been in a fire and kept its shape.",
+      "bonus3": { "towerDmgPct": 0.1 },
+      "bonus6": { "atkPct": 0.12 }
+    },
+    {
+      "id": "plague",
+      "name": "The Plague Doctor",
+      "blurb": "The costume that outlived its owner.",
+      "bonus3": { "hpPct": 0.05 },
+      "bonus6": { "infectionGainPct": -0.25 }
+    },
+    {
+      "id": "ossuary",
+      "name": "The Ossuary Set",
+      "blurb": "What the ward keeps of everyone who did not hold.",
+      "bonus3": { "lanternFlat": 20 },
+      "bonus6": { "altarHpPct": 0.2 }
+    }
+  ],
+  "relics": [
+    {
+      "id": "tarnished_scalpel",
+      "name": "Tarnished Scalpel",
+      "set": "surgeon",
+      "rarity": "common",
+      "stats": { "critPct": 0.06 },
+      "blurb": "+6% crit. It has cut a thousand fevered throats and never once been cleaned."
+    },
+    {
+      "id": "mothers_thimble",
+      "name": "Mother's Thimble",
+      "set": "surgeon",
+      "rarity": "common",
+      "stats": { "hpPct": 0.08 },
+      "blurb": "The squad holds together a little longer. Someone is still mending them."
+    },
+    {
+      "id": "gut_suture",
+      "name": "Gut Suture",
+      "set": "surgeon",
+      "rarity": "uncommon",
+      "stats": { "hpPct": 0.1, "defPct": 0.04 },
+      "blurb": "Catgut and a steady hand. Every wound is a decision to keep the patient."
+    },
+    {
+      "id": "bone_saw",
+      "name": "Bone Saw",
+      "set": "surgeon",
+      "rarity": "uncommon",
+      "stats": { "atkPct": 0.1 },
+      "blurb": "The amputation is the cure. The cure is the amputation."
+    },
+    {
+      "id": "chloroform_jar",
+      "name": "Chloroform Jar",
+      "set": "surgeon",
+      "rarity": "rare",
+      "stats": { "speedPct": 0.12 },
+      "blurb": "The squad stops feeling the fight and simply works."
+    },
+    {
+      "id": "surgeons_lamp",
+      "name": "Surgeon's Lamp",
+      "set": "surgeon",
+      "rarity": "rare",
+      "stats": { "critPct": 0.12, "atkPct": 0.05 },
+      "blurb": "Light where the work is. Every stroke lands where it must."
+    },
+    {
+      "id": "bell_clapper",
+      "name": "Bell Clapper",
+      "set": "sexton",
+      "rarity": "common",
+      "stats": { "towerDmgPct": 0.08 },
+      "blurb": "The bells ring twice as hard. The rats slow to listen."
+    },
+    {
+      "id": "tallow_candle",
+      "name": "Tallow Candle",
+      "set": "sexton",
+      "rarity": "common",
+      "stats": { "harvestPct": 0.08 },
+      "blurb": "Someone works the extra shift while the wax lasts."
+    },
+    {
+      "id": "choir_hymnal",
+      "name": "Choir Hymnal",
+      "set": "sexton",
+      "rarity": "uncommon",
+      "stats": { "atkPct": 0.08, "hpPct": 0.04 },
+      "blurb": "Six voices in the ward at the ninth hour. Nothing arrives unnoticed."
+    },
+    {
+      "id": "cracked_bell",
+      "name": "Cracked Bell",
+      "set": "sexton",
+      "rarity": "uncommon",
+      "stats": { "towerDmgPct": 0.12 },
+      "blurb": "It has not rung clean in forty years. It has never stopped ringing."
+    },
+    {
+      "id": "sextons_rope",
+      "name": "Sexton's Rope",
+      "set": "sexton",
+      "rarity": "rare",
+      "stats": { "altarHpPct": 0.12 },
+      "blurb": "Rope from the bell tower, lashed across the altar door."
+    },
+    {
+      "id": "lead_vestment",
+      "name": "Lead Vestment",
+      "set": "sexton",
+      "rarity": "rare",
+      "stats": { "defPct": 0.12, "hpPct": 0.05 },
+      "blurb": "Too heavy to run in. Nothing gets through it either."
+    },
+    {
+      "id": "wardens_key",
+      "name": "Warden's Key",
+      "set": "warden",
+      "rarity": "rare",
+      "stats": { "crewFlat": 1 },
+      "blurb": "+1 crew. One more pair of hands at every dawn."
+    },
+    {
+      "id": "iron_manacle",
+      "name": "Iron Manacle",
+      "set": "warden",
+      "rarity": "common",
+      "stats": { "defPct": 0.08 },
+      "blurb": "Somebody's sentence, repurposed as armour."
+    },
+    {
+      "id": "tally_stick",
+      "name": "Tally Stick",
+      "set": "warden",
+      "rarity": "common",
+      "stats": { "studyFlat": 1 },
+      "blurb": "+1 Study a night. Somebody is counting what the ward learns."
+    },
+    {
+      "id": "ledger_page",
+      "name": "Ledger Page",
+      "set": "warden",
+      "rarity": "uncommon",
+      "stats": { "lootPct": 0.08 },
+      "blurb": "Every crate is ticked twice. Nothing leaves the yard unrecorded."
+    },
+    {
+      "id": "key_ring",
+      "name": "Key Ring",
+      "set": "warden",
+      "rarity": "uncommon",
+      "stats": { "lanternFlat": 15 },
+      "blurb": "More lanterns lit before the first wave. Someone opened the store."
+    },
+    {
+      "id": "wardens_seal",
+      "name": "Warden's Seal",
+      "set": "warden",
+      "rarity": "rare",
+      "stats": { "lootPct": 0.14, "studyFlat": 1 },
+      "blurb": "What the seal is pressed to gets requisitioned, and the ward gets it."
+    },
+    {
+      "id": "ember_lantern",
+      "name": "Ember Lantern",
+      "set": "ember",
+      "rarity": "common",
+      "stats": { "towerDmgPct": 0.07 },
+      "blurb": "The wick will not go out. The towers burn hotter for it."
+    },
+    {
+      "id": "soot_gloves",
+      "name": "Soot Gloves",
+      "set": "ember",
+      "rarity": "common",
+      "stats": { "atkPct": 0.08 },
+      "blurb": "Gloves that have handled nothing but coals and blades."
+    },
+    {
+      "id": "kindling_bundle",
+      "name": "Kindling Bundle",
+      "set": "ember",
+      "rarity": "uncommon",
+      "stats": { "speedPct": 0.08, "towerDmgPct": 0.04 },
+      "blurb": "Dry wood, stacked by every slot. Fire arrives sooner."
+    },
+    {
+      "id": "fire_hook",
+      "name": "Fire Hook",
+      "set": "ember",
+      "rarity": "uncommon",
+      "stats": { "towerDmgPct": 0.15 },
+      "blurb": "Pulls the burning roof down onto whatever is beneath it."
+    },
+    {
+      "id": "cinder_crown",
+      "name": "Cinder Crown",
+      "set": "ember",
+      "rarity": "rare",
+      "stats": { "critPct": 0.1, "atkPct": 0.06 },
+      "blurb": "Worn by whoever walked out of the chapel fire."
+    },
+    {
+      "id": "burnt_psalter",
+      "name": "Burnt Psalter",
+      "set": "ember",
+      "rarity": "rare",
+      "stats": { "hpPct": 0.1, "defPct": 0.05 },
+      "blurb": "Half the pages are ash. The surviving half is read aloud at dawn."
+    },
+    {
+      "id": "beaked_mask_relic",
+      "name": "Doctor's Beak",
+      "set": "plague",
+      "rarity": "common",
+      "stats": { "hpPct": 0.08 },
+      "blurb": "Herbs in the beak, and a longer breath for everyone behind it."
+    },
+    {
+      "id": "dried_herbs",
+      "name": "Dried Herbs",
+      "set": "plague",
+      "rarity": "common",
+      "stats": { "infectionGainPct": -0.12 },
+      "blurb": "Bundles hung in every doorway. The plague slows by a twelfth."
+    },
+    {
+      "id": "gutter_censer",
+      "name": "Gutter Censer",
+      "set": "plague",
+      "rarity": "uncommon",
+      "stats": { "hpPct": 0.09, "infectionGainPct": -0.1 },
+      "blurb": "Swing it through the ward and the coughs quiet, for a while."
+    },
+    {
+      "id": "brimstone_pouch",
+      "name": "Brimstone Pouch",
+      "set": "plague",
+      "rarity": "uncommon",
+      "stats": { "atkPct": 0.09, "critPct": 0.03 },
+      "blurb": "Sulphur burns the lung as readily as the rat."
+    },
+    {
+      "id": "rat_bone_charm",
+      "name": "Rat Bone Charm",
+      "set": "plague",
+      "rarity": "rare",
+      "stats": { "critPct": 0.1, "speedPct": 0.06 },
+      "blurb": "Wear the enemy's bone. Strike first, strike twice."
+    },
+    {
+      "id": "plague_seal",
+      "name": "Plague Seal",
+      "set": "plague",
+      "rarity": "rare",
+      "stats": { "infectionGainPct": -0.22, "hpPct": 0.06 },
+      "blurb": "Pressed into the ward gate in wax and rot. The plague reads it and turns away."
+    },
+    {
+      "id": "femur_torch",
+      "name": "Femur Torch",
+      "set": "ossuary",
+      "rarity": "common",
+      "stats": { "lanternFlat": 12 },
+      "blurb": "It burns far too well for bone."
+    },
+    {
+      "id": "grave_dirt",
+      "name": "Grave Dirt",
+      "set": "ossuary",
+      "rarity": "common",
+      "stats": { "harvestPct": 0.1 },
+      "blurb": "Spread on the beds, the herbs come up thick and wrong."
+    },
+    {
+      "id": "bone_dice",
+      "name": "Bone Dice",
+      "set": "ossuary",
+      "rarity": "uncommon",
+      "stats": { "lootPct": 0.1 },
+      "blurb": "The rats' own knuckles, thrown for the ward's share."
+    },
+    {
+      "id": "skull_cup",
+      "name": "Skull Cup",
+      "set": "ossuary",
+      "rarity": "uncommon",
+      "stats": { "altarHpPct": 0.14 },
+      "blurb": "The altar keeps what it is given. This is what was given."
+    },
+    {
+      "id": "ossuary_lamp",
+      "name": "Ossuary Lamp",
+      "set": "ossuary",
+      "rarity": "rare",
+      "stats": { "studyFlat": 2 },
+      "blurb": "+2 Study a night. The dead have a great deal to teach."
+    },
+    {
+      "id": "nameless_coin",
+      "name": "Nameless Coin",
+      "set": "ossuary",
+      "rarity": "rare",
+      "stats": { "lootPct": 0.16 },
+      "blurb": "Struck for a warden whose name was struck from the roll."
+    },
+    {
+      "id": "rat_kings_crown",
+      "name": "Rat King's Crown",
+      "set": null,
+      "rarity": "legendary",
+      "stats": { "atkPct": 0.18, "hpPct": 0.12 },
+      "blurb": "The knot of tails that wore a crown. The squad fights like it earned one."
+    },
+    {
+      "id": "wardens_greatkey",
+      "name": "Warden's Greatkey",
+      "set": null,
+      "rarity": "legendary",
+      "stats": { "crewFlat": 1, "buildCostPct": -0.1 },
+      "blurb": "Every door in the ward, and ten percent off everything behind them."
+    },
+    {
+      "id": "the_last_lamp",
+      "name": "The Last Lamp",
+      "set": null,
+      "rarity": "legendary",
+      "stats": { "lanternFlat": 60, "towerDmgPct": 0.15 },
+      "blurb": "It was the only light left burning when the ward was empty."
+    },
+    {
+      "id": "doctors_shadow",
+      "name": "The Doctor's Shadow",
+      "set": null,
+      "rarity": "legendary",
+      "stats": { "speedPct": 0.15, "critPct": 0.15 },
+      "blurb": "Whatever the Doctor became, it still moves with him."
+    }
+  ]
+}

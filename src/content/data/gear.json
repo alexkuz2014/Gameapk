@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "version": 1,
+    "source": "game-design.md §5.1 (Workshop tiers 3/6/9), §6.4 (drop table: gear fragment), §12 (4 gear slots per hero)",
+    "note": "Authored by the progression seam because data/README.md §6 lists gear items and drop tables as deliberately absent. Craft tiers mirror buildings.json workshop.level.effect.unlockedTiers.",
+    "slots": [
+      { "id": "weapon", "name": "Weapon", "stat": "atkPct", "blurb": "What the hand carries." },
+      { "id": "coat", "name": "Coat", "stat": "hpPct", "blurb": "What keeps the blood in." },
+      { "id": "charm", "name": "Charm", "stat": "speedPct", "blurb": "What steadies the wrist." },
+      { "id": "mask", "name": "Mask", "stat": "defPct", "blurb": "What keeps the air out." }
+    ],
+    "tiers": [
+      {
+        "tier": 1,
+        "name": "Field",
+        "workshopLevel": 3,
+        "costSilver": 60,
+        "costTimber": 40,
+        "dropActs": [1, 2],
+        "dropWeight": 60
+      },
+      {
+        "tier": 2,
+        "name": "Ward",
+        "workshopLevel": 6,
+        "costSilver": 240,
+        "costTimber": 160,
+        "dropActs": [3, 4],
+        "dropWeight": 30
+      },
+      {
+        "tier": 3,
+        "name": "Reliquary",
+        "workshopLevel": 9,
+        "costSilver": 800,
+        "costTimber": 520,
+        "dropActs": [5, 6],
+        "dropWeight": 10
+      }
+    ],
+    "drops": {
+      "fragmentChance": 0.25,
+      "pityNights": 5,
+      "dupSilver": 0.5
+    }
+  },
+  "items": [
+    {
+      "id": "bone_lancet",
+      "slot": "weapon",
+      "tier": 1,
+      "name": "Bone Lancet",
+      "stats": { "atkPct": 0.08 },
+      "blurb": "A rib ground to an edge. It has opened worse."
+    },
+    {
+      "id": "silvered_lancet",
+      "slot": "weapon",
+      "tier": 2,
+      "name": "Silvered Lancet",
+      "stats": { "atkPct": 0.16, "critPct": 0.03 },
+      "blurb": "Silver for the ones that will not die politely."
+    },
+    {
+      "id": "sanctified_blade",
+      "slot": "weapon",
+      "tier": 3,
+      "name": "Sanctified Blade",
+      "stats": { "atkPct": 0.26, "critPct": 0.06 },
+      "blurb": "Blessed by a priest who did not survive the blessing."
+    },
+    {
+      "id": "waxed_coat",
+      "slot": "coat",
+      "tier": 1,
+      "name": "Waxed Coat",
+      "stats": { "hpPct": 0.1 },
+      "blurb": "Wax stops the fleas. Mostly."
+    },
+    {
+      "id": "boiled_coat",
+      "slot": "coat",
+      "tier": 2,
+      "name": "Boiled Leather Coat",
+      "stats": { "hpPct": 0.19 },
+      "blurb": "Boiled until it stands up on its own. So does the wearer."
+    },
+    {
+      "id": "greatcoat",
+      "slot": "coat",
+      "tier": 3,
+      "name": "Plague-Doctor's Greatcoat",
+      "stats": { "hpPct": 0.3 },
+      "blurb": "Eleven winters of soot in the seams. It has outlived eleven doctors."
+    },
+    {
+      "id": "glass_phial",
+      "slot": "charm",
+      "tier": 1,
+      "name": "Glass Phial",
+      "stats": { "speedPct": 0.05, "critPct": 0.02 },
+      "blurb": "Tincture of something bitter. It quickens the hand."
+    },
+    {
+      "id": "antimony_phial",
+      "slot": "charm",
+      "tier": 2,
+      "name": "Antimony Phial",
+      "stats": { "speedPct": 0.1, "critPct": 0.04 },
+      "blurb": "Antimony in the veins. The medicine is the poison."
+    },
+    {
+      "id": "reliquary_phial",
+      "slot": "charm",
+      "tier": 3,
+      "name": "Reliquary Phial",
+      "stats": { "speedPct": 0.16, "critPct": 0.06 },
+      "blurb": "A saint's knuckle in vinegar. It works. Nobody asks why."
+    },
+    {
+      "id": "linen_mask",
+      "slot": "mask",
+      "tier": 1,
+      "name": "Linen Mask",
+      "stats": { "defPct": 0.08 },
+      "blurb": "Four layers of linen, changed twice a day."
+    },
+    {
+      "id": "herb_mask",
+      "slot": "mask",
+      "tier": 2,
+      "name": "Herb-Stuffed Mask",
+      "stats": { "defPct": 0.15, "hpPct": 0.04 },
+      "blurb": "Thyme and rue. The smell is the protection."
+    },
+    {
+      "id": "beaked_mask",
+      "slot": "mask",
+      "tier": 3,
+      "name": "Ivory Beaked Mask",
+      "stats": { "defPct": 0.24, "hpPct": 0.08 },
+      "blurb": "The beak is filled with rose petals and one tooth."
+    }
+  ]
+}

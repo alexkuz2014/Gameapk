@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "version": 1,
+    "source": "game-design.md §5.2 (workers), §5.3 (research), §5.4 (infection), §8 (Reckoning / Echo / Ash tree); upgrades.json meta.studyPerNight is superseded by the study block below (see note)",
+    "note": "Authored by the progression seam. upgrades.json's meta.studyPerNight=1 cannot buy its own first research node (60 Study) inside the 30-night arc, so the income curve lives here, scaled to the *costs* that same file authors. Every number below is a data value the meta layer reads; nothing in this block is hard-coded in a module.",
+    "research": {
+      "gateBuilding": "scriptorium",
+      "scriptoriumLevelPerTier": 1,
+      "keepBranchOnReckoning": "medicine"
+    },
+    "study": {
+      "perNightBase": 6,
+      "perNightGrowth": 1.09,
+      "perBossFlat": 4
+    },
+    "workers": {
+      "outputBonus": 0.35,
+      "firstPool": 1,
+      "poolPerAct": 1,
+      "poolCap": 6,
+      "infirmaryRelief": 6
+    },
+    "infection": {
+      "gainBase": 4,
+      "gainPerNightDiv": 5,
+      "cap": 100,
+      "herbsPerPoint": 1,
+      "maxBurnPerDawn": 40,
+      "squadHpPenaltyScale": 0.6,
+      "start": 0
+    },
+    "stockpile": {
+      "nightGrowth": 1.3,
+      "caps": { "grain": 600, "timber": 330, "herbs": 200 },
+      "perCellarLevel": 0.35,
+      "crateCapShare": 2
+    },
+    "echo": {
+      "cards": [
+        {
+          "id": "thin_air",
+          "name": "Thin Air",
+          "blurb": "The second winter is leaner: 40 more lanterns before the first wave, a tenth of the harvest gone.",
+          "stats": { "lanternFlat": 40, "harvestPct": -0.1 }
+        },
+        {
+          "id": "hard_frost",
+          "name": "Hard Frost",
+          "blurb": "Nothing keeps the cold out: every build costs a tenth less, the plague takes 2 more points each night.",
+          "stats": { "buildCostPct": -0.1, "infectionGainFlat": 2 }
+        },
+        {
+          "id": "borrowed_coats",
+          "name": "Borrowed Coats",
+          "blurb": "The ward dresses its squad in the dead: +10% squad HP and +1 crew, at a fifth more Antitoxin per level.",
+          "stats": { "hpPct": 0.1, "crewFlat": 1, "heroLevelCostPct": 0.2 }
+        },
+        {
+          "id": "the_long_watch",
+          "name": "The Long Watch",
+          "blurb": "Nobody sleeps: +15% tower damage and +1 Study a night, but the altar starts 20 HP lower.",
+          "stats": { "towerDmgPct": 0.15, "studyFlat": 1, "altarHpFlat": -20 }
+        },
+        {
+          "id": "salt_lines",
+          "name": "Salt Lines",
+          "blurb": "Salt at every door: infection gains halve, and 12% of every night's loot stays behind.",
+          "stats": { "infectionGainPct": -0.5, "lootPct": -0.12 }
+        },
+        {
+          "id": "the_sixth_night",
+          "name": "The Sixth Night",
+          "blurb": "Everything at once: +20% squad ATK and +20% tower damage, -20% squad HP.",
+          "stats": { "atkPct": 0.2, "towerDmgPct": 0.2, "hpPct": -0.2 }
+        }
+      ]
+    },
+    "ash": {
+      "nodes": [
+        { "id": "ash_lanterns_1", "name": "Three Lanterns", "cost": 3, "requires": [], "stats": { "lanternFlat": 25 }, "blurb": "+25 starting lanterns." },
+        { "id": "ash_lanterns_2", "name": "Six Lanterns", "cost": 5, "requires": ["ash_lanterns_1"], "stats": { "lanternFlat": 50 }, "blurb": "+50 starting lanterns." },
+        { "id": "ash_altar_1", "name": "Reinforced Gate", "cost": 3, "requires": [], "stats": { "altarHpFlat": 20 }, "blurb": "+20 altar HP." },
+        { "id": "ash_altar_2", "name": "Barred Door", "cost": 6, "requires": ["ash_altar_1"], "stats": { "altarHpFlat": 40 }, "blurb": "+40 altar HP." },
+        { "id": "ash_squad_hp", "name": "Bell Cast Iron", "cost": 4, "requires": [], "stats": { "hpPct": 0.08 }, "blurb": "+8% squad HP." },
+        { "id": "ash_squad_atk", "name": "Ground Bone", "cost": 4, "requires": [], "stats": { "atkPct": 0.08 }, "blurb": "+8% squad ATK." },
+        { "id": "ash_towers", "name": "Watch Fires", "cost": 5, "requires": ["ash_squad_atk"], "stats": { "towerDmgPct": 0.1 }, "blurb": "+10% tower damage." },
+        { "id": "ash_harvest", "name": "Root Cellar", "cost": 4, "requires": [], "stats": { "harvestPct": 0.12 }, "blurb": "+12% production." },
+        { "id": "ash_loot", "name": "Long Ledger", "cost": 5, "requires": ["ash_harvest"], "stats": { "lootPct": 0.1 }, "blurb": "+10% night loot." },
+        { "id": "ash_clean", "name": "Whitewash", "cost": 5, "requires": [], "stats": { "infectionGainPct": -0.25 }, "blurb": "-25% infection each night." },
+        { "id": "ash_study", "name": "Second Scriptorium", "cost": 6, "requires": ["ash_clean"], "stats": { "studyFlat": 2 }, "blurb": "+2 Study a night." },
+        { "id": "ash_crews", "name": "One More Hand", "cost": 8, "requires": ["ash_loot"], "stats": { "crewFlat": 1 }, "blurb": "+1 crew every dawn." }
+      ]
+    }
+  }
+}

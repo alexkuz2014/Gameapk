@@ -1417,9 +1417,13 @@ h2 {
 
 .loot-row .lbl {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  flex: 1 1 auto;
+}
+
+.loot-row > :last-child {
+  flex: 0 1 auto;
+  min-width: 0;
+  text-align: right;
 }
 
 .result-flavour {
@@ -1967,4 +1971,67 @@ h2 {
   .call-btn {
     min-height: var(--tap);
   }
+}
+
+/* ------------------------------------------------------------------ ward book rows */
+
+.entry .entry-cost.strong {
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+
+.entry .entry-cost.known {
+  color: var(--ink-faint);
+  font-size: var(--fs-tiny);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.entry.known {
+  background: rgba(0, 0, 0, 0.14);
+}
+
+.entry.known .entry-desc {
+  color: var(--ink-faint);
+}
+
+.gate-note {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: #e2a893;
+}
+
+.lock-mark {
+  display: inline-flex;
+  color: #e2a893;
+  margin-right: 2px;
+}
+
+.check-mark {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  flex: 0 0 auto;
+  color: var(--rot);
+  font-size: 17px;
+}
+
+select.tiny {
+  min-height: var(--tap);
+  background: rgba(12, 11, 9, 0.9);
+  color: var(--ink);
+  border: 1px solid var(--hair-strong);
+  border-radius: var(--radius);
+  font-family: var(--serif);
+  font-size: var(--fs-tiny);
+  padding: 0 6px;
+  max-width: 92px;
+}
+
+/* the Back Room's summary card sits inside the session host */
+.session-summary {
+  margin: 14px 12px;
+  align-self: stretch;
+  max-width: calc(100% - 24px);
 }

@@ -166,6 +166,73 @@ await shot("12-boss-result");
 const bossEnd = await page.evaluate(() => window.lastward.battleState);
 console.log("  boss end:", JSON.stringify(bossEnd));
 
+// Act II opener: the framing banner and the act's peak flag.
+await page.evaluate(() => {
+  const app = window.lastward;
+  app.save.night = 6;
+  app.save.stats.bestNight = 5;
+  app.save.heroes.tobias = { level: 6, stars: 1 };
+  app.show("briefing");
+});
+await sleep(300);
+await shot("13-act-opener");
+
+// The run end at night 30, handing off to the Reckoning.
+await page.evaluate(() => {
+  const app = window.lastward;
+  app.save.night = 31;
+  app.save.day = 30;
+  app.save.stats.bestNight = 30;
+  app.save.stats.clears = 30;
+  app.save.stats.runs = 33;
+  app.show("runend");
+});
+await sleep(300);
+await shot("14-run-end");
+
+// The Ward Book: research tree, relics, gear, staff, plague, stores.
+await page.evaluate(() => {
+  const app = window.lastward;
+  app.save.night = 6;
+  app.save.day = 5;
+  app.save.buildings.scriptorium = 2;
+  app.save.buildings.workshop = 6;
+  app.save.resources.study = 400;
+  app.save.resources.silver = 900;
+  app.save.resources.timber = 900;
+  app.save.resources.herbs = 60;
+  app.save.resources.shards = 40;
+  app.save.research = ["medicine_1", "medicine_2"];
+  app.save.relics = { tarnished_scalpel: 2, mothers_thimble: 1, gut_suture: 1, bell_clapper: 1 };
+  app.save.infection = 34;
+  app.save.gear = { equipped: { agnes: { weapon: "bone_lancet" } }, bag: ["silvered_lancet", "linen_mask"] };
+  app.show("book");
+});
+await sleep(300);
+await shot("15-ward-book");
+
+// A relic tooltip: tapping the relic row opens the detail inline.
+const relicRow = await page.$(".relic-row");
+if (!relicRow) throw new Error("no relic row in the Ward Book");
+await relicRow.click();
+await sleep(250);
+await shot("16-relic-tooltip");
+const tooltip = await page.evaluate(() => {
+  const tip = document.querySelector(".relic-tip");
+  return { visible: !!tip && tip.style.display !== "none", text: (tip?.textContent ?? "").slice(0, 80) };
+});
+console.log("  relic tooltip:", JSON.stringify(tooltip));
+
+// The Reckoning confirm screen (the run is over at night 30).
+await page.evaluate(() => {
+  const app = window.lastward;
+  app.save.night = 31;
+  app.save.day = 30;
+  app.show("reckoning");
+});
+await sleep(300);
+await shot("17-reckoning-confirm");
+
 await browser.close();
 
 if (errors.length) {

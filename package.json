@@ -11,12 +11,16 @@
     "test": "vitest run",
     "check": "node tools/check-dist.mjs",
     "balance": "vite-node tools/balance.ts",
+    "arc": "vite-node tools/arc.ts",
+    "mq": "node tools/merge-queue.mjs",
     "shots": "node tools/shots.mjs",
     "data": "node tools/gen-balance.mjs",
     "cap:install": "npm i -D @capacitor/cli && npm i @capacitor/core @capacitor/android",
     "cap:add": "npx cap add android",
     "cap:sync": "npm run build && npx cap sync android",
-    "cap:run": "npm run cap:sync && cd android && gradlew.bat assembleDebug"
+    "cap:run": "npm run cap:sync && cd android && gradlew.bat assembleDebug",
+    "arc:gate": "vite-node tools/arc.ts --gate",
+    "shots:360": "node tools/shots-360.mjs"
   },
   "devDependencies": {
     "puppeteer-core": "^23.11.1",

@@ -1,10 +1,16 @@
 import { CURRENCIES, type CurrencyId } from "../content/types";
 
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 
 export interface HeroSave {
   level: number;
   stars: number;
+}
+
+/** Per-hero loadout: slot id -> gear item id. The bag holds und equipped drops. */
+export interface GearSave {
+  equipped: Record<string, Record<string, string>>;
+  bag: string[];
 }
 
 export interface SaveState {
@@ -35,6 +41,24 @@ export interface SaveState {
     earned: Partial<Record<CurrencyId, number>>;
     spent: Partial<Record<CurrencyId, number>>;
   };
+  /** Research node ids bought from upgrades.json. Medicine survives a Reckoning. */
+  research: string[];
+  /** Relic id -> level (1..3). A duplicate drop upgrades the relic instead of wasting it. */
+  relics: Record<string, number>;
+  gear: GearSave;
+  /** Ward-wide plague load, 0..100. Reduced with Herbs at dawn, never by elapsed time. */
+  infection: number;
+  /** Building id -> workers assigned. Each worker adds output; the Infirmary's relieve infection. */
+  workers: Record<string, number>;
+  /** Reckonings survived. Each one activates the next Echo card for the next run. */
+  echo: number;
+  ashes: number;
+  ashNodes: string[];
+  /**
+   * Production above the stockpile cap, held until the next dawn you earn by playing.
+   * Nothing here arrives with time; it waits for one more night.
+   */
+  crate: Partial<Record<CurrencyId, number>>;
   createdAt: number;
   updatedAt: number;
 }
@@ -52,25 +76,35 @@ export function newSave(now: number, seed = 20261223): SaveState {
     night: 1,
     day: 0,
     resources: { ...emptyResources(), grain: 300, timber: 200, herbs: 20, silver: 40 },
-    // A ward that already stands: the Hall, a granary and a sawpit. Everything
-    // else is built at dawn, one crew at a time.
+    // A ward that already stands. The levels match the balance package's own
+    // starting assumption (balance.csv night 1: ten building levels, heroes ~L3);
+    // everything above that is bought at dawn, one crew at a time.
     buildings: {
       ward_hall: 1,
-      granary: 1,
-      sawpit: 1,
-      herb_garden: 0,
-      watchtower: 0,
-      infirmary: 0,
+      granary: 2,
+      sawpit: 2,
+      herb_garden: 1,
+      watchtower: 1,
+      infirmary: 1,
       cellar: 0,
       workshop: 0,
       scriptorium: 0,
       barracks: 0,
     },
-    heroes: { agnes: { level: 1, stars: 1 } },
+    heroes: { agnes: { level: 3, stars: 1 } },
     dawnPending: false,
     buildsThisDawn: 0,
     stats: { runs: 0, clears: 0, held: 0, routs: 0, kills: 0, bestNight: 0, playSeconds: 0 },
     ledger: { earned: {}, spent: {} },
+    research: [],
+    relics: {},
+    gear: { equipped: { agnes: {} }, bag: [] },
+    infection: 0,
+    workers: {},
+    echo: 0,
+    ashes: 0,
+    ashNodes: [],
+    crate: {},
     createdAt: now,
     updatedAt: now,
   };
@@ -89,6 +123,22 @@ const MIGRATIONS: Record<number, (raw: Raw) => Raw> = {
     version: 2,
     ledger: { earned: {}, spent: {} },
     buildsThisDawn: (raw.buildsThisDawn as number) ?? 0,
+  }),
+  // v2 had no research, gear, relics, workers, infection or Reckoning. A run in
+  // progress migrates with an empty research tree and no plague load: nothing a
+  // v2 build never tracked is invented for it.
+  2: (raw) => ({
+    ...raw,
+    version: 3,
+    research: [],
+    relics: {},
+    gear: { equipped: {}, bag: [] },
+    infection: 0,
+    workers: {},
+    echo: (raw.echo as number) ?? 0,
+    ashes: 0,
+    ashNodes: [],
+    crate: {},
   }),
 };
 
@@ -116,6 +166,15 @@ export function migrate(raw: unknown): SaveState | null {
       earned: { ...(((data.ledger as SaveState["ledger"])?.earned) ?? {}) },
       spent: { ...(((data.ledger as SaveState["ledger"])?.spent) ?? {}) },
     },
+    research: Array.isArray(data.research) ? (data.research as string[]) : [],
+    relics: { ...((data.relics as Record<string, number>) ?? {}) },
+    gear: {
+      equipped: { ...(((data.gear as GearSave)?.equipped) ?? {}) },
+      bag: Array.isArray((data.gear as GearSave)?.bag) ? (data.gear as GearSave).bag : [],
+    },
+    workers: { ...((data.workers as Record<string, number>) ?? {}) },
+    ashNodes: Array.isArray(data.ashNodes) ? (data.ashNodes as string[]) : [],
+    crate: { ...((data.crate as Partial<Record<CurrencyId, number>>) ?? {}) },
   };
   merged.version = SAVE_VERSION;
   return merged;
