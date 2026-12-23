@@ -1,4 +1,4 @@
-import { nightData, TOWERS, TOWER_LIST, POWERS } from "../content";
+import { nightData, RESEARCH, TOWERS, TOWER_LIST, POWERS } from "../content";
 import { TUNING } from "../content/tuning";
 import type { CurrencyId } from "../content/types";
 import { getMiniGame, listMiniGames, registerMiniGame } from "../minigames/registry";
@@ -27,6 +27,37 @@ import {
   startLanterns,
   todayIncomeLabel,
   applyNightResult,
+  ashNodeAvailable,
+  buyAshNode,
+  buyResearch,
+  clearWorker,
+  craftGear,
+  crateTotal,
+  equipGear,
+  gearCraftCost,
+  gearTierGate,
+  GEAR_ITEMS,
+  GEAR_SLOTS,
+  heroModifiers,
+  infectionGain,
+  infectionSquadMul,
+  ownedRelics,
+  prestigeReady,
+  reckoning,
+  reckoningPreview,
+  relicCounts,
+  relicStatLines,
+  RELIC_SETS,
+  researchView,
+  ashesFor,
+  assignWorker,
+  ASH_NODES,
+  stockpileCap,
+  treatInfection,
+  workerPool,
+  workersFree,
+  workerSlotsFor,
+  infectionHealCost,
   type Cost,
 } from "../meta/ward";
 import { NightSim, type NightResult } from "../sim/night";
@@ -36,7 +67,7 @@ import { createStore, type SaveStore } from "../save/store";
 import { newSave, type SaveState } from "../save/schema";
 import { TOWER_SLOTS } from "../sim/lane";
 
-type Screen = "title" | "ward" | "briefing" | "battle" | "dawn" | "backroom" | "triage";
+type Screen = "title" | "ward" | "briefing" | "battle" | "dawn" | "backroom" | "triage" | "book" | "reckoning";
 
 const CURRENCY_LABEL: Record<string, string> = {
   grain: "Grain",
@@ -117,6 +148,10 @@ export class App {
         return this.backRoomScreen();
       case "triage":
         return this.triageScreen();
+      case "book":
+        return this.bookScreen();
+      case "reckoning":
+        return this.reckoningScreen();
     }
   }
 
