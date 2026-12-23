@@ -40,8 +40,9 @@ growth or hero growth requires retuning the other (they are coupled).
 
 ## 2. Mini-games — owner of `src/minigames/`
 
-**Owns** one file per game (`src/minigames/<game>.ts`), registered in `src/main.ts` (or a new
-`src/minigames/index.ts` if that list grows past three).
+**Owns** one file per game in this folder, registered once from `src/main.ts`. Keep the
+registration list there until it passes three games, then move it into a barrel file in this
+folder.
 
 **Interface** (`src/minigames/types.ts`, deliberately small):
 
