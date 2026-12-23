@@ -244,8 +244,14 @@ for (let n = 1; n <= F.nightCount; n++) {
 
   // Solve the night's HP scale so the data produces its authored target exactly.
   // Night 1-5 stay untouched: their numbers are the tuned slice.
+  // The denominator must be the wave a player actually faces: boss nights carry the
+  // boss *plus* its escorts in the same wave, so summing each completed wave (and not
+  // comparing boss HP with escort HP separately) is what makes the solve land on the target.
+  const rawPeakWaveHp = Math.max(
+    ...waves.map((w) => w.units.reduce((a, u) => a + (u.count || 0) * (u.hpEach || 0), 0)),
+  );
   const target = TARGET_REQ[n - 1];
-  const scale = n <= 5 ? 1 : (target * (F.waveDurationMs / 1000)) / F.dpsSafety / peakWaveHp;
+  const scale = n <= 5 ? 1 : (target * (F.waveDurationMs / 1000)) / F.dpsSafety / rawPeakWaveHp;
   if (scale !== 1) {
     for (const w of waves) {
       for (const u of w.units) if (u.hpEach) u.hpEach = Math.max(1, Math.round(u.hpEach * scale));
@@ -655,6 +661,13 @@ if (nightRows.length !== 30) problems.push(`nights.json has ${nightRows.length} 
 for (const n of nightRows) {
   if (!Number.isFinite(n.requiredDps) || n.requiredDps <= 0) problems.push(`night ${n.id} requiredDps invalid`);
   if (n.requiredDps !== TARGET_REQ[n.id - 1]) problems.push(`night ${n.id} requiredDps ${n.requiredDps} != target ${TARGET_REQ[n.id - 1]}`);
+  if (n.id > 5) {
+    // the shipped wave must actually deliver the authored demand (boss + escorts included)
+    const delivered = (n.peakWaveHp / (F.waveDurationMs / 1000)) * F.dpsSafety;
+    if (Math.abs(delivered / n.requiredDps - 1) > 0.01) {
+      problems.push(`night ${n.id} peak wave delivers ${delivered.toFixed(0)} dps against a target of ${n.requiredDps}`);
+    }
+  }
   if (n.id > 1) {
     const prev = JSON.parse(fs.readFileSync(path.join(OUT, "nights.json"), "utf8")).nights[n.id - 2];
     // A finale may sit just below its act's peak: the boss is mechanically harder, so
