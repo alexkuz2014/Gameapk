@@ -2035,3 +2035,127 @@ select.tiny {
   align-self: stretch;
   max-width: calc(100% - 24px);
 }
+
+/* ------------------------------------------------------------------ leak risk */
+
+.leak-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 9px 11px;
+  border: 1px solid var(--hair);
+  border-radius: var(--radius);
+  background: rgba(0, 0, 0, 0.26);
+}
+
+.leak-check .mark {
+  font-size: 15px;
+  line-height: 1.15;
+  flex: 0 0 auto;
+  color: var(--ink-faint);
+}
+
+.leak-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.leak-head {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.leak-num {
+  font-size: 19px;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.leak-unit {
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  color: var(--ink-dim);
+}
+
+.leak-note {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--ink-dim);
+}
+
+.leak-check.roomy {
+  border-color: var(--hair);
+  background: rgba(0, 0, 0, 0.18);
+  padding: 7px 11px;
+}
+
+.leak-check.roomy .leak-num {
+  font-size: 16px;
+  color: var(--ink-dim);
+}
+
+.leak-check.roomy .leak-unit {
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+.leak-check.tight {
+  border-color: rgba(242, 183, 100, 0.55);
+}
+
+.leak-check.tight .mark {
+  color: var(--lamp);
+}
+
+.leak-check.tight .leak-num {
+  color: #ffe7c0;
+}
+
+/* the loudest thing on a briefing that will be lost to leaks */
+.leak-check.fatal {
+  border-color: var(--rust);
+  background:
+    repeating-linear-gradient(-45deg, rgba(122, 59, 46, 0.2) 0 3px, transparent 3px 9px),
+    rgba(20, 14, 12, 0.7);
+  box-shadow: inset 0 0 22px rgba(122, 59, 46, 0.3);
+  padding: 11px 12px;
+}
+
+.leak-check.fatal .mark {
+  color: #f5c3ae;
+  font-size: 17px;
+}
+
+.leak-check.fatal .leak-num {
+  color: #f8cbbb;
+  font-size: 24px;
+}
+
+.leak-check.fatal .leak-unit {
+  color: #f2c5b3;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+.leak-check.fatal .leak-note {
+  color: #eab6a2;
+}
+
+/* inside the DPS panel the leak row is a fourth line, not a second box */
+.dps-meter .leak-check {
+  border: 0;
+  border-top: 1px solid var(--hair);
+  border-radius: 0;
+  background: transparent;
+  padding: 8px 0 0;
+}
+
+.dps-meter .leak-check.roomy,
+.dps-meter .leak-check.tight {
+  padding: 8px 0 0;
+}

@@ -2,23 +2,8 @@ import { MINIGAME_CONFIG_BY_ID } from "../content";
 import type { CurrencyId } from "../content/types";
 import type { MiniGameReward } from "./types";
 
-/**
- * `minigames.json` names its reward buckets by resource, and two of those names do
- * not exist in the save's currency list (`content/types.ts CURRENCIES`):
- *
- * - `herb` is the data's spelling of the `herbs` currency.
- * - `relicFragments` has no currency at all: relics are not in `SaveState` yet
- *   (progression seam owns that). Fragments are banked as `shards`, the game's
- *   other "horizontal growth" currency, until a relic store exists.
- */
-const CURRENCY_ALIAS: Record<string, CurrencyId> = {
-  herb: "herbs",
-  herbs: "herbs",
-  relicFragments: "shards",
-};
-
+/** Every reward bucket in `minigames.json` names a currency the save actually has. */
 export function toCurrency(key: string): CurrencyId | null {
-  if (key in CURRENCY_ALIAS) return CURRENCY_ALIAS[key];
   return (ALLOWED as readonly string[]).includes(key) ? (key as CurrencyId) : null;
 }
 

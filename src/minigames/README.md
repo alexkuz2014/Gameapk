@@ -61,9 +61,10 @@ oil cost. Remaining from the inventory: The Ledger, Candle Run (stretch).
 
 ## Data gaps this seam had to resolve
 
-- `minigames.json` names two reward buckets the save has no currency for: `herb` (the
-  `herbs` currency) and `relicFragments` (no relic store exists yet). `rewards.ts` maps them
-  and says why; fragments are banked as Shards.
+- Reward buckets name real currencies directly (`herbs` for Bottle Sort, `shards` for Steady
+  Hands). The data originally spelled these `herb` and `relicFragments`; the balance pass
+  renamed them at the source, so `rewards.ts` has no alias table and `toCurrency` accepts
+  only the eight currencies in the save.
 - Alchemy and Rat Hunt need numbers the data file does not carry (rat hp and speed, spawn
   cadence, lantern notches, the hex board's seal count). Those sit in a named `AUTHORED`
   block at the top of each file, never inline in the logic.

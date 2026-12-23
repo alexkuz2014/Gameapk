@@ -418,12 +418,13 @@ describe("steady hands: path timing", () => {
 
   it("pays fragments only on a close, plus the data's S-rank bonus", () => {
     const reward = MINIGAME_CONFIG_BY_ID.steadyhands.reward as unknown as {
-      relicFragments: { params: { base: number } };
+      shards: { params: { base: number } };
       relicOnSRank: number;
     };
     expect(steadyReward(false, true)).toEqual({ fragments: 0, bonus: 0 });
-    expect(steadyReward(true, false).fragments).toBe(reward.relicFragments.params.base);
+    expect(steadyReward(true, false).fragments).toBe(reward.shards.params.base);
     expect(steadyReward(true, true).bonus).toBe(reward.relicOnSRank);
-    expect(toCurrency("relicFragments")).toBe("shards");
+    expect(toCurrency("shards")).toBe("shards");
+    expect(toCurrency("relicFragments")).toBeNull();
   });
 });

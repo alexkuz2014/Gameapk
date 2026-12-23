@@ -59,7 +59,7 @@ import {
   STAT_LABEL,
   type Cost,
 } from "../meta/ward";
-import { NightSim, type NightResult } from "../sim/night";
+import { NightSim, leakPressure, type NightResult } from "../sim/night";
 import { drawBoard, drawLanePreview, projectPoint, unprojectPoint, type BoardInsets } from "../render/scene";
 import { Rng } from "../sim/rng";
 import { createStore, type SaveStore } from "../save/store";
@@ -469,6 +469,32 @@ export class App {
     legend.appendChild(el("span", "", `${Math.round(ratio * 100)}% of the line`));
     legend.appendChild(el("span", "", ratio >= 1 ? "holds" : "short"));
     meter.appendChild(legend);
+
+    // the second way a night is lost: a wave reaching the altar and out-damaging it
+    const leak = leakPressure(nightSetup(this.save));
+    const leakBox = el("div", `leak-check ${leak.verdict}`);
+    leakBox.appendChild(el("span", "mark", leak.verdict === "fatal" ? "▲" : leak.verdict === "tight" ? "!" : "·"));
+    const leakBody = el("div", "leak-body");
+    const leakHead = el("div", "leak-head");
+    leakHead.appendChild(el("span", "leak-num num", String(leak.leaksAbsorbed)));
+    leakHead.appendChild(
+      el("span", "leak-unit", leak.verdict === "roomy" ? "leaks it can take" : "leaks before the altar falls"),
+    );
+    leakBody.appendChild(leakHead);
+    if (leak.verdict !== "roomy") {
+      leakBody.appendChild(
+        el(
+          "div",
+          "leak-note",
+          leak.verdict === "fatal"
+            ? `The night is lost to leaks: wave ${leak.worstWave + 1} sends ${leak.worstWaveEnemies} bodies and the altar cannot take one.`
+            : `Wave ${leak.worstWave + 1} is the worst of it: ${leak.worstWaveEnemies} bodies.`,
+        ),
+      );
+    }
+    leakBox.appendChild(leakBody);
+    if (leak.verdict === "fatal") body.appendChild(leakBox);
+    else meter.appendChild(leakBox);
     body.appendChild(meter);
 
     const vBox = el("div", `verdict ${verdict}`);
@@ -1217,9 +1243,9 @@ export class App {
     disabled?: boolean;
     onAction: () => void;
   }): HTMLElement {
-    const row = el("div", "entry" + (opts.locked ? " locked" : ""));
+    const row = el("div", "entry building-row" + (opts.locked ? " locked" : ""));
     const bodyCell = el("div", "entry-body");
-    const name = el("div", "entry-name");
+    const name = el("div", "entry-name name");
     name.appendChild(el("span", "", opts.name));
     if (opts.level !== undefined) name.appendChild(el("span", "lvl", `L${opts.level}`));
     bodyCell.appendChild(name);
@@ -1792,9 +1818,9 @@ export class App {
     // sealed doors come from minigames.json, so a game appears the moment it ships
     for (const cfg of MINIGAME_CONFIG) {
       if (getMiniGame(cfg.id)) continue;
-      const row = el("div", "entry locked");
+      const row = el("div", "entry building-row locked");
       const info = el("div", "entry-body");
-      const name = el("div", "entry-name");
+      const name = el("div", "entry-name name");
       name.appendChild(lockMark());
       name.appendChild(el("span", "", cfg.name));
       info.appendChild(name);

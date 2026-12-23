@@ -12,6 +12,7 @@
     "check": "node tools/check-dist.mjs",
     "balance": "vite-node tools/balance.ts",
     "arc": "vite-node tools/arc.ts",
+    "arc:audit": "vite-node tools/arc-audit.ts",
     "mq": "node tools/merge-queue.mjs",
     "shots": "node tools/shots.mjs",
     "data": "node tools/gen-balance.mjs",
