@@ -30,6 +30,7 @@ npm run arc          # per-night planned vs required DPS for all 30 nights, wall
 npm run arc:gate     # fails if the progression wall moves EARLIER than tools/arc-baseline.json
 npm run mq -- --main # merge gate: gates a branch (or main) in a scratch clone
 npm run shots        # drives the built game in headless Chrome, writes renders/*.png
+npm run shots:360    # the same pass at 360 px, the narrowest target phone
 npm run data         # regenerate src/content/data from tools/gen-balance.mjs
 ```
 

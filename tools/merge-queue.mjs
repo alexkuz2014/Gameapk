@@ -14,7 +14,7 @@ import { execFile } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { spawn } from "node:child_process";
+import { spawn, execFileSync } from "node:child_process";
 
 const REPO = "https://github.com/alexkuz2014/Gameapk.git";
 const ROOT = path.join(os.homedir(), ".capy", "work", "mq");
@@ -62,18 +62,43 @@ async function checkout(dir, ref) {
 const failingTests = (out) =>
   [...out.matchAll(/^ *[×✗] (.*?)(?: \d+ms)?$/gm)].map((m) => m[1].trim()).slice(0, 8);
 
+const PORT = 4173;
+
+async function portFree() {
+  return !(await fetch(`http://127.0.0.1:${PORT}/`).then(() => true).catch(() => false));
+}
+
+function killTree(child) {
+  if (!child || child.killed) return;
+  if (process.platform === "win32" && child.pid) {
+    // npm spawns vite in a child process; killing npm alone leaves the server up
+    try {
+      execFileSync("taskkill", ["/PID", String(child.pid), "/T", "/F"], { stdio: "ignore" });
+      return;
+    } catch {
+      /* fall through to child.kill */
+    }
+  }
+  child.kill("SIGKILL");
+}
+
 async function previewAndShots(dir) {
+  // A leaked preview from a previous gate would serve another clone's dist and make
+  // this gate lie, so refuse to start on an occupied port.
+  if (!(await portFree())) {
+    throw new Error(`port ${PORT} is already in use — kill the stray preview server before gating with --shots`);
+  }
   const server = spawn("npm", ["run", "preview"], { cwd: dir, shell: true, stdio: "ignore" });
   try {
-    for (let i = 0; i < 20; i++) {
+    for (let i = 0; i < 30; i++) {
       await sleep(500);
-      const probe = await fetch("http://127.0.0.1:4173/").catch(() => null);
-      if (probe && probe.ok) break;
+      if (!(await portFree())) break;
     }
     const shots = await run("npm", ["run", "shots"], dir);
     return shots.ok;
   } finally {
-    server.kill();
+    killTree(server);
+    for (let i = 0; i < 10 && !(await portFree()); i++) await sleep(300);
   }
 }
 
@@ -103,8 +128,13 @@ async function gate(dir) {
   if (!check.ok) report.failures.push(`check: ${check.out.trim().split("\n").slice(-3).join(" / ")}`);
 
   if (SHOTS && build.ok) {
-    report.shots = (await previewAndShots(dir)) ? "ok" : "FAIL";
-    if (report.shots === "FAIL") report.failures.push("shots: console or page error (see renders/)");
+    try {
+      report.shots = (await previewAndShots(dir)) ? "ok" : "FAIL";
+      if (report.shots === "FAIL") report.failures.push("shots: console or page error (see renders/)");
+    } catch (e) {
+      report.shots = "FAIL";
+      report.failures.push(`shots: ${String(e.message ?? e)}`);
+    }
   }
   return report;
 }

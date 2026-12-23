@@ -19,7 +19,8 @@
     "cap:add": "npx cap add android",
     "cap:sync": "npm run build && npx cap sync android",
     "cap:run": "npm run cap:sync && cd android && gradlew.bat assembleDebug",
-    "arc:gate": "vite-node tools/arc.ts --gate"
+    "arc:gate": "vite-node tools/arc.ts --gate",
+    "shots:360": "node tools/shots-360.mjs"
   },
   "devDependencies": {
     "puppeteer-core": "^23.11.1",
