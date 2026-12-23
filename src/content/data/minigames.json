@@ -146,7 +146,7 @@
         "softTimerMs": 180000
       },
       "reward": {
-        "herb": {
+        "herbs": {
           "formula": "4 + level",
           "params": {
             "base": 4,
@@ -259,7 +259,7 @@
         "retryOilCost": 1
       },
       "reward": {
-        "relicFragments": {
+        "shards": {
           "formula": "2",
           "params": {
             "base": 2

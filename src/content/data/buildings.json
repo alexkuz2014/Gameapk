@@ -126,7 +126,7 @@
             "description": "Caps every other building and every hero. The spine.",
             "effects": {
               "heroLevelCap": 25,
-              "altarHp": 140,
+              "altarHp": 195,
               "crews": 2
             }
           }
@@ -154,7 +154,7 @@
             "description": "Caps every other building and every hero. The spine.",
             "effects": {
               "heroLevelCap": 30,
-              "altarHp": 150,
+              "altarHp": 293,
               "crews": 2
             }
           }
@@ -182,7 +182,7 @@
             "description": "Caps every other building and every hero. The spine.",
             "effects": {
               "heroLevelCap": 35,
-              "altarHp": 160,
+              "altarHp": 439,
               "crews": 2
             }
           }
@@ -210,7 +210,7 @@
             "description": "Caps every other building and every hero. The spine.",
             "effects": {
               "heroLevelCap": 40,
-              "altarHp": 170,
+              "altarHp": 658,
               "crews": 2
             }
           }
@@ -238,7 +238,7 @@
             "description": "Caps every other building and every hero. The spine.",
             "effects": {
               "heroLevelCap": 45,
-              "altarHp": 180,
+              "altarHp": 987,
               "crews": 3
             }
           }
@@ -266,7 +266,7 @@
             "description": "Caps every other building and every hero. The spine.",
             "effects": {
               "heroLevelCap": 50,
-              "altarHp": 190,
+              "altarHp": 1481,
               "crews": 3
             }
           }
@@ -294,7 +294,7 @@
             "description": "Caps every other building and every hero. The spine.",
             "effects": {
               "heroLevelCap": 55,
-              "altarHp": 200,
+              "altarHp": 2221,
               "crews": 3
             }
           }
@@ -322,7 +322,7 @@
             "description": "Caps every other building and every hero. The spine.",
             "effects": {
               "heroLevelCap": 60,
-              "altarHp": 210,
+              "altarHp": 3332,
               "crews": 3
             }
           }
@@ -350,7 +350,7 @@
             "description": "Caps every other building and every hero. The spine.",
             "effects": {
               "heroLevelCap": 65,
-              "altarHp": 220,
+              "altarHp": 4998,
               "crews": 4
             }
           }
