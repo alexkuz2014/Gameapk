@@ -3835,42 +3835,42 @@
             {
               "enemyId": "rat",
               "count": 7,
-              "hpEach": 316,
+              "hpEach": 416,
               "atkEach": 88,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 218,
+              "hpEach": 288,
               "atkEach": 117,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 516,
+              "hpEach": 681,
               "atkEach": 161,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 2,
-              "hpEach": 1492,
+              "hpEach": 1968,
               "atkEach": 205,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 1,
-              "hpEach": 746,
+              "hpEach": 984,
               "atkEach": 132,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 1,
-              "hpEach": 402,
+              "hpEach": 530,
               "atkEach": 147,
               "weightEach": 2
             }
@@ -3887,42 +3887,42 @@
             {
               "enemyId": "rat",
               "count": 8,
-              "hpEach": 316,
+              "hpEach": 416,
               "atkEach": 88,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 218,
+              "hpEach": 288,
               "atkEach": 117,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 516,
+              "hpEach": 681,
               "atkEach": 161,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 3,
-              "hpEach": 1492,
+              "hpEach": 1968,
               "atkEach": 205,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 1,
-              "hpEach": 746,
+              "hpEach": 984,
               "atkEach": 132,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 1,
-              "hpEach": 402,
+              "hpEach": 530,
               "atkEach": 147,
               "weightEach": 2
             }
@@ -3939,42 +3939,42 @@
             {
               "enemyId": "rat",
               "count": 8,
-              "hpEach": 316,
+              "hpEach": 416,
               "atkEach": 88,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 218,
+              "hpEach": 288,
               "atkEach": 117,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 516,
+              "hpEach": 681,
               "atkEach": 161,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 3,
-              "hpEach": 1492,
+              "hpEach": 1968,
               "atkEach": 205,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 746,
+              "hpEach": 984,
               "atkEach": 132,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 402,
+              "hpEach": 530,
               "atkEach": 147,
               "weightEach": 2
             }
@@ -3991,42 +3991,42 @@
             {
               "enemyId": "rat",
               "count": 8,
-              "hpEach": 316,
+              "hpEach": 416,
               "atkEach": 88,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 218,
+              "hpEach": 288,
               "atkEach": 117,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 516,
+              "hpEach": 681,
               "atkEach": 161,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 3,
-              "hpEach": 1492,
+              "hpEach": 1968,
               "atkEach": 205,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 746,
+              "hpEach": 984,
               "atkEach": 132,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 402,
+              "hpEach": 530,
               "atkEach": 147,
               "weightEach": 2
             }
@@ -4043,42 +4043,42 @@
             {
               "enemyId": "rat",
               "count": 8,
-              "hpEach": 316,
+              "hpEach": 416,
               "atkEach": 88,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 218,
+              "hpEach": 288,
               "atkEach": 117,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 516,
+              "hpEach": 681,
               "atkEach": 161,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 3,
-              "hpEach": 1492,
+              "hpEach": 1968,
               "atkEach": 205,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 746,
+              "hpEach": 984,
               "atkEach": 132,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 402,
+              "hpEach": 530,
               "atkEach": 147,
               "weightEach": 2
             }
@@ -4089,9 +4089,9 @@
         }
       ],
       "bossHp": null,
-      "totalEnemyHp": 52316,
-      "peakWaveHp": 11284,
-      "requiredDps": 470,
+      "totalEnemyHp": 68983,
+      "peakWaveHp": 14879,
+      "requiredDps": 620,
       "docAnchorDps": null,
       "provisional": true
     },
@@ -4112,42 +4112,42 @@
             {
               "enemyId": "rat",
               "count": 7,
-              "hpEach": 366,
+              "hpEach": 524,
               "atkEach": 99,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 253,
+              "hpEach": 362,
               "atkEach": 132,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 599,
+              "hpEach": 857,
               "atkEach": 182,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 2,
-              "hpEach": 1730,
+              "hpEach": 2476,
               "atkEach": 232,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 1,
-              "hpEach": 865,
+              "hpEach": 1238,
               "atkEach": 149,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 1,
-              "hpEach": 466,
+              "hpEach": 667,
               "atkEach": 166,
               "weightEach": 2
             }
@@ -4164,42 +4164,42 @@
             {
               "enemyId": "rat",
               "count": 8,
-              "hpEach": 366,
+              "hpEach": 524,
               "atkEach": 99,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 253,
+              "hpEach": 362,
               "atkEach": 132,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 599,
+              "hpEach": 857,
               "atkEach": 182,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 3,
-              "hpEach": 1730,
+              "hpEach": 2476,
               "atkEach": 232,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 1,
-              "hpEach": 865,
+              "hpEach": 1238,
               "atkEach": 149,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 1,
-              "hpEach": 466,
+              "hpEach": 667,
               "atkEach": 166,
               "weightEach": 2
             }
@@ -4216,42 +4216,42 @@
             {
               "enemyId": "rat",
               "count": 8,
-              "hpEach": 366,
+              "hpEach": 524,
               "atkEach": 99,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 253,
+              "hpEach": 362,
               "atkEach": 132,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 599,
+              "hpEach": 857,
               "atkEach": 182,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 3,
-              "hpEach": 1730,
+              "hpEach": 2476,
               "atkEach": 232,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 865,
+              "hpEach": 1238,
               "atkEach": 149,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 466,
+              "hpEach": 667,
               "atkEach": 166,
               "weightEach": 2
             }
@@ -4268,42 +4268,42 @@
             {
               "enemyId": "rat",
               "count": 8,
-              "hpEach": 366,
+              "hpEach": 524,
               "atkEach": 99,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 253,
+              "hpEach": 362,
               "atkEach": 132,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 599,
+              "hpEach": 857,
               "atkEach": 182,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 3,
-              "hpEach": 1730,
+              "hpEach": 2476,
               "atkEach": 232,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 865,
+              "hpEach": 1238,
               "atkEach": 149,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 466,
+              "hpEach": 667,
               "atkEach": 166,
               "weightEach": 2
             }
@@ -4320,42 +4320,42 @@
             {
               "enemyId": "rat",
               "count": 8,
-              "hpEach": 366,
+              "hpEach": 524,
               "atkEach": 99,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 253,
+              "hpEach": 362,
               "atkEach": 132,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 599,
+              "hpEach": 857,
               "atkEach": 182,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 3,
-              "hpEach": 1730,
+              "hpEach": 2476,
               "atkEach": 232,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 865,
+              "hpEach": 1238,
               "atkEach": 149,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 466,
+              "hpEach": 667,
               "atkEach": 166,
               "weightEach": 2
             }
@@ -4366,9 +4366,9 @@
         }
       ],
       "bossHp": null,
-      "totalEnemyHp": 60657,
-      "peakWaveHp": 13083,
-      "requiredDps": 545,
+      "totalEnemyHp": 86815,
+      "peakWaveHp": 18725,
+      "requiredDps": 780,
       "docAnchorDps": null,
       "provisional": true
     },
@@ -4389,42 +4389,42 @@
             {
               "enemyId": "rat",
               "count": 7,
-              "hpEach": 423,
+              "hpEach": 638,
               "atkEach": 112,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 292,
+              "hpEach": 441,
               "atkEach": 150,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 692,
+              "hpEach": 1044,
               "atkEach": 206,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 3,
-              "hpEach": 2000,
+              "hpEach": 3015,
               "atkEach": 262,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 1,
-              "hpEach": 1000,
+              "hpEach": 1508,
               "atkEach": 168,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 1,
-              "hpEach": 538,
+              "hpEach": 812,
               "atkEach": 187,
               "weightEach": 2
             }
@@ -4441,42 +4441,42 @@
             {
               "enemyId": "rat",
               "count": 8,
-              "hpEach": 423,
+              "hpEach": 638,
               "atkEach": 112,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 292,
+              "hpEach": 441,
               "atkEach": 150,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 692,
+              "hpEach": 1044,
               "atkEach": 206,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 3,
-              "hpEach": 2000,
+              "hpEach": 3015,
               "atkEach": 262,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1000,
+              "hpEach": 1508,
               "atkEach": 168,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 1,
-              "hpEach": 538,
+              "hpEach": 812,
               "atkEach": 187,
               "weightEach": 2
             }
@@ -4493,42 +4493,42 @@
             {
               "enemyId": "rat",
               "count": 8,
-              "hpEach": 423,
+              "hpEach": 638,
               "atkEach": 112,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 292,
+              "hpEach": 441,
               "atkEach": 150,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 692,
+              "hpEach": 1044,
               "atkEach": 206,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 3,
-              "hpEach": 2000,
+              "hpEach": 3015,
               "atkEach": 262,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1000,
+              "hpEach": 1508,
               "atkEach": 168,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 538,
+              "hpEach": 812,
               "atkEach": 187,
               "weightEach": 2
             }
@@ -4545,42 +4545,42 @@
             {
               "enemyId": "rat",
               "count": 8,
-              "hpEach": 423,
+              "hpEach": 638,
               "atkEach": 112,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 292,
+              "hpEach": 441,
               "atkEach": 150,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 692,
+              "hpEach": 1044,
               "atkEach": 206,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 3,
-              "hpEach": 2000,
+              "hpEach": 3015,
               "atkEach": 262,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1000,
+              "hpEach": 1508,
               "atkEach": 168,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 538,
+              "hpEach": 812,
               "atkEach": 187,
               "weightEach": 2
             }
@@ -4597,42 +4597,42 @@
             {
               "enemyId": "rat",
               "count": 8,
-              "hpEach": 423,
+              "hpEach": 638,
               "atkEach": 112,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 292,
+              "hpEach": 441,
               "atkEach": 150,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 692,
+              "hpEach": 1044,
               "atkEach": 206,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 3,
-              "hpEach": 2000,
+              "hpEach": 3015,
               "atkEach": 262,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1000,
+              "hpEach": 1508,
               "atkEach": 168,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 538,
+              "hpEach": 812,
               "atkEach": 187,
               "weightEach": 2
             }
@@ -4643,9 +4643,9 @@
         }
       ],
       "bossHp": null,
-      "totalEnemyHp": 73101,
-      "peakWaveHp": 15120,
-      "requiredDps": 630,
+      "totalEnemyHp": 110245,
+      "peakWaveHp": 22803,
+      "requiredDps": 950,
       "docAnchorDps": null,
       "provisional": true
     },
@@ -4666,42 +4666,42 @@
             {
               "enemyId": "rat",
               "count": 7,
-              "hpEach": 490,
+              "hpEach": 873,
               "atkEach": 127,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 339,
+              "hpEach": 603,
               "atkEach": 169,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 802,
+              "hpEach": 1428,
               "atkEach": 233,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 3,
-              "hpEach": 2317,
+              "hpEach": 4126,
               "atkEach": 296,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 1,
-              "hpEach": 1159,
+              "hpEach": 2063,
               "atkEach": 190,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 1,
-              "hpEach": 624,
+              "hpEach": 1111,
               "atkEach": 211,
               "weightEach": 2
             }
@@ -4718,42 +4718,42 @@
             {
               "enemyId": "rat",
               "count": 8,
-              "hpEach": 490,
+              "hpEach": 873,
               "atkEach": 127,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 339,
+              "hpEach": 603,
               "atkEach": 169,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 802,
+              "hpEach": 1428,
               "atkEach": 233,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 3,
-              "hpEach": 2317,
+              "hpEach": 4126,
               "atkEach": 296,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1159,
+              "hpEach": 2063,
               "atkEach": 190,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 1,
-              "hpEach": 624,
+              "hpEach": 1111,
               "atkEach": 211,
               "weightEach": 2
             }
@@ -4770,42 +4770,42 @@
             {
               "enemyId": "rat",
               "count": 8,
-              "hpEach": 490,
+              "hpEach": 873,
               "atkEach": 127,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 339,
+              "hpEach": 603,
               "atkEach": 169,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 802,
+              "hpEach": 1428,
               "atkEach": 233,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 3,
-              "hpEach": 2317,
+              "hpEach": 4126,
               "atkEach": 296,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1159,
+              "hpEach": 2063,
               "atkEach": 190,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 624,
+              "hpEach": 1111,
               "atkEach": 211,
               "weightEach": 2
             }
@@ -4822,42 +4822,42 @@
             {
               "enemyId": "rat",
               "count": 8,
-              "hpEach": 490,
+              "hpEach": 873,
               "atkEach": 127,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 339,
+              "hpEach": 603,
               "atkEach": 169,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 802,
+              "hpEach": 1428,
               "atkEach": 233,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 3,
-              "hpEach": 2317,
+              "hpEach": 4126,
               "atkEach": 296,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1159,
+              "hpEach": 2063,
               "atkEach": 190,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 624,
+              "hpEach": 1111,
               "atkEach": 211,
               "weightEach": 2
             }
@@ -4874,42 +4874,42 @@
             {
               "enemyId": "rat",
               "count": 8,
-              "hpEach": 490,
+              "hpEach": 873,
               "atkEach": 127,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 339,
+              "hpEach": 603,
               "atkEach": 169,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 802,
+              "hpEach": 1428,
               "atkEach": 233,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 3,
-              "hpEach": 2317,
+              "hpEach": 4126,
               "atkEach": 296,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1159,
+              "hpEach": 2063,
               "atkEach": 190,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 624,
+              "hpEach": 1111,
               "atkEach": 211,
               "weightEach": 2
             }
@@ -4920,9 +4920,9 @@
         }
       ],
       "bossHp": null,
-      "totalEnemyHp": 84708,
-      "peakWaveHp": 17521,
-      "requiredDps": 730,
+      "totalEnemyHp": 150842,
+      "peakWaveHp": 31200,
+      "requiredDps": 1300,
       "docAnchorDps": null,
       "provisional": true
     },
@@ -4943,42 +4943,42 @@
             {
               "enemyId": "rat",
               "count": 8,
-              "hpEach": 432,
+              "hpEach": 606,
               "atkEach": 143,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 298,
+              "hpEach": 419,
               "atkEach": 191,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 706,
+              "hpEach": 992,
               "atkEach": 263,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 3,
-              "hpEach": 2041,
+              "hpEach": 2867,
               "atkEach": 335,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 1,
-              "hpEach": 1020,
+              "hpEach": 1433,
               "atkEach": 215,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 1,
-              "hpEach": 549,
+              "hpEach": 772,
               "atkEach": 239,
               "weightEach": 2
             }
@@ -4995,42 +4995,42 @@
             {
               "enemyId": "rat",
               "count": 8,
-              "hpEach": 432,
+              "hpEach": 606,
               "atkEach": 143,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 298,
+              "hpEach": 419,
               "atkEach": 191,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 706,
+              "hpEach": 992,
               "atkEach": 263,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 3,
-              "hpEach": 2041,
+              "hpEach": 2867,
               "atkEach": 335,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1020,
+              "hpEach": 1433,
               "atkEach": 215,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 549,
+              "hpEach": 772,
               "atkEach": 239,
               "weightEach": 2
             }
@@ -5047,42 +5047,42 @@
             {
               "enemyId": "rat",
               "count": 8,
-              "hpEach": 432,
+              "hpEach": 606,
               "atkEach": 143,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 298,
+              "hpEach": 419,
               "atkEach": 191,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 706,
+              "hpEach": 992,
               "atkEach": 263,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 3,
-              "hpEach": 2041,
+              "hpEach": 2867,
               "atkEach": 335,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1020,
+              "hpEach": 1433,
               "atkEach": 215,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 549,
+              "hpEach": 772,
               "atkEach": 239,
               "weightEach": 2
             }
@@ -5099,42 +5099,42 @@
             {
               "enemyId": "rat",
               "count": 8,
-              "hpEach": 432,
+              "hpEach": 606,
               "atkEach": 143,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 298,
+              "hpEach": 419,
               "atkEach": 191,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 706,
+              "hpEach": 992,
               "atkEach": 263,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 3,
-              "hpEach": 2041,
+              "hpEach": 2867,
               "atkEach": 335,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1020,
+              "hpEach": 1433,
               "atkEach": 215,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 549,
+              "hpEach": 772,
               "atkEach": 239,
               "weightEach": 2
             }
@@ -5151,7 +5151,7 @@
             {
               "enemyId": "choir",
               "count": 1,
-              "hpEach": 20160,
+              "hpEach": 28320,
               "atkEach": 1075,
               "weightEach": 0,
               "isBoss": true
@@ -5159,42 +5159,42 @@
             {
               "enemyId": "rat",
               "count": 4,
-              "hpEach": 432,
+              "hpEach": 606,
               "atkEach": 143,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 1,
-              "hpEach": 298,
+              "hpEach": 419,
               "atkEach": 191,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 2,
-              "hpEach": 706,
+              "hpEach": 992,
               "atkEach": 263,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 1,
-              "hpEach": 2041,
+              "hpEach": 2867,
               "atkEach": 335,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 1,
-              "hpEach": 1020,
+              "hpEach": 1433,
               "atkEach": 215,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 1,
-              "hpEach": 549,
+              "hpEach": 772,
               "atkEach": 239,
               "weightEach": 2
             }
@@ -5204,10 +5204,10 @@
           "spawnIntervalMs": 2500
         }
       ],
-      "bossHp": 20160,
-      "totalEnemyHp": 87363,
-      "peakWaveHp": 27208,
-      "requiredDps": 840,
+      "bossHp": 28320,
+      "totalEnemyHp": 122706,
+      "peakWaveHp": 38219,
+      "requiredDps": 1180,
       "docAnchorDps": 21000,
       "provisional": true
     },
@@ -5228,42 +5228,42 @@
             {
               "enemyId": "rat",
               "count": 6,
-              "hpEach": 565,
+              "hpEach": 900,
               "atkEach": 162,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 391,
+              "hpEach": 622,
               "atkEach": 216,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 925,
+              "hpEach": 1472,
               "atkEach": 297,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 4,
-              "hpEach": 2673,
+              "hpEach": 4254,
               "atkEach": 378,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1336,
+              "hpEach": 2127,
               "atkEach": 243,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 1,
-              "hpEach": 720,
+              "hpEach": 1145,
               "atkEach": 270,
               "weightEach": 2
             }
@@ -5280,42 +5280,42 @@
             {
               "enemyId": "rat",
               "count": 7,
-              "hpEach": 565,
+              "hpEach": 900,
               "atkEach": 162,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 391,
+              "hpEach": 622,
               "atkEach": 216,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 925,
+              "hpEach": 1472,
               "atkEach": 297,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 4,
-              "hpEach": 2673,
+              "hpEach": 4254,
               "atkEach": 378,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1336,
+              "hpEach": 2127,
               "atkEach": 243,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 720,
+              "hpEach": 1145,
               "atkEach": 270,
               "weightEach": 2
             }
@@ -5332,42 +5332,42 @@
             {
               "enemyId": "rat",
               "count": 7,
-              "hpEach": 565,
+              "hpEach": 900,
               "atkEach": 162,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 391,
+              "hpEach": 622,
               "atkEach": 216,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 925,
+              "hpEach": 1472,
               "atkEach": 297,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 4,
-              "hpEach": 2673,
+              "hpEach": 4254,
               "atkEach": 378,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1336,
+              "hpEach": 2127,
               "atkEach": 243,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 720,
+              "hpEach": 1145,
               "atkEach": 270,
               "weightEach": 2
             }
@@ -5384,42 +5384,42 @@
             {
               "enemyId": "rat",
               "count": 7,
-              "hpEach": 565,
+              "hpEach": 900,
               "atkEach": 162,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 391,
+              "hpEach": 622,
               "atkEach": 216,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 925,
+              "hpEach": 1472,
               "atkEach": 297,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 4,
-              "hpEach": 2673,
+              "hpEach": 4254,
               "atkEach": 378,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1336,
+              "hpEach": 2127,
               "atkEach": 243,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 720,
+              "hpEach": 1145,
               "atkEach": 270,
               "weightEach": 2
             }
@@ -5436,42 +5436,42 @@
             {
               "enemyId": "rat",
               "count": 7,
-              "hpEach": 565,
+              "hpEach": 900,
               "atkEach": 162,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 391,
+              "hpEach": 622,
               "atkEach": 216,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 925,
+              "hpEach": 1472,
               "atkEach": 297,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 4,
-              "hpEach": 2673,
+              "hpEach": 4254,
               "atkEach": 378,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1336,
+              "hpEach": 2127,
               "atkEach": 243,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 720,
+              "hpEach": 1145,
               "atkEach": 270,
               "weightEach": 2
             }
@@ -5482,9 +5482,9 @@
         }
       ],
       "bossHp": null,
-      "totalEnemyHp": 110295,
-      "peakWaveHp": 22316,
-      "requiredDps": 930,
+      "totalEnemyHp": 175555,
+      "peakWaveHp": 35520,
+      "requiredDps": 1480,
       "docAnchorDps": null,
       "provisional": true
     },
@@ -5505,42 +5505,42 @@
             {
               "enemyId": "rat",
               "count": 6,
-              "hpEach": 611,
+              "hpEach": 1246,
               "atkEach": 183,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 422,
+              "hpEach": 861,
               "atkEach": 244,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 1000,
+              "hpEach": 2040,
               "atkEach": 336,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 4,
-              "hpEach": 2889,
+              "hpEach": 5892,
               "atkEach": 427,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1444,
+              "hpEach": 2946,
               "atkEach": 275,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 778,
+              "hpEach": 1586,
               "atkEach": 305,
               "weightEach": 2
             }
@@ -5557,42 +5557,42 @@
             {
               "enemyId": "rat",
               "count": 7,
-              "hpEach": 611,
+              "hpEach": 1246,
               "atkEach": 183,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 422,
+              "hpEach": 861,
               "atkEach": 244,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 1000,
+              "hpEach": 2040,
               "atkEach": 336,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 4,
-              "hpEach": 2889,
+              "hpEach": 5892,
               "atkEach": 427,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1444,
+              "hpEach": 2946,
               "atkEach": 275,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 778,
+              "hpEach": 1586,
               "atkEach": 305,
               "weightEach": 2
             }
@@ -5609,42 +5609,42 @@
             {
               "enemyId": "rat",
               "count": 7,
-              "hpEach": 611,
+              "hpEach": 1246,
               "atkEach": 183,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 422,
+              "hpEach": 861,
               "atkEach": 244,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 1000,
+              "hpEach": 2040,
               "atkEach": 336,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 4,
-              "hpEach": 2889,
+              "hpEach": 5892,
               "atkEach": 427,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1444,
+              "hpEach": 2946,
               "atkEach": 275,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 778,
+              "hpEach": 1586,
               "atkEach": 305,
               "weightEach": 2
             }
@@ -5661,42 +5661,42 @@
             {
               "enemyId": "rat",
               "count": 7,
-              "hpEach": 611,
+              "hpEach": 1246,
               "atkEach": 183,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 422,
+              "hpEach": 861,
               "atkEach": 244,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 1000,
+              "hpEach": 2040,
               "atkEach": 336,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 4,
-              "hpEach": 2889,
+              "hpEach": 5892,
               "atkEach": 427,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1444,
+              "hpEach": 2946,
               "atkEach": 275,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 778,
+              "hpEach": 1586,
               "atkEach": 305,
               "weightEach": 2
             }
@@ -5713,42 +5713,42 @@
             {
               "enemyId": "rat",
               "count": 7,
-              "hpEach": 611,
+              "hpEach": 1246,
               "atkEach": 183,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 422,
+              "hpEach": 861,
               "atkEach": 244,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 1000,
+              "hpEach": 2040,
               "atkEach": 336,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 4,
-              "hpEach": 2889,
+              "hpEach": 5892,
               "atkEach": 427,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1444,
+              "hpEach": 2946,
               "atkEach": 275,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 778,
+              "hpEach": 1586,
               "atkEach": 305,
               "weightEach": 2
             }
@@ -5759,9 +5759,9 @@
         }
       ],
       "bossHp": null,
-      "totalEnemyHp": 119994,
-      "peakWaveHp": 24121,
-      "requiredDps": 1005,
+      "totalEnemyHp": 244734,
+      "peakWaveHp": 49196,
+      "requiredDps": 2050,
       "docAnchorDps": null,
       "provisional": true
     },
@@ -5782,42 +5782,42 @@
             {
               "enemyId": "rat",
               "count": 6,
-              "hpEach": 651,
+              "hpEach": 1672,
               "atkEach": 207,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 449,
+              "hpEach": 1155,
               "atkEach": 276,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 1065,
+              "hpEach": 2736,
               "atkEach": 379,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 4,
-              "hpEach": 3075,
+              "hpEach": 7904,
               "atkEach": 483,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1538,
+              "hpEach": 3952,
               "atkEach": 310,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 828,
+              "hpEach": 2128,
               "atkEach": 345,
               "weightEach": 2
             }
@@ -5834,42 +5834,42 @@
             {
               "enemyId": "rat",
               "count": 7,
-              "hpEach": 651,
+              "hpEach": 1672,
               "atkEach": 207,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 449,
+              "hpEach": 1155,
               "atkEach": 276,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 1065,
+              "hpEach": 2736,
               "atkEach": 379,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 4,
-              "hpEach": 3075,
+              "hpEach": 7904,
               "atkEach": 483,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1538,
+              "hpEach": 3952,
               "atkEach": 310,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 828,
+              "hpEach": 2128,
               "atkEach": 345,
               "weightEach": 2
             }
@@ -5886,42 +5886,42 @@
             {
               "enemyId": "rat",
               "count": 7,
-              "hpEach": 651,
+              "hpEach": 1672,
               "atkEach": 207,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 449,
+              "hpEach": 1155,
               "atkEach": 276,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 1065,
+              "hpEach": 2736,
               "atkEach": 379,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 4,
-              "hpEach": 3075,
+              "hpEach": 7904,
               "atkEach": 483,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1538,
+              "hpEach": 3952,
               "atkEach": 310,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 828,
+              "hpEach": 2128,
               "atkEach": 345,
               "weightEach": 2
             }
@@ -5938,42 +5938,42 @@
             {
               "enemyId": "rat",
               "count": 7,
-              "hpEach": 651,
+              "hpEach": 1672,
               "atkEach": 207,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 449,
+              "hpEach": 1155,
               "atkEach": 276,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 1065,
+              "hpEach": 2736,
               "atkEach": 379,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 4,
-              "hpEach": 3075,
+              "hpEach": 7904,
               "atkEach": 483,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1538,
+              "hpEach": 3952,
               "atkEach": 310,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 828,
+              "hpEach": 2128,
               "atkEach": 345,
               "weightEach": 2
             }
@@ -5990,42 +5990,42 @@
             {
               "enemyId": "rat",
               "count": 7,
-              "hpEach": 651,
+              "hpEach": 1672,
               "atkEach": 207,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 449,
+              "hpEach": 1155,
               "atkEach": 276,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 1065,
+              "hpEach": 2736,
               "atkEach": 379,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 4,
-              "hpEach": 3075,
+              "hpEach": 7904,
               "atkEach": 483,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1538,
+              "hpEach": 3952,
               "atkEach": 310,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 828,
+              "hpEach": 2128,
               "atkEach": 345,
               "weightEach": 2
             }
@@ -6036,9 +6036,9 @@
         }
       ],
       "bossHp": null,
-      "totalEnemyHp": 127759,
-      "peakWaveHp": 25682,
-      "requiredDps": 1070,
+      "totalEnemyHp": 328318,
+      "peakWaveHp": 65998,
+      "requiredDps": 2750,
       "docAnchorDps": null,
       "provisional": true
     },
@@ -6059,42 +6059,42 @@
             {
               "enemyId": "rat",
               "count": 7,
-              "hpEach": 678,
+              "hpEach": 2675,
               "atkEach": 234,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 468,
+              "hpEach": 1848,
               "atkEach": 312,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 1109,
+              "hpEach": 4378,
               "atkEach": 429,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 4,
-              "hpEach": 3205,
+              "hpEach": 12647,
               "atkEach": 545,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1602,
+              "hpEach": 6323,
               "atkEach": 351,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 863,
+              "hpEach": 3405,
               "atkEach": 390,
               "weightEach": 2
             }
@@ -6111,42 +6111,42 @@
             {
               "enemyId": "rat",
               "count": 7,
-              "hpEach": 678,
+              "hpEach": 2675,
               "atkEach": 234,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 468,
+              "hpEach": 1848,
               "atkEach": 312,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 1109,
+              "hpEach": 4378,
               "atkEach": 429,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 4,
-              "hpEach": 3205,
+              "hpEach": 12647,
               "atkEach": 545,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1602,
+              "hpEach": 6323,
               "atkEach": 351,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 863,
+              "hpEach": 3405,
               "atkEach": 390,
               "weightEach": 2
             }
@@ -6163,42 +6163,42 @@
             {
               "enemyId": "rat",
               "count": 7,
-              "hpEach": 678,
+              "hpEach": 2675,
               "atkEach": 234,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 468,
+              "hpEach": 1848,
               "atkEach": 312,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 1109,
+              "hpEach": 4378,
               "atkEach": 429,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 4,
-              "hpEach": 3205,
+              "hpEach": 12647,
               "atkEach": 545,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1602,
+              "hpEach": 6323,
               "atkEach": 351,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 863,
+              "hpEach": 3405,
               "atkEach": 390,
               "weightEach": 2
             }
@@ -6215,42 +6215,42 @@
             {
               "enemyId": "rat",
               "count": 7,
-              "hpEach": 678,
+              "hpEach": 2675,
               "atkEach": 234,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 468,
+              "hpEach": 1848,
               "atkEach": 312,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 1109,
+              "hpEach": 4378,
               "atkEach": 429,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 4,
-              "hpEach": 3205,
+              "hpEach": 12647,
               "atkEach": 545,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1602,
+              "hpEach": 6323,
               "atkEach": 351,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 863,
+              "hpEach": 3405,
               "atkEach": 390,
               "weightEach": 2
             }
@@ -6267,42 +6267,42 @@
             {
               "enemyId": "rat",
               "count": 7,
-              "hpEach": 678,
+              "hpEach": 2675,
               "atkEach": 234,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 468,
+              "hpEach": 1848,
               "atkEach": 312,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 1109,
+              "hpEach": 4378,
               "atkEach": 429,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 4,
-              "hpEach": 3205,
+              "hpEach": 12647,
               "atkEach": 545,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1602,
+              "hpEach": 6323,
               "atkEach": 351,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 863,
+              "hpEach": 3405,
               "atkEach": 390,
               "weightEach": 2
             }
@@ -6313,9 +6313,9 @@
         }
       ],
       "bossHp": null,
-      "totalEnemyHp": 133795,
-      "peakWaveHp": 26759,
-      "requiredDps": 1115,
+      "totalEnemyHp": 527995,
+      "peakWaveHp": 105599,
+      "requiredDps": 4400,
       "docAnchorDps": null,
       "provisional": true
     },
@@ -6336,42 +6336,42 @@
             {
               "enemyId": "rat",
               "count": 7,
-              "hpEach": 514,
+              "hpEach": 1878,
               "atkEach": 264,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 355,
+              "hpEach": 1297,
               "atkEach": 352,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 841,
+              "hpEach": 3073,
               "atkEach": 484,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 4,
-              "hpEach": 2430,
+              "hpEach": 8876,
               "atkEach": 616,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1215,
+              "hpEach": 4438,
               "atkEach": 396,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 654,
+              "hpEach": 2390,
               "atkEach": 440,
               "weightEach": 2
             }
@@ -6388,42 +6388,42 @@
             {
               "enemyId": "rat",
               "count": 7,
-              "hpEach": 514,
+              "hpEach": 1878,
               "atkEach": 264,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 355,
+              "hpEach": 1297,
               "atkEach": 352,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 841,
+              "hpEach": 3073,
               "atkEach": 484,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 4,
-              "hpEach": 2430,
+              "hpEach": 8876,
               "atkEach": 616,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1215,
+              "hpEach": 4438,
               "atkEach": 396,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 654,
+              "hpEach": 2390,
               "atkEach": 440,
               "weightEach": 2
             }
@@ -6440,42 +6440,42 @@
             {
               "enemyId": "rat",
               "count": 7,
-              "hpEach": 514,
+              "hpEach": 1878,
               "atkEach": 264,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 355,
+              "hpEach": 1297,
               "atkEach": 352,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 841,
+              "hpEach": 3073,
               "atkEach": 484,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 4,
-              "hpEach": 2430,
+              "hpEach": 8876,
               "atkEach": 616,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1215,
+              "hpEach": 4438,
               "atkEach": 396,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 654,
+              "hpEach": 2390,
               "atkEach": 440,
               "weightEach": 2
             }
@@ -6492,42 +6492,42 @@
             {
               "enemyId": "rat",
               "count": 7,
-              "hpEach": 514,
+              "hpEach": 1878,
               "atkEach": 264,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 2,
-              "hpEach": 355,
+              "hpEach": 1297,
               "atkEach": 352,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 3,
-              "hpEach": 841,
+              "hpEach": 3073,
               "atkEach": 484,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 4,
-              "hpEach": 2430,
+              "hpEach": 8876,
               "atkEach": 616,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 2,
-              "hpEach": 1215,
+              "hpEach": 4438,
               "atkEach": 396,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 2,
-              "hpEach": 654,
+              "hpEach": 2390,
               "atkEach": 440,
               "weightEach": 2
             }
@@ -6544,7 +6544,7 @@
             {
               "enemyId": "shadow",
               "count": 1,
-              "hpEach": 27600,
+              "hpEach": 100800,
               "atkEach": 1981,
               "weightEach": 0,
               "isBoss": true
@@ -6552,42 +6552,42 @@
             {
               "enemyId": "rat",
               "count": 4,
-              "hpEach": 514,
+              "hpEach": 1878,
               "atkEach": 264,
               "weightEach": 1
             },
             {
               "enemyId": "runner",
               "count": 1,
-              "hpEach": 355,
+              "hpEach": 1297,
               "atkEach": 352,
               "weightEach": 1.5
             },
             {
               "enemyId": "spitter",
               "count": 2,
-              "hpEach": 841,
+              "hpEach": 3073,
               "atkEach": 484,
               "weightEach": 3
             },
             {
               "enemyId": "brute",
               "count": 2,
-              "hpEach": 2430,
+              "hpEach": 8876,
               "atkEach": 616,
               "weightEach": 4
             },
             {
               "enemyId": "cultist",
               "count": 1,
-              "hpEach": 1215,
+              "hpEach": 4438,
               "atkEach": 396,
               "weightEach": 5
             },
             {
               "enemyId": "wretch",
               "count": 1,
-              "hpEach": 654,
+              "hpEach": 2390,
               "atkEach": 440,
               "weightEach": 2
             }
@@ -6597,10 +6597,10 @@
           "spawnIntervalMs": 2500
         }
       ],
-      "bossHp": 27600,
-      "totalEnemyHp": 119578,
-      "peakWaveHp": 38422,
-      "requiredDps": 1150,
+      "bossHp": 100800,
+      "totalEnemyHp": 436811,
+      "peakWaveHp": 140335,
+      "requiredDps": 4200,
       "docAnchorDps": 75000,
       "provisional": true
     }
